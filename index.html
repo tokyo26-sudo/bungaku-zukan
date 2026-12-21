@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>青空文庫マップ v0.6</title>
+<title>青空文庫マップ v0.7</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -701,8 +701,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { normaliz
 const GEO_JP = 'https://cdn.jsdelivr.net/npm/japan-map-selector@0.2.5/src/data/simplified/municipalities-medium.geojson';
 const GEO_PREF = 'https://cdn.jsdelivr.net/npm/japan-map-selector@0.2.5/src/data/simplified/prefectures-medium.geojson';
 const GEO_WORLD = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
-const CAT_LABEL = { 候: '季節・暦', 天: '空・天気', 星: '空・天気', 地: '季節の地形', 食: '食べもの', 衣: '着るもの', 住: '住まい・道具', 遊: '遊び・暮らし', 働: '仕事', 健: 'からだ', 乗: '乗り物', 行: '年中行事', 祭: '祭り', 忌: '忌日', 儀: '人生の行事', 獣: 'けもの', 鳥: '鳥', 虫: '虫・小さな生きもの', 水: '水の生きもの', 妖: '妖怪・想像', 花: '花・草', 木: '木', 菜: '野菜・作物' };
-const VCAT_BIG = { 候: '時候', 天: '天文', 星: '天文', 地: '地理', 食: '生活', 衣: '生活', 住: '生活', 遊: '生活', 働: '生活', 健: '生活', 乗: '生活', 行: '行事', 祭: '行事', 忌: '行事', 儀: '行事', 獣: '動物', 鳥: '動物', 虫: '動物', 水: '動物', 妖: '動物', 花: '植物', 木: '植物', 菜: '植物' };
+const CAT_LABEL = { 器: '食器・焼き物', 寺: '寺・神社', 候: '季節・暦', 天: '空・天気', 星: '空・天気', 地: '季節の地形', 食: '食べもの', 衣: '着るもの', 住: '住まい・道具', 遊: '遊び・暮らし', 働: '仕事', 健: 'からだ', 乗: '乗り物', 行: '年中行事', 祭: '祭り', 忌: '忌日', 儀: '人生の行事', 獣: 'けもの', 鳥: '鳥', 虫: '虫・小さな生きもの', 水: '水の生きもの', 妖: '妖怪・想像', 花: '花・草', 木: '木', 菜: '野菜・作物' };
+const VCAT_BIG = { 器: '生活', 寺: '地理', 候: '時候', 天: '天文', 星: '天文', 地: '地理', 食: '生活', 衣: '生活', 住: '生活', 遊: '生活', 働: '生活', 健: '生活', 乗: '生活', 行: '行事', 祭: '行事', 忌: '行事', 儀: '行事', 獣: '動物', 鳥: '動物', 虫: '動物', 水: '動物', 妖: '動物', 花: '植物', 木: '植物', 菜: '植物' };
 const BIGS = ['時候', '天文', '地理', '生活', '行事', '動物', '植物'];
 const SEASONS = ['春', '夏', '秋', '冬', '新'];
 const SEASON_NAME = { 春: '春', 夏: '夏', 秋: '秋', 冬: '冬', 新: '新年' };
@@ -1048,7 +1048,7 @@ function openWork(id) {
   $('mbox').innerHTML = `<button class="x" id="mx">×</button>
     <h2>${esc(w.t)}</h2>${w.st ? `<div class="lab">${esc(w.st)}</div>` : ''}
     <div class="facts"><span>${esc(w.an)}${w.role === '翻訳者' ? '（翻訳）' : ''}</span><span>${w.ch.toLocaleString()} 字・約 ${w.min} 分</span><span>${esc(w.form)}${w.kids ? '（児童）' : ''}</span>${w.y ? `<span>初出 ${w.y} 年</span>` : ''}<span>${esc(w.kana)}</span>${w.se ? `<span class="tag s-${w.se}">${SEASON_NAME[w.se] || w.se}の話っぽい</span>` : ''}</div>
-    <div class="links"><a href="${esc(yomuURL(w))}" target="_blank" rel="noopener">📖 縦書きで読む</a>${w.read ? `<a href="${esc(w.read)}" target="_blank" rel="noopener">青空文庫で本文を読む</a>` : ''}${w.card ? `<a href="${esc(w.card)}" target="_blank" rel="noopener">図書カード</a>` : ''}</div>
+    <div class="links"><a class="yomu" href="${esc(yomuURL(w))}" target="yomu">📖 縦書きで読む</a>${w.read ? `<a href="${esc(w.read)}" target="_blank" rel="noopener">青空文庫で本文を読む</a>` : ''}${w.card ? `<a href="${esc(w.card)}" target="_blank" rel="noopener">図書カード</a>` : ''}</div>
     <p class="lab" style="margin:6px 0 0">地名や生きものをクリックすると、本文の前後が出ます。</p>
     <h4>日本の市区町村（当時の名前 → 今）</h4>${jp.join('') || '<div class="lab">なし</div>'}
     ${pr.length ? `<h4>県・旧国名など広い地域</h4>${pr.join('')}` : ''}
@@ -1094,7 +1094,7 @@ async function toggleKwic(w, el) {
     if (!box.isConnected) return;
     const ex = isEx(w, k);
     box.innerHTML = head + (ctx.length ? ctx.map(c => `<div>${esc(c.pre)}<mark>${esc(c.hit)}</mark>${esc(c.post)}</div>`).join('') : '<div>本文の中で見つかりませんでした</div>')
-      + `<div class="kwbar"><span class="lab">${ctx.length}${ctx.length >= 40 ? '+' : ''} か所</span><a href="${esc(yomuURL(w, words))}" target="_blank" rel="noopener" style="font-size:12px">縦書きで読む</a><button class="kwex">${ex ? '「違う」を取り消す' : 'この作品では違う（数えない）'}</button><button class="kwx2">閉じる</button></div>`;
+      + `<div class="kwbar"><span class="lab">${ctx.length}${ctx.length >= 40 ? '+' : ''} か所</span><a class="yomu" href="${esc(yomuURL(w, words))}" target="yomu" style="font-size:12px">縦書きで読む</a><button class="kwex">${ex ? '「違う」を取り消す' : 'この作品では違う（数えない）'}</button><button class="kwx2">閉じる</button></div>`;
     bindClose();
     box.querySelector('.kwx2').onclick = close;
     box.querySelector('.kwex').onclick = () => {
@@ -1114,6 +1114,8 @@ function yomuURL(w, words) {
   return 'yomu.html?' + u.toString();
 }
 function closeModal() { $('modal').classList.remove('on'); }
+// 縦書きは「yomu」という名前のタブで開く（地図のタブは残る。縦書きの「← 地図へ」でここに戻れる）
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.yomu'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const w = window.open(a.href, 'yomu'); if (w) try { w.focus(); } catch (er) { } });
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const kw = $('mbox').querySelector('.kw'); if (kw) { kw.remove(); $('mbox').querySelectorAll('.k.on').forEach(x => x.classList.remove('on')); } else closeModal(); });
 

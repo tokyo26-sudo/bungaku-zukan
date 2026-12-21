@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>よむ ― 文学ずかん 縦書きビューワー v0.2</title>
+<title>よむ ― 文学ずかん 縦書きビューワー v0.3</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='.9em' font-size='86' text-anchor='middle'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;800&family=Zen+Kaku+Gothic+Antique:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* 辞書の本棚と同じ紙と墨の色。朱は印と目当ての語だけ。 */
 :root{color-scheme:light dark;
 --bg:light-dark(#d9d0bb,#14120f);--paper:light-dark(#f4eddb,#1f1c17);--ink:light-dark(#1d1a15,#e7dfca);
 --sub:light-dark(#6b6151,#a69c86);--rule:light-dark(#b9ad93,#4a4436);--shu:light-dark(#b3261e,#ff7b63);
---bar:light-dark(#2a251d,#0c0b09);--barink:#efe6cf;--hit:light-dark(#f3d36b,#7a6214);
+--bar:light-dark(#2a251d,#0c0b09);--barink:#efe6cf;--barbtn:color-mix(in srgb,var(--barink) 14%,var(--bar));--hit:light-dark(#f3d36b,#7a6214);
 --fs:19px;--lh:1.85;--cpl:34;
 --bf:"Shippori Mincho B1","Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--hf:"Zen Kaku Gothic Antique","Hiragino Sans","Yu Gothic",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -24,32 +23,45 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--hf);display:flex;flex-direction:column;overflow:hidden}
 button,select,input{font:inherit;color:inherit}
 .bar{background:var(--bar);color:var(--barink);padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.bar h1{font:800 18px/1.2 var(--bf);margin:0 6px 0 0;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(42vw,26em)}
+.bar h1{font:800 18px/1.2 var(--bf);margin:0 6px 0 0;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,30em)}
 .bar h1 small{font-size:12px;font-weight:400;opacity:.75;margin-left:8px;letter-spacing:0}
 .bar .grp{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-.bar input[type=search]{background:#3a3328;border:1px solid #5d5444;border-radius:4px;padding:6px 8px;min-height:36px;font-size:16px;color:var(--barink);width:min(200px,40vw)}
-.bar button,.bar a.b{background:#3a3328;border:1px solid #5d5444;color:var(--barink);border-radius:4px;min-height:36px;padding:4px 10px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
-.bar button:hover,.bar a.b:hover{background:#4b4234}.bar button:disabled{opacity:.35;cursor:default}
+.bar input[type=search]{background:var(--barbtn);border:1px solid color-mix(in srgb,var(--barink) 30%,transparent);border-radius:4px;padding:6px 8px;min-height:36px;font-size:16px;color:var(--barink);width:min(200px,40vw)}
+.bar button,.bar a.b{background:var(--barbtn);border:1px solid color-mix(in srgb,var(--barink) 30%,transparent);color:var(--barink);border-radius:4px;min-height:36px;padding:4px 10px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.bar button:hover,.bar a.b:hover{background:color-mix(in srgb,var(--barink) 24%,var(--bar))}.bar button:disabled{opacity:.35;cursor:default}
 .bar .n{font-size:13px;opacity:.85;white-space:nowrap;min-width:3.5em;text-align:center}
 .stat{font-size:12px;opacity:.8;margin-left:auto;white-space:nowrap}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--shu);outline-offset:1px}
-#wrap{flex:1;display:flex;min-height:0}
-#book{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;padding:18px 0;display:flex;align-items:center;direction:rtl;scroll-behavior:auto}
-#text{direction:ltr;writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--bf);font-size:var(--fs);line-height:var(--lh);
- background:var(--paper);box-shadow:0 1px 0 var(--rule),0 6px 18px rgba(0,0,0,.18);
- inline-size:calc(var(--fs) * var(--cpl) + 2.4em);max-inline-size:100%;block-size:auto;padding:1.2em 1.4em;flex:none;
- font-feature-settings:"vpal" 0;hanging-punctuation:allow-end}
-#text p{margin:0;text-indent:0}
-#text p.ind{padding-inline-start:calc(var(--ind)*1em)}
-#text p.blank{block-size:1em}
-#text .ttl{font-weight:800;font-size:1.5em;letter-spacing:.12em;margin-inline-end:.4em;margin-block-start:0}
-#text .ttl2{font-size:1.05em;color:var(--sub);margin-inline-start:1em}
-#text .au{font-family:var(--hf);font-weight:700;font-size:.95em;padding-inline-start:12em;margin-inline-end:2.2em}
-#text h3{font:700 1.15em/inherit var(--hf);margin:0 .6em 0 1.2em;padding-inline-start:2em;letter-spacing:.06em}
-#text h3.dai{font-size:1.35em}
-#text hr.kai{border:0;border-inline-start:1px dashed var(--rule);margin:0 1.6em;block-size:60%;align-self:center}
-#text .oku{font-family:var(--hf);font-size:.68em;color:var(--sub);line-height:1.7;margin-inline-start:3em;padding-inline-start:1em;border-inline-start:1px solid var(--rule)}
-#text .oku p{margin:0}
+#wrap{flex:1;display:flex;min-height:0;position:relative}
+#book{flex:1;min-width:0;min-height:0;scroll-behavior:auto}
+/* 巻物（ページなし） */
+#book.scroll{overflow-x:auto;overflow-y:hidden;padding:18px 0;display:flex;align-items:center;direction:rtl}
+#book.scroll #text{direction:ltr;inline-size:calc(var(--fs) * var(--cpl) + 2.4em);max-inline-size:100%;block-size:auto;padding:1.2em 1.4em;flex:none}
+/* ページ */
+#book.ph{overflow-x:auto;overflow-y:hidden;display:flex;direction:rtl;scroll-snap-type:x mandatory}
+#book.pv{overflow-y:auto;overflow-x:hidden}
+.page{direction:ltr;flex:none;position:relative;scroll-snap-align:center;display:flex;flex-direction:column;padding:0}
+#book.ph .page{width:var(--pw);height:100%;padding:14px 10px}
+#book.pv .page{width:100%;height:var(--ph);padding:10px 14px}
+.sheet{flex:1;min-height:0;background:var(--paper);box-shadow:0 1px 0 var(--rule),0 6px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;padding:10px 18px 4px}
+.hashira{font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:2px;margin-bottom:8px;height:18px;overflow:hidden;white-space:nowrap}
+.hashira span{overflow:hidden;text-overflow:ellipsis}
+.nombre{font-size:11px;color:var(--sub);text-align:center;height:18px;padding-top:2px}
+.pbody{flex:1;min-height:0;overflow:hidden}
+.tx{writing-mode:vertical-rl;text-orientation:mixed;font-family:var(--bf);font-size:var(--fs);line-height:var(--lh);font-feature-settings:"vpal" 0;hanging-punctuation:allow-end}
+.pbody.tx{column-gap:1.6em;column-rule:1px solid var(--rule);column-fill:auto;block-size:100%;inline-size:100%}
+#text{background:var(--paper);box-shadow:0 1px 0 var(--rule),0 6px 18px rgba(0,0,0,.18)}
+.tx p{margin:0;text-indent:0}
+.tx p.ind{padding-inline-start:calc(var(--ind)*1em)}
+.tx p.blank{block-size:1em}
+.tx .ttl{font-weight:800;font-size:1.5em;letter-spacing:.12em;margin-inline-end:.4em}
+.tx .ttl2{font-size:1.05em;color:var(--sub);margin-inline-start:1em}
+.tx .au{font-family:var(--hf);font-weight:700;font-size:.95em;padding-inline-start:10em;margin-inline-end:2em}
+.tx h3{font:700 1.15em/inherit var(--hf);margin:0 .6em 0 1.2em;padding-inline-start:2em;letter-spacing:.06em}
+.tx h3.dai{font-size:1.35em}
+.tx p.kai{block-size:1em;border-inline-start:1px dashed var(--rule);margin:0 1em}
+.tx p.oku{font-family:var(--hf);font-size:.68em;color:var(--sub);line-height:1.7}
+.tx p.oku1{margin-inline-start:2.5em;padding-inline-start:.8em;border-inline-start:1px solid var(--rule)}
 ruby rt{font-size:.5em;font-family:var(--bf);color:var(--sub)}
 :root.noruby ruby rt{display:none}
 .tcy{text-combine-upright:all;-webkit-text-combine:horizontal}
@@ -61,18 +73,19 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 .msg{direction:ltr;margin:auto;color:var(--sub);font-size:16px;text-align:center;line-height:1.8;padding:20px}
 .msg b{color:var(--ink)}
 #prog{height:3px;background:var(--rule)}#prog i{display:block;height:100%;background:var(--shu);width:0;margin-left:auto}
-/* 横から出る板 */
-.side{position:fixed;top:0;left:0;bottom:0;width:min(380px,100vw);background:var(--paper);color:var(--ink);border-right:2px solid var(--ink);box-shadow:6px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
+#meas{position:fixed;left:-30000px;top:0;visibility:hidden}
+.side{position:fixed;top:0;left:0;bottom:0;width:min(400px,100vw);background:var(--paper);color:var(--ink);border-right:2px solid var(--ink);box-shadow:6px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
 .side.open{transform:none}
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
 .side .top{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--rule)}.side .top b{flex:1;font-size:17px}
 .side .scrl{flex:1;overflow-y:auto;padding:6px 14px 18px}
-.side .x{border:1px solid var(--rule);background:transparent;border-radius:4px;min-height:36px;min-width:36px;cursor:pointer}
+.side .x{border:1px solid var(--rule);background:transparent;border-radius:4px;min-height:36px;min-width:36px;cursor:pointer;color:var(--ink)}
 .side label{display:block;font-size:13px;color:var(--sub);margin:14px 0 4px}
 .rng{display:flex;align-items:center;gap:10px}.rng input{flex:1;accent-color:var(--shu)}.rng output{min-width:4em;text-align:right;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
-.chips button{border:1px solid var(--rule);background:transparent;border-radius:14px;padding:3px 10px;font-size:14px;cursor:pointer;min-height:34px}
+.chips button{border:1px solid var(--rule);background:transparent;border-radius:14px;padding:3px 10px;font-size:14px;cursor:pointer;min-height:34px;color:var(--ink)}
 .chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:disabled{opacity:.35}
 .pl{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);padding:9px 2px;cursor:pointer;font:inherit}
 .pl:hover,.pl.cur{background:color-mix(in srgb,var(--shu) 12%,transparent)}
 .pl b{font-size:16px;font-family:var(--bf)}.pl small{display:block;color:var(--sub);font-size:12.5px}
@@ -80,36 +93,50 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 .pl i.m{background:var(--shu);color:#fff;border-color:var(--shu)}
 .pl.dim{opacity:.55}
 .note{font-size:12.5px;color:var(--sub);line-height:1.6}
-.wk{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);padding:8px 2px;cursor:pointer;font:inherit}
+.crumb{display:flex;align-items:center;gap:6px;margin:6px 0}.crumb button{white-space:nowrap;flex:none;border:1px solid var(--rule);background:transparent;border-radius:4px;padding:2px 10px;min-height:32px;cursor:pointer;color:var(--ink)}
+.crumb b{font-family:var(--bf);font-size:17px;white-space:nowrap}
+.wk{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);padding:8px 2px;cursor:pointer;font:inherit}
 .wk:hover{background:color-mix(in srgb,var(--shu) 12%,transparent)}
-.wk b{font-family:var(--bf);font-size:15.5px}.wk small{color:var(--sub);font-size:12.5px;margin-left:.6em}.wk em{font-style:normal;font-size:11px;color:#fff;background:var(--shu);border-radius:3px;padding:0 4px;margin-left:6px}
+.wk .tt{flex:1;min-width:0}
+.wk b{font-family:var(--bf);font-size:15.5px}.wk .st{font-family:var(--bf);font-size:14px;margin-left:.5em}
+.wk small{display:block;color:var(--sub);font-size:12px}
+.wk .yr{flex:none;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.wk em{font-style:normal;font-size:11px;color:#fff;background:var(--shu);border-radius:3px;padding:0 4px;margin-left:6px}
+.wk.ser b::after{content:'▸';margin-left:.4em;color:var(--sub)}.wk.ser.open b::after{content:'▾'}
+.wk.sub{padding-left:1.4em}
+.era{font-size:12px;color:var(--sub);border-bottom:1px solid var(--rule);margin-top:12px;padding:2px 0;font-weight:700}
+.aub{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);padding:10px 2px;cursor:pointer;font:inherit}
+.aub:hover{background:color-mix(in srgb,var(--shu) 12%,transparent)}.aub b{font-family:var(--bf);font-size:16px}.aub small{color:var(--sub);font-size:12.5px}
 #wq{width:100%;font-size:16px;min-height:40px;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:4px;margin:8px 0}
+#busy{position:absolute;inset:auto 0 0 0;text-align:center;font-size:12px;color:var(--sub);padding:4px;pointer-events:none}
 </style>
 </head>
 <body>
 <header class="bar">
+  <button id="bBack" title="地図・図鑑にもどる">← 地図へ</button>
   <button id="bWorks" title="作品をえらぶ">作品</button>
   <h1 id="hT">よむ<small>文学ずかん 縦書きビューワー</small></h1>
   <div class="grp">
     <input type="search" id="q" placeholder="本文の語をさがす" aria-label="本文の語をさがす" enterkeyhint="search">
-    <button id="bPrev" title="前の箇所（右へ）" disabled>前</button>
+    <button id="bPrev" title="前の箇所" disabled>前</button>
     <span class="n" id="hitN"></span>
-    <button id="bNext" title="次の箇所（左へ）" disabled>次</button>
+    <button id="bNext" title="次の箇所" disabled>次</button>
   </div>
   <div class="grp">
     <button id="bPlaces" title="この作品の地名" disabled>地名</button>
-    <button id="bSet" title="文字の大きさ・色など">設定</button>
+    <button id="bSet" title="表示・文字・色">設定</button>
     <a class="b" id="aCard" href="#" target="_blank" rel="noopener" hidden>図書カード</a>
   </div>
   <span class="stat" id="stat"></span>
 </header>
 <div id="prog"><i></i></div>
-<div id="wrap"><main id="book" tabindex="0" aria-label="本文"><div class="msg">読みこみ中…</div></main></div>
+<div id="wrap"><main id="book" class="scroll" tabindex="0" aria-label="本文"><div class="msg">読みこみ中…</div></main><div id="busy" hidden></div></div>
+<div id="meas"></div>
 
 <aside class="side" id="pWorks" aria-label="作品をえらぶ">
   <div class="top"><b>作品をえらぶ</b><button class="x" data-close>✕</button></div>
   <div class="scrl">
-    <input type="search" id="wq" placeholder="作品名・作者でしぼる">
+    <input type="search" id="wq" placeholder="作品名・副題・作家でさがす">
     <div id="wList"></div>
   </div>
 </aside>
@@ -124,14 +151,16 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 <aside class="side" id="pSet" aria-label="設定">
   <div class="top"><b>設定</b><button class="x" data-close>✕</button></div>
   <div class="scrl">
+    <label>表示のしかた</label><div class="chips" id="sMode"><button data-v="scroll">巻物（ページなし）</button><button data-v="ph">ページ・横にめくる</button><button data-v="pv">ページ・縦にスクロール</button></div>
+    <label>段組（ページのとき）</label><div class="chips" id="sCols"><button data-v="1">1段</button><button data-v="2">2段</button><button data-v="3">3段</button></div>
     <label>文字の大きさ</label><div class="rng"><input type="range" id="sFs" min="14" max="30" step="1"><output id="oFs"></output></div>
-    <label>1行の字数</label><div class="rng"><input type="range" id="sCpl" min="16" max="50" step="1"><output id="oCpl"></output></div>
+    <label>1行の字数（巻物のとき）</label><div class="rng"><input type="range" id="sCpl" min="16" max="50" step="1"><output id="oCpl"></output></div>
     <label>行間</label><div class="rng"><input type="range" id="sLh" min="1.4" max="2.4" step="0.05"><output id="oLh"></output></div>
-    <label>紙と文字の色</label><div class="chips" id="sTheme"><button data-v="">おまかせ</button><button data-v="light">古い紙</button><button data-v="white">白い紙</button><button data-v="dark">夜</button></div>
+    <label>紙と文字の色</label><div class="chips" id="sTheme"><button data-v="map">地図に合わせる</button><button data-v="light">古い紙</button><button data-v="white">白い紙</button><button data-v="dark">夜</button></div>
     <label>書体</label><div class="chips" id="sFont"><button data-v="">明朝</button><button data-v="goth">ゴシック</button></div>
     <label>ふりがな</label><div class="chips" id="sRuby"><button data-v="1">出す</button><button data-v="0">出さない</button></div>
     <p style="margin-top:18px"><button class="x" id="sReset" style="padding:4px 12px">はじめの設定にもどす</button></p>
-    <p class="note" style="margin-top:18px">本文：青空文庫（aozorahack／aozorabunko_text 経由で読みこみ）。ふりがな・見出しは青空文庫の記法から組みなおしたもので、外字（※）は注記を出すだけにしています。</p>
+    <p class="note" style="margin-top:18px">「地図に合わせる」は、地図（青空文庫マップ）の「見た目」で選んだ配色を使います。地図と同じサイトに置いたときに効きます。<br>本文：青空文庫（aozorahack／aozorabunko_text 経由）。外字（※）は注記を出すだけにしています。</p>
   </div>
 </aside>
 
@@ -141,251 +170,370 @@ const TRIAL={"43042":{"pl":[["麻布六本木","舞台","東京都港区",["麻�
 const RAW='https://raw.githubusercontent.com/aozorahack/aozorabunko_text/master/cards/';
 const $=s=>document.querySelector(s);
 const book=$('#book');
-let W=null, hits=[], hi=-1, plMode='map';
+let W=null, PARAS=[], hits=[], hi=-1, plMode='map', RX=null, layoutGen=0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=new URLSearchParams(location.search);
+
+/* ---------- 地図の配色 ---------- */
+const MAPPAL={washi:['#f6f4ef','#fff','#222','#6b6760','#e2ddd3','#2f6f8f'],yoru:['#1b1c1e','#25272a','#e9e6df','#a29d94','#3a3c40','#6fb3d2'],
+ai:['#eef2f8','#fbfcfe','#1a2338','#5b6680','#d5dcea','#264b8f'],matcha:['#f1f3ea','#fbfcf7','#26301e','#646d57','#dde3cf','#4d7a2f'],
+sakura:['#fbf1f2','#fffafa','#3a2228','#80646a','#efd9dd','#b44a66'],sumi:['#f3f3f1','#ffffff','#111111','#666666','#dddddd','#333333'],
+kosho:['#efe6d2','#f8f1e0','#3b2e1c','#7a6a52','#dccfb2','#8a5a2b'],kon:['#141a26','#1c2433','#e7e3d6','#9aa3b5','#2e3a50','#d9b45a']};
+const DARKPAL=new Set(['yoru','kon']);
+function mapTheme(){let t='';try{t=(JSON.parse(localStorage.getItem('aozoraMapLook')||'{}').theme)||''}catch(e){}
+  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'yoru':'washi';return MAPPAL[t]?t:'washi'}
 
 /* ---------- 設定 ---------- */
-const DEF={fs:19,cpl:34,lh:1.85,theme:'',font:'',ruby:'1'};
+const DEF={mode:'scroll',cols:'1',fs:19,cpl:34,lh:1.85,theme:'map',font:'',ruby:'1'};
 let C={...DEF};
 try{Object.assign(C,JSON.parse(localStorage.getItem('yomu.cfg')||'{}'))}catch(e){}
+if(C.theme==='')C.theme='map';
 function saveC(){try{localStorage.setItem('yomu.cfg',JSON.stringify(C))}catch(e){}}
 function applyC(){
-  const r=document.documentElement.style;
+  const h=document.documentElement,r=h.style;
   r.setProperty('--fs',C.fs+'px');r.setProperty('--cpl',C.cpl);r.setProperty('--lh',C.lh);
-  const h=document.documentElement;
-  C.theme?h.dataset.theme=C.theme:delete h.dataset.theme;
+  ['--bg','--paper','--ink','--sub','--rule','--shu','--bar','--barink','--hit'].forEach(k=>r.removeProperty(k));
+  delete h.dataset.theme;
+  if(C.theme==='map'){
+    const t=mapTheme(),p=MAPPAL[t];h.dataset.theme=DARKPAL.has(t)?'dark':'light';
+    r.setProperty('--bg',p[0]);r.setProperty('--paper',p[1]);r.setProperty('--ink',p[2]);r.setProperty('--sub',p[3]);r.setProperty('--rule',p[4]);r.setProperty('--shu',p[5]);
+    r.setProperty('--bar',p[2]);r.setProperty('--barink',p[1]);
+    r.setProperty('--hit',DARKPAL.has(t)?'#7a6214':'#f3d36b');
+  }else h.dataset.theme=C.theme;
   C.font?h.dataset.font=C.font:delete h.dataset.font;
   h.classList.toggle('noruby',C.ruby==='0');
   $('#sFs').value=C.fs;$('#oFs').textContent=C.fs+'px';
   $('#sCpl').value=C.cpl;$('#oCpl').textContent=C.cpl+'字';
   $('#sLh').value=C.lh;$('#oLh').textContent=(+C.lh).toFixed(2);
-  for(const[id,k]of[['#sTheme','theme'],['#sFont','font'],['#sRuby','ruby']])
-    $(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===C[k]));
+  for(const[id,k]of[['#sMode','mode'],['#sCols','cols'],['#sTheme','theme'],['#sFont','font'],['#sRuby','ruby']])
+    $(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(C[k])));
+  $('#sCols').querySelectorAll('button').forEach(b=>b.disabled=C.mode==='scroll');
+  $('#sCpl').disabled=C.mode!=='scroll';
 }
-function keepPlace(fn){const f=fracNow();fn();requestAnimationFrame(()=>toFrac(f))}
-$('#sFs').oninput=e=>keepPlace(()=>{C.fs=+e.target.value;applyC();saveC()});
-$('#sCpl').oninput=e=>keepPlace(()=>{C.cpl=+e.target.value;applyC();saveC()});
-$('#sLh').oninput=e=>keepPlace(()=>{C.lh=+e.target.value;applyC();saveC()});
-for(const[id,k]of[['#sTheme','theme'],['#sFont','font'],['#sRuby','ruby']])
-  $(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;keepPlace(()=>{C[k]=b.dataset.v;applyC();saveC()})};
-$('#sReset').onclick=()=>keepPlace(()=>{C={...DEF};applyC();saveC()});
+let relayT=0;
+function changed(re){applyC();saveC();if(re&&W&&W.doc){clearTimeout(relayT);relayT=setTimeout(()=>{const a=anchorNow();layout(a)},250)}}
+$('#sFs').oninput=e=>{C.fs=+e.target.value;changed(true)};
+$('#sCpl').oninput=e=>{C.cpl=+e.target.value;changed(true)};
+$('#sLh').oninput=e=>{C.lh=+e.target.value;changed(true)};
+for(const[id,k,re]of[['#sMode','mode',1],['#sCols','cols',1],['#sTheme','theme',0],['#sFont','font',1],['#sRuby','ruby',1]])
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;C[k]=b.dataset.v;changed(re)};
+$('#sReset').onclick=()=>{C={...DEF};changed(true)};
+addEventListener('storage',e=>{if(e.key==='aozoraMapLook'&&C.theme==='map')applyC()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(C.theme==='map')applyC()});
 applyC();
 
-/* ---------- 板の開け閉め ---------- */
+/* ---------- 板 ---------- */
 function openP(id){document.querySelectorAll('.side').forEach(s=>s.classList.toggle('open',s.id===id))}
 function closeP(){document.querySelectorAll('.side').forEach(s=>s.classList.remove('open'))}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeP);
-$('#bWorks').onclick=()=>{renderWorks();openP('pWorks');setTimeout(()=>$('#wq').focus(),50)};
+$('#bWorks').onclick=()=>{openP('pWorks');renderWorks()};
 $('#bSet').onclick=()=>openP('pSet');
 $('#bPlaces').onclick=()=>{renderPlaces();openP('pPlaces')};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
+/* 地図へもどる：地図から開いたタブなら閉じて地図のタブへ。直接開いたときは地図を開く */
+$('#bBack').onclick=()=>{
+  let op=null;try{op=window.opener&&!window.opener.closed?window.opener:null}catch(e){}
+  if(op){try{op.focus()}catch(e){}window.close();setTimeout(()=>{location.href='index.html'},300)}
+  else location.href='index.html';
+};
 
 /* ---------- 青空文庫の本文を組む ---------- */
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KANJI='[\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF々〆〇ヶ仝〻]';
-const reRubyBar=/｜([^｜《]+?)《([^》]+)》/g;
-const reRubyK=new RegExp('('+KANJI+'+)《([^》]+)》','g');
-/* 1行を「部品」の列にする：{b:本文, r:ふりがな, g:外字注記} */
+const reAll=new RegExp('｜([^｜《]+?)《([^》]+)》|('+KANJI+'+)《([^》]+)》|\u0001([^\u0002]*)\u0002','g');
 function units(line){
-  const out=[];let i=0;
-  // 外字・注記を先に印へ
   line=line.replace(/※［＃([^］]*)］/g,(m,a)=>'\u0001'+a+'\u0002').replace(/［＃[^］]*］/g,'');
-  const toks=[];
-  const re=new RegExp(reRubyBar.source+'|'+reRubyK.source+'|\u0001([^\u0002]*)\u0002','g');
-  let m,last=0;
-  while((m=re.exec(line))){
+  const out=[];let m,last=0;reAll.lastIndex=0;
+  while((m=reAll.exec(line))){
     if(m.index>last)out.push({b:line.slice(last,m.index)});
-    if(m[1]!==undefined)out.push({b:m[1],r:m[2]});
-    else if(m[3]!==undefined)out.push({b:m[3],r:m[4]});
-    else out.push({b:'※',g:m[5]});
-    last=re.lastIndex;
+    if(m[1]!==undefined)out.push({b:m[1],r:m[2]});else if(m[3]!==undefined)out.push({b:m[3],r:m[4]});else out.push({b:'※',g:m[5]});
+    last=reAll.lastIndex;
   }
   if(last<line.length)out.push({b:line.slice(last)});
-  // 残った《》は落とす
-  return out.map(u=>u.r||u.g?u:{b:u.b.replace(/《[^》]*》/g,'').replace(/[｜]/g,'')}).filter(u=>u.b);
+  return out.map(u=>u.r||u.g?u:{b:u.b.replace(/《[^》]*》/g,'').replace(/｜/g,'')}).filter(u=>u.b);
 }
+const plainOf=us=>us.map(u=>u.b).join('');
 function tcy(s){return esc(s).replace(/(^|[^0-9A-Za-z])([0-9]{2}|[!?]{2})(?=$|[^0-9A-Za-z])/g,'$1<span class="tcy">$2</span>')}
-/* 部品の列を、さがす語の印つきで HTML に */
-function unitsHTML(us,rx){
-  const plain=us.map(u=>u.b).join('');
-  const ranges=[];
-  if(rx){rx.lastIndex=0;let m;while((m=rx.exec(plain))){if(!m[0].length){rx.lastIndex++;continue}ranges.push([m.index,m.index+m[0].length])}}
-  let pos=0,h='';
-  const inR=(a,b)=>ranges.some(([s,e])=>a<e&&b>s);
-  for(const u of us){
-    const a=pos,b=pos+u.b.length;pos=b;
-    if(u.g){h+=`<span class="gj" title="${esc(u.g)}">※</span>`;continue}
-    if(u.r){const x=`<ruby>${esc(u.b)}<rt>${esc(u.r)}</rt></ruby>`;h+=inR(a,b)?`<mark>${x}</mark>`:x;continue}
-    // 地の文：範囲で切る
-    let cut=[a,b];for(const[s,e]of ranges){if(s>a&&s<b)cut.push(s);if(e>a&&e<b)cut.push(e)}
-    cut=[...new Set(cut)].sort((x,y)=>x-y);
-    for(let k=0;k<cut.length-1;k++){const s=u.b.slice(cut[k]-a,cut[k+1]-a);h+=inR(cut[k],cut[k+1])?`<mark>${tcy(s)}</mark>`:tcy(s)}
-  }
-  return h;
-}
+function zen(s){return +s.replace(/[０-９]/g,c=>c.charCodeAt(0)-0xFF10)}
 function parseAozora(txt){
   const L=txt.replace(/\r\n?/g,'\n').replace(/^\uFEFF/,'').split('\n');
   let i=0;const head=[];
   while(i<L.length&&L[i].trim()!==''&&!/^-{5,}/.test(L[i])){head.push(L[i].trim());i++}
-  // 記号の説明ブロックを飛ばす
   let j=i;while(j<L.length&&L[j].trim()==='')j++;
   if(/^-{5,}/.test(L[j]||'')){let k=j+1;while(k<L.length&&!/^-{5,}/.test(L[k]))k++;i=k+1}else i=j;
   let end=L.length;for(let k=L.length-1;k>i;k--){if(/^底本：/.test(L[k])){end=k;break}}
   return {head,body:L.slice(i,end),oku:L.slice(end).filter(s=>s.trim())};
 }
-function buildHTML(doc,rx){
-  let h='';
-  const hd=doc.head;
-  if(hd.length){
-    h+=`<p class="ttl">${unitsHTML(units(hd[0]),null)}</p>`;
-    for(const s of hd.slice(1,-1))h+=`<p class="ttl2">${unitsHTML(units(s),null)}</p>`;
-    if(hd.length>1)h+=`<p class="au">${unitsHTML(units(hd[hd.length-1]),null)}</p>`;
-  }
+/* 段落の列にする：{k:種類, us:部品, ind:字下げ, cls} */
+function toParas(doc){
+  const out=[],hd=doc.head;
+  if(hd.length){out.push({k:'p',cls:'ttl',us:units(hd[0])});
+    hd.slice(1,-1).forEach(s=>out.push({k:'p',cls:'ttl2',us:units(s)}));
+    if(hd.length>1)out.push({k:'p',cls:'au',us:units(hd[hd.length-1])});}
   let ind=0;
-  for(const raw of doc.body){
-    let line=raw;
-    // 字下げ・見出し・改ページ
-    if(/［＃改ページ］|［＃改丁］/.test(line)&&line.replace(/［＃[^］]*］/g,'').trim()===''){h+='<hr class="kai">';continue}
+  for(const line of doc.body){
+    if(/［＃改ページ］|［＃改丁］/.test(line)&&line.replace(/［＃[^］]*］/g,'').trim()===''){out.push({k:'p',cls:'kai',us:[]});continue}
     let m;
     if((m=line.match(/［＃ここから([０-９0-9]+)字下げ/))){ind=zen(m[1]);continue}
     if(/［＃ここで字下げ終わり］/.test(line)){ind=0;continue}
     let li=ind;if((m=line.match(/^［＃([０-９0-9]+)字下げ］/)))li=zen(m[1]);
     const hm=line.match(/［＃「(.+?)」は(大|中|小)見出し］/);
     const us=units(line);
-    if(!us.length||us.map(u=>u.b).join('').trim()===''){h+='<p class="blank"></p>';continue}
-    if(hm){h+=`<h3 class="${hm[2]==='大'?'dai':''}">${unitsHTML(us,rx)}</h3>`;continue}
-    h+=`<p${li?` class="ind" style="--ind:${li}"`:''}>${unitsHTML(us,rx)}</p>`;
+    if(!plainOf(us).trim()){out.push({k:'p',cls:'blank',us:[]});continue}
+    if(hm){out.push({k:'h3',cls:hm[2]==='大'?'dai':'',us});continue}
+    out.push({k:'p',cls:li?'ind':'',ind:li,us});
   }
-  if(doc.oku.length)h+=`<div class="oku">${doc.oku.map(s=>`<p>${esc(s)}</p>`).join('')}</div>`;
-  return h;
+  doc.oku.forEach((s,x)=>out.push({k:'p',cls:'oku'+(x===0?' oku1':''),us:[{b:s}]}));
+  out.forEach(p=>{p.plain=plainOf(p.us);p.len=p.plain.length});
+  return out;
 }
-function zen(s){return +s.replace(/[０-９]/g,c=>c.charCodeAt(0)-0xFF10)}
+function setRanges(rx){PARAS.forEach(p=>{p.rg=[];if(!rx||!p.len||/ttl|au|oku/.test(p.cls||''))return;rx.lastIndex=0;let m;while((m=rx.exec(p.plain))){if(!m[0].length){rx.lastIndex++;continue}p.rg.push([m.index,m.index+m[0].length])}})}
+/* 段落の a〜b 文字目を HTML に */
+function paraHTML(p,a,b){
+  if(a===undefined){a=0;b=p.len}
+  const rg=p.rg||[],inR=(x,y)=>rg.some(([s,e])=>x<e&&y>s);
+  let pos=0,h='';
+  for(const u of p.us){
+    const ua=pos,ub=pos+u.b.length;pos=ub;
+    if(ub<=a||ua>=b)continue;
+    if(u.g){h+=`<span class="gj" title="${esc(u.g)}">※</span>`;continue}
+    if(u.r){const x=`<ruby>${esc(u.b)}<rt>${esc(u.r)}</rt></ruby>`;h+=inR(ua,ub)?`<mark>${x}</mark>`:x;continue}
+    const s0=Math.max(a,ua),e0=Math.min(b,ub);
+    let cut=[s0,e0];for(const[s,e]of rg){if(s>s0&&s<e0)cut.push(s);if(e>s0&&e<e0)cut.push(e)}
+    cut=[...new Set(cut)].sort((x,y)=>x-y);
+    for(let k=0;k<cut.length-1;k++){const s=u.b.slice(cut[k]-ua,cut[k+1]-ua);h+=inR(cut[k],cut[k+1])?`<mark>${tcy(s)}</mark>`:tcy(s)}
+  }
+  const tag=p.k==='h3'?'h3':'p';
+  const cls=(p.cls||'')+(a>0?' cont':'');
+  const st=p.ind&&a===0?` style="--ind:${p.ind}"`:(p.ind?` style="--ind:${p.ind}"`:'');
+  return `<${tag} class="${cls.trim()}"${st} data-i="${p.i}" data-a="${a}">${h}</${tag}>`;
+}
+/* ルビの途中で切らないための切れ目 */
+function snap(p,k){let pos=0;for(const u of p.us){const ub=pos+u.b.length;if((u.r||u.g)&&k>pos&&k<ub)return pos;pos=ub;if(pos>=k)break}return k}
+
+/* ---------- 組む（巻物／ページ） ---------- */
+function anchorNow(){
+  // 今見ているあたりの段落と文字位置
+  const r=book.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const el=document.elementFromPoint(C.mode==='scroll'?r.right-40:cx,C.mode==='scroll'?cy:cy);
+  const p=el&&el.closest&&el.closest('[data-i]');
+  if(p)return {i:+p.dataset.i,a:+p.dataset.a};
+  return null;
+}
+async function layout(anchor){
+  const gen=++layoutGen;
+  book.className=C.mode;
+  hits=[];hi=-1;
+  if(C.mode==='scroll'){
+    book.innerHTML=`<article id="text" class="tx">${PARAS.map(p=>paraHTML(p)).join('')}</article>`;
+    afterLayout(anchor);return;
+  }
+  // ページの大きさ
+  const bw=book.clientWidth,bh=book.clientHeight;
+  const pw=C.mode==='ph'?bw:bw, ph=C.mode==='ph'?bh:Math.max(320,bh);
+  document.documentElement.style.setProperty('--pw',pw+'px');document.documentElement.style.setProperty('--ph',ph+'px');
+  book.innerHTML='';
+  const meas=$('#meas');
+  meas.innerHTML=`<div class="page" style="width:${pw}px;height:${ph}px;padding:${C.mode==='ph'?'14px 10px':'10px 14px'}"><div class="sheet"><div class="hashira"><span>x</span></div><div class="pbody tx" style="columns:${C.cols}"></div><div class="nombre">1</div></div></div>`;
+  const body=meas.querySelector('.pbody');
+  const fits=()=>body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1;
+  const pages=[];let cur=[];
+  const busy=$('#busy');busy.hidden=false;
+  let t0=performance.now();
+  for(let i=0;i<PARAS.length;i++){
+    const p=PARAS[i];let a=0;
+    while(true){
+      const html=paraHTML(p,a,p.len);
+      body.insertAdjacentHTML('beforeend',html);
+      if(fits()){cur.push(html);break}
+      body.lastElementChild.remove();
+      // 入るところまで（文字単位で二分探索）
+      let lo=a,hi2=p.len;
+      while(lo<hi2){const mid=Math.ceil((lo+hi2)/2);body.insertAdjacentHTML('beforeend',paraHTML(p,a,mid));const ok=fits();body.lastElementChild.remove();if(ok)lo=mid;else hi2=mid-1}
+      let k=snap(p,lo);
+      if(k>a){cur.push(paraHTML(p,a,k));a=k}
+      else if(!cur.length){cur.push(paraHTML(p,a,Math.min(p.len,a+1)));a=a+1} // どうしても入らないとき
+      pages.push(cur);cur=[];body.innerHTML='';
+      if(a>=p.len)break;
+    }
+    if(performance.now()-t0>40){busy.textContent=`ページを組んでいます… ${Math.round(i/PARAS.length*100)}%`;await new Promise(r=>setTimeout(r,0));t0=performance.now();if(gen!==layoutGen)return}
+  }
+  if(cur.length)pages.push(cur);
+  meas.innerHTML='';busy.hidden=true;
+  const hd=esc((W.title||'')+(W.sub?'　'+W.sub:'')),au=esc(W.author||'');
+  book.innerHTML=pages.map((pg,x)=>`<section class="page" data-pg="${x}"><div class="sheet"><div class="hashira"><span>${x%2?hd:au}</span><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${C.cols}">${pg.join('')}</div><div class="nombre">${x+1}／${pages.length}</div></div></section>`).join('');
+  afterLayout(anchor);
+}
+function afterLayout(anchor){
+  hits=[...book.querySelectorAll('mark')];
+  updHits();
+  if(anchor&&anchor.hit!==undefined&&hits.length){go(anchor.hit);return}
+  if(anchor&&anchor.i!==undefined){const el=findAt(anchor.i,anchor.a);if(el){showEl(el);onScroll();return}}
+  if(anchor&&anchor.frac!==undefined){toFrac(anchor.frac);onScroll();return}
+  toFrac(0);onScroll();
+}
+function findAt(i,a){let best=null;book.querySelectorAll(`[data-i="${i}"]`).forEach(e=>{if(+e.dataset.a<=a)best=e});return best||book.querySelector(`[data-i="${i}"]`)}
+function showEl(el){
+  if(C.mode==='scroll'){el.scrollIntoView({block:'center',inline:'start'});return}
+  const pg=el.closest('.page');if(pg)pg.scrollIntoView({block:'start',inline:'center'});
+}
 
 /* ---------- 読みこみ ---------- */
-const P=new URLSearchParams(location.search);
-async function load(id,q,n){
+async function load(id,q,n,info){
+  info=info||{};
   let it=IDX[id];
-  // 地図（index.html）から来たときは、本文の場所・作品名・作家名をURLで受け取れる
-  if(!it&&P.get('p')&&String(+P.get('id'))===id)it=[P.get('t')||'（作品名なし）',P.get('a')||'',P.get('p').replace(/^\/+|\.\./g,''),''];
-  if(!it){book.innerHTML='<div class="msg">この作品はまだ入っていません。<br>左上の「作品」からえらんでください。</div>';$('#stat').textContent='';return}
-  W={id,title:it[0],author:it[1],path:it[2],doc:null};
-  $('#hT').innerHTML=`${esc(it[0])}<small>${esc(it[1])}</small>`;
-  document.title=`${it[0]}（${it[1]}）― よむ`;
-  const pid=it[2].split('/')[0];
+  const path=info.p||(P.get('p')&&String(+P.get('id'))===id?P.get('p').replace(/^\/+|\.\./g,''):'')||(it&&it[2]);
+  if(!path){book.innerHTML='<div class="msg">この作品の本文の場所がわかりません。<br>左上の「作品」からえらんでください。</div>';$('#stat').textContent='';return}
+  W={id,title:info.t||P.get('t')||(it&&it[0])||'',sub:info.st||(it&&it[3])||'',author:info.a||P.get('a')||(it&&it[1])||'',path,doc:null};
+  $('#hT').innerHTML=`${esc(W.title)}${W.sub?'<small>'+esc(W.sub)+'</small>':''}<small>${esc(W.author)}</small>`;
+  document.title=`${W.title}${W.sub?' '+W.sub:''}（${W.author}）― よむ`;
+  const pid=path.split('/')[0];
   const ac=$('#aCard');ac.hidden=false;ac.href=`https://www.aozora.gr.jp/cards/${pid}/card${id}.html`;
   $('#bPlaces').disabled=!TRIAL[id];
-  book.innerHTML='<div class="msg">本文を読みこみ中…</div>';
+  book.className='scroll';book.innerHTML='<div class="msg">本文を読みこみ中…</div>';
   try{
-    const r=await fetch(RAW+it[2]);
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    const buf=await r.arrayBuffer();
-    W.doc=parseAozora(new TextDecoder('shift_jis').decode(buf));
-  }catch(e){
-    book.innerHTML=`<div class="msg"><b>本文を読みこめませんでした。</b><br>${esc(String(e.message||e))}<br>ネットにつながっているか確かめて、もう一度ひらいてください。</div>`;return;
-  }
+    const r=await fetch(RAW+path);if(!r.ok)throw new Error('HTTP '+r.status);
+    W.doc=parseAozora(new TextDecoder('shift_jis').decode(await r.arrayBuffer()));
+  }catch(e){book.innerHTML=`<div class="msg"><b>本文を読みこめませんでした。</b><br>${esc(String(e.message||e))}<br>ネットにつながっているか確かめて、もう一度ひらいてください。</div>`;return}
+  PARAS=toParas(W.doc);PARAS.forEach((p,i)=>p.i=i);
   $('#q').value=q||'';
-  render(q,n);
+  search(q,n,true);
 }
 function mkRx(q){
   const ws=(q||'').split(/[|｜、,，\s]+/).map(s=>s.trim()).filter(Boolean);
-  if(!ws.length)return null;
-  ws.sort((a,b)=>b.length-a.length);
+  if(!ws.length)return null;ws.sort((a,b)=>b.length-a.length);
   return new RegExp(ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 }
-function render(q,n){
-  const rx=mkRx(q);
-  book.innerHTML=`<article id="text">${buildHTML(W.doc,rx)}</article>`;
-  hits=[...book.querySelectorAll('mark')];
-  hi=-1;
-  updHits();
-  if(hits.length){go(Math.min(Math.max((+n||1)-1,0),hits.length-1))}
-  else{
-    // 前に読んだところへ
-    let f=0;try{f=+(localStorage.getItem('yomu.pos.'+W.id)||0)}catch(e){}
-    requestAnimationFrame(()=>toFrac(q?0:f));
-    if(q)$('#hitN').textContent='0件';
-  }
+async function search(q,n,first){
+  RX=mkRx(q);setRanges(RX);
+  let anchor=null;
+  if(q)anchor={hit:Math.max((+n||1)-1,0)};
+  else if(first){let f=0;try{f=+(localStorage.getItem('yomu.pos.'+W.id)||0)}catch(e){}anchor={frac:f}}
+  else anchor=anchorNow();
+  await layout(anchor);
+  if(q&&!hits.length)$('#hitN').textContent='0件';
   setURL(q,hits.length?hi+1:0);
-  onScroll();
 }
-function updHits(){
-  $('#bPrev').disabled=$('#bNext').disabled=hits.length<2;
-  $('#hitN').textContent=hits.length?`${hi+1}／${hits.length}`:'';
-}
+function updHits(){$('#bPrev').disabled=$('#bNext').disabled=hits.length<2;$('#hitN').textContent=hits.length?`${hi+1}／${hits.length}`:''}
 function go(k){
-  if(!hits.length)return;
-  hi=(k+hits.length)%hits.length;
+  if(!hits.length)return;hi=((k%hits.length)+hits.length)%hits.length;
   hits.forEach((h,x)=>h.classList.toggle('cur',x===hi));
   const h=hits[hi];
-  h.scrollIntoView({block:'center',inline:'center',behavior:'auto'});
+  if(C.mode==='scroll')h.scrollIntoView({block:'center',inline:'center'});else showEl(h);
   h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash');
-  updHits();setURL($('#q').value,hi+1);
+  updHits();setURL($('#q').value,hi+1);onScroll();
 }
-$('#bNext').onclick=()=>go(hi+1);
-$('#bPrev').onclick=()=>go(hi-1);
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!W||!W.doc)return;const v=$('#q').value.trim();render(v,1)}});
-$('#q').addEventListener('search',()=>{if(W&&W.doc&&!$('#q').value)render('',0)});
-function setURL(q,n){
-  if(!W)return;
-  const u=new URLSearchParams();u.set('id',W.id);if(q){u.set('q',q);if(n>1)u.set('n',n)}
-  history.replaceState(null,'','?'+u.toString());
-}
+$('#bNext').onclick=()=>go(hi+1);$('#bPrev').onclick=()=>go(hi-1);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(W&&W.doc)search($('#q').value.trim(),1)}});
+$('#q').addEventListener('search',()=>{if(W&&W.doc&&!$('#q').value)search('',0)});
+function setURL(q,n){if(!W)return;const u=new URLSearchParams();u.set('id',W.id);u.set('p',W.path);if(W.title)u.set('t',W.title);if(W.author)u.set('a',W.author);if(q){u.set('q',q);if(n>1)u.set('n',n)}history.replaceState(null,'','?'+u.toString())}
 
-/* ---------- 横に流す・位置 ---------- */
-function maxS(){return book.scrollWidth-book.clientWidth}
-function fracNow(){const m=maxS();return m>0?Math.abs(book.scrollLeft)/m:0}
-function toFrac(f){book.scrollLeft=-(f*maxS())}
-book.addEventListener('wheel',e=>{
-  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){book.scrollLeft-=e.deltaY;e.preventDefault()}
-},{passive:false});
+/* ---------- 位置・めくり ---------- */
+const horiz=()=>C.mode!=='pv';
+function maxS(){return horiz()?book.scrollWidth-book.clientWidth:book.scrollHeight-book.clientHeight}
+function fracNow(){const m=maxS();return m>0?(horiz()?Math.abs(book.scrollLeft):book.scrollTop)/m:0}
+function toFrac(f){if(horiz())book.scrollLeft=-(f*maxS());else book.scrollTop=f*maxS()}
+book.addEventListener('wheel',e=>{if(C.mode==='pv')return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){book.scrollLeft-=e.deltaY;e.preventDefault()}},{passive:false});
 book.addEventListener('keydown',e=>{
-  const w=book.clientWidth*.85;
-  if(e.key==='ArrowLeft'||e.key===' '||e.key==='PageDown'){book.scrollBy({left:-w});e.preventDefault()}
-  else if(e.key==='ArrowRight'||e.key==='PageUp'){book.scrollBy({left:w});e.preventDefault()}
+  const fw=['ArrowLeft',' ','PageDown'],bk=['ArrowRight','PageUp'];
+  if(C.mode==='pv'){if(e.key===' '||e.key==='PageDown'||e.key==='ArrowDown'){book.scrollBy({top:book.clientHeight*.9});e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowUp'){book.scrollBy({top:-book.clientHeight*.9});e.preventDefault()}return}
+  const w=C.mode==='ph'?book.clientWidth:book.clientWidth*.85;
+  if(fw.includes(e.key)){book.scrollBy({left:-w});e.preventDefault()}else if(bk.includes(e.key)){book.scrollBy({left:w});e.preventDefault()}
   else if(e.key==='Home'){toFrac(0);e.preventDefault()}else if(e.key==='End'){toFrac(1);e.preventDefault()}
 });
 let st=0;
 function onScroll(){
-  const f=fracNow();
-  $('#prog i').style.width=(f*100).toFixed(1)+'%';
-  $('#stat').textContent=W&&W.doc?Math.round(f*100)+'%':'';
+  const f=fracNow();$('#prog i').style.width=(f*100).toFixed(1)+'%';
+  let s=W&&W.doc?Math.round(f*100)+'%':'';
+  if(C.mode!=='scroll'){const n=book.querySelectorAll('.page').length;if(n){const k=Math.min(n,Math.round(f*(n-1))+1);s=`${k}／${n}ページ`}}
+  $('#stat').textContent=s;
   clearTimeout(st);st=setTimeout(()=>{if(W&&W.doc&&!$('#q').value){try{localStorage.setItem('yomu.pos.'+W.id,f.toFixed(4))}catch(e){}}},400);
 }
 book.addEventListener('scroll',onScroll,{passive:true});
+let rzT=0;addEventListener('resize',()=>{if(!W||!W.doc||C.mode==='scroll')return;clearTimeout(rzT);rzT=setTimeout(()=>layout(anchorNow()),300)});
 
-/* ---------- 地名の板 ---------- */
+/* ---------- 地名の板（お試し20作） ---------- */
 const MAPOK=new Set(['舞台','出来事','回想']);
 function renderPlaces(){
   const t=TRIAL[W&&W.id];const box=$('#plList');
   if(!t){box.innerHTML='<p class="note">この作品の地名データはまだありません。</p>';return}
   $('#plMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===plMode));
   const rows=t.pl.filter(p=>plMode==='all'||MAPOK.has(p[1]));
-  box.innerHTML=rows.map((p,k)=>`<button class="pl${MAPOK.has(p[1])?'':' dim'}" data-k="${t.pl.indexOf(p)}"><b>${esc(p[0])}</b><i class="${MAPOK.has(p[1])?'m':''}">${esc(p[1])}${p[4]?'・推定':''}</i><small>今の${esc(p[2])}</small></button>`).join('')||'<p class="note">地図に出す地名はありません。「ぜんぶ」で見てください。</p>';
+  box.innerHTML=rows.map(p=>`<button class="pl${MAPOK.has(p[1])?'':' dim'}" data-k="${t.pl.indexOf(p)}"><b>${esc(p[0])}</b><i class="${MAPOK.has(p[1])?'m':''}">${esc(p[1])}${p[4]?'・推定':''}</i><small>今の${esc(p[2])}</small></button>`).join('')||'<p class="note">地図に出す地名はありません。「ぜんぶ」で見てください。</p>';
 }
 $('#plMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;plMode=b.dataset.m;renderPlaces()};
-$('#plList').onclick=e=>{
-  const b=e.target.closest('.pl');if(!b)return;
-  const p=TRIAL[W.id].pl[+b.dataset.k];
-  const q=p[3].join('|');$('#q').value=q;render(q,1);
-  $('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',x===b));
-  if(innerWidth<700)closeP();
-};
+$('#plList').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const p=TRIAL[W.id].pl[+b.dataset.k];const q=p[3].join('|');$('#q').value=q;search(q,1);
+  $('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',x===b));if(innerWidth<700)closeP()};
 
-/* ---------- 作品の板 ---------- */
-function renderWorks(){
-  const v=$('#wq').value.trim();
-  const ids=Object.keys(IDX);
-  let list=ids.filter(id=>!v||(IDX[id][0]+IDX[id][1]+IDX[id][3]).includes(v));
-  list.sort((a,b)=>(TRIAL[b]?1:0)-(TRIAL[a]?1:0)||IDX[a][1].localeCompare(IDX[b][1],'ja')||IDX[a][0].localeCompare(IDX[b][0],'ja'));
-  const n=list.length;list=list.slice(0,300);
-  $('#wList').innerHTML=(v?'':'<p class="note">「地名」印は、お試し20作（地名データあり）。</p>')+list.map(id=>`<button class="wk" data-id="${id}"><b>${esc(IDX[id][0])}</b>${TRIAL[id]?'<em>地名</em>':''}<small>${esc(IDX[id][1])}</small></button>`).join('')+(n>300?`<p class="note">ほか ${n-300} 作。しぼりこんでください。</p>`:'');
+/* ---------- 作品をえらぶ（data フォルダの目次から） ---------- */
+let MK=null,AUW={},wView={a:null,open:new Set()};
+const ERA=y=>!y?'年がわからない作品':y<1868?'江戸':y<1912?'明治':y<1926?'大正':y<1946?'昭和（戦前）':'昭和（戦後）';
+async function getMokuji(){
+  if(MK)return MK;
+  try{const r=await fetch('data/mokuji.json',{cache:'no-cache'});if(r.ok){MK=await r.json();return MK}}catch(e){}
+  // data がないとき：中に入れてある5人ぶん
+  const by={};Object.entries(IDX).forEach(([id,v])=>{(by[v[1]]=by[v[1]]||[]).push({id,t:v[0],st:v[3],an:v[1],p:v[2],y:null,ty:'',sty:''})});
+  MK={local:true,authors:Object.keys(by).map(n=>({id:n,name:n,yomi:'',works:by[n].length}))};
+  Object.keys(by).forEach(n=>AUW[n]=by[n]);return MK;
 }
-$('#wq').oninput=renderWorks;
-$('#wList').onclick=e=>{const b=e.target.closest('.wk');if(!b)return;closeP();load(b.dataset.id,'',0)};
+async function getWorks(a){
+  if(AUW[a.id])return AUW[a.id];
+  const r=await fetch('data/'+a.file,{cache:'no-cache'});const d=await r.json();
+  AUW[a.id]=d.works.map(w=>{const m=(w.src||'').match(/cards\/(\d+)\/files\/([^/]+?)(?:\.zip|\/[^/]+\.txt)$/i);
+    return {id:String(parseInt(w.id,10)),t:w.t,st:w.st||'',an:w.an,y:w.y||null,ty:w.ty||'',sty:w.sty||'',role:w.role,p:m?m[1]+'/files/'+m[2]+'/'+m[2]+'.txt':''}});
+  return AUW[a.id];
+}
+const byYomi=(x,y)=>(x.ty||x.t).localeCompare(y.ty||y.t,'ja')||(x.sty||x.st).localeCompare(y.sty||y.st,'ja');
+const byYear=(x,y)=>(x.y&&y.y)?(x.y-y.y||byYomi(x,y)):x.y?-1:y.y?1:byYomi(x,y);
+function wkRow(w,sub){
+  return `<button class="wk${sub?' sub':''}" data-id="${w.id}"><span class="tt">${sub?'':`<b>${esc(w.t)}</b>`}${w.st?`<span class="st">${esc(w.st)}</span>`:''}${TRIAL[w.id]?'<em>地名</em>':''}${w.role==='翻訳者'?'<small>（翻訳）</small>':''}${!sub&&wView.search?`<small>${esc(w.an)}</small>`:''}</span><span class="yr">${w.y||''}</span></button>`;
+}
+async function renderWorks(){
+  const box=$('#wList');const v=$('#wq').value.trim();
+  const mk=await getMokuji();
+  if(v){
+    box.innerHTML='<p class="note">さがしています…</p>';
+    const all=[];for(const a of mk.authors){try{all.push(...await getWorks(a))}catch(e){}}
+    const hit=all.filter(w=>(w.t+w.st+w.an+w.ty+w.sty).includes(v)).sort(byYomi);
+    wView.search=true;
+    box.innerHTML=`<p class="note">${hit.length} 作品</p>`+hit.slice(0,300).map(w=>wkRow(w,false)).join('')+(hit.length>300?'<p class="note">ほかにもあります。しぼりこんでください。</p>':'');
+    wView.search=false;return;
+  }
+  if(!wView.a){
+    box.innerHTML='<p class="note">作家をえらんでください（50音順）。</p>'+mk.authors.map((a,x)=>`<button class="aub" data-x="${x}"><b>${esc(a.name)}</b><small>${a.works} 作品${a.born?'・'+a.born.slice(0,4)+'〜'+(a.died||'').slice(0,4):''}</small></button>`).join('')+(mk.local?'<p class="note">（data フォルダが見つからないので、中に入っている5人ぶんだけ出しています）</p>':'');
+    return;
+  }
+  const a=wView.a;let ws;
+  try{ws=(await getWorks(a)).slice().sort(byYear)}catch(e){box.innerHTML='<p class="note">読みこめませんでした。</p>';return}
+  // 同じ題名が2つ以上あるもの（シリーズ）はたたむ
+  const cnt={};ws.forEach(w=>cnt[w.t]=(cnt[w.t]||0)+1);
+  let h=`<div class="crumb"><button id="wBack">← 作家</button><b>${esc(a.name)}</b><small class="note">${ws.length} 作品・発表の古い順（年がわからないものは50音順で最後）</small></div>`;
+  let era='',done=new Set();
+  for(const w of ws){
+    const e=ERA(w.y);if(e!==era){h+=`<div class="era">${e}</div>`;era=e}
+    if(cnt[w.t]>1){
+      if(done.has(w.t))continue;done.add(w.t);
+      const grp=ws.filter(x=>x.t===w.t).sort(byYear),op=wView.open.has(w.t);
+      h+=`<button class="wk ser${op?' open':''}" data-ser="${esc(w.t)}"><span class="tt"><b>${esc(w.t)}</b><small>${grp.length} 話</small></span><span class="yr">${grp[0].y||''}</span></button>`;
+      if(op)h+=grp.map(x=>wkRow(x,true)).join('');
+    }else h+=wkRow(w,false);
+  }
+  box.innerHTML=h;
+  $('#wBack').onclick=()=>{wView.a=null;renderWorks()};
+}
+let wqT;$('#wq').oninput=()=>{clearTimeout(wqT);wqT=setTimeout(renderWorks,250)};
+$('#wList').onclick=async e=>{
+  const au=e.target.closest('.aub');if(au){wView.a=MK.authors[+au.dataset.x];wView.open=new Set();renderWorks();$('#wList').scrollTop=0;return}
+  const sr=e.target.closest('[data-ser]');if(sr){const t=sr.dataset.ser;wView.open.has(t)?wView.open.delete(t):wView.open.add(t);renderWorks();return}
+  const b=e.target.closest('.wk[data-id]');if(!b)return;
+  let w=null;Object.values(AUW).some(arr=>(w=arr.find(x=>x.id===b.dataset.id)));
+  closeP();
+  if(w)load(w.id,'',0,{p:w.p,t:w.t,st:w.st,a:w.an});else load(b.dataset.id,'',0);
+};
 
 /* ---------- はじめ ---------- */
 const id0=P.get('id');
 if(id0)load(String(+id0),P.get('q')||'',P.get('n')||1);
-else{book.innerHTML='<div class="msg"><b>よむ</b><br>左上の「作品」から作品をえらんでください。<br>地図や図鑑からは、作品と地名を指定して開けます。<br><small>例：yomu.html?id=127&amp;q=羅生門</small></div>';renderWorks();openP('pWorks')}
+else{book.innerHTML='<div class="msg"><b>よむ</b><br>左上の「作品」から作品をえらんでください。<br>地図や図鑑の「縦書きで読む」からも開けます。</div>';openP('pWorks');renderWorks()}
 </script>
 </body>
 </html>
