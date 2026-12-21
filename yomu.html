@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>よむ ― 文学ずかん 縦書きビューワー v0.3</title>
+<title>よむ ― 文学ずかん 縦書きビューワー v0.6</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='.9em' font-size='86' text-anchor='middle'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;800&family=Zen+Kaku+Gothic+Antique:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#d9d0bb,#14120f);--paper:light-dark(#f4eddb,#1f1c17);--ink:light-dark(#1d1a15,#e7dfca);
@@ -16,8 +15,7 @@
 --fs:19px;--lh:1.85;--cpl:34;
 --bf:"Shippori Mincho B1","Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--hf:"Zen Kaku Gothic Antique","Hiragino Sans","Yu Gothic",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root[data-theme=white]{color-scheme:light;--bg:#e9e9e6;--paper:#fff;--ink:#222;--sub:#666;--rule:#ccc}
-:root[data-font=goth]{--bf:"Zen Kaku Gothic Antique","Hiragino Sans","Yu Gothic",sans-serif}
+
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--hf);display:flex;flex-direction:column;overflow:hidden}
@@ -34,6 +32,8 @@ button,select,input{font:inherit;color:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--shu);outline-offset:1px}
 #wrap{flex:1;display:flex;min-height:0;position:relative}
 #book{flex:1;min-width:0;min-height:0;scroll-behavior:auto}
+#book.grabmode{cursor:grab}
+#book.grabbing{cursor:grabbing;user-select:none}
 /* 巻物（ページなし） */
 #book.scroll{overflow-x:auto;overflow-y:hidden;padding:18px 0;display:flex;align-items:center;direction:rtl}
 #book.scroll #text{direction:ltr;inline-size:calc(var(--fs) * var(--cpl) + 2.4em);max-inline-size:100%;block-size:auto;padding:1.2em 1.4em;flex:none}
@@ -156,11 +156,13 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
     <label>文字の大きさ</label><div class="rng"><input type="range" id="sFs" min="14" max="30" step="1"><output id="oFs"></output></div>
     <label>1行の字数（巻物のとき）</label><div class="rng"><input type="range" id="sCpl" min="16" max="50" step="1"><output id="oCpl"></output></div>
     <label>行間</label><div class="rng"><input type="range" id="sLh" min="1.4" max="2.4" step="0.05"><output id="oLh"></output></div>
-    <label>紙と文字の色</label><div class="chips" id="sTheme"><button data-v="map">地図に合わせる</button><button data-v="light">古い紙</button><button data-v="white">白い紙</button><button data-v="dark">夜</button></div>
-    <label>書体</label><div class="chips" id="sFont"><button data-v="">明朝</button><button data-v="goth">ゴシック</button></div>
+    <label>配色</label><div class="chips" id="sTheme"><button data-v="">自動</button><button data-v="washi">和紙</button><button data-v="yoru">夜</button><button data-v="ai">藍</button><button data-v="matcha">抹茶</button><button data-v="sakura">桜</button><button data-v="sumi">墨</button><button data-v="kosho">古書</button><button data-v="kon">紺と金</button></div>
+    <label>文字</label><div class="chips" id="sFont"><button data-v="">ゴシック（端末の標準）</button><button data-v="Noto Sans JP">Noto Sans JP</button><button data-v="Noto Serif JP">明朝（Noto Serif）</button><button data-v="BIZ UDPGothic">BIZ UDPゴシック</button><button data-v="BIZ UDPMincho">BIZ UDP明朝</button><button data-v="Shippori Mincho">しっぽり明朝</button><button data-v="Zen Maru Gothic">丸ゴシック</button><button data-v="Klee One">手書き風</button><button data-v="Yuji Syuku">毛筆風</button></div>
+    <label>マウスでドラッグしたとき</label><div class="chips" id="sDrag"><button data-v="select">文字を選ぶ</button><button data-v="grab">つかんで動かす</button></div>
+    <p class="note" style="margin:4px 0 0">Alt（MacはOption）を押しながらドラッグすると、逆の動きになります。スマホは指でなぞると動き、長押しで文字を選べます。</p>
     <label>ふりがな</label><div class="chips" id="sRuby"><button data-v="1">出す</button><button data-v="0">出さない</button></div>
     <p style="margin-top:18px"><button class="x" id="sReset" style="padding:4px 12px">はじめの設定にもどす</button></p>
-    <p class="note" style="margin-top:18px">「地図に合わせる」は、地図（青空文庫マップ）の「見た目」で選んだ配色を使います。地図と同じサイトに置いたときに効きます。<br>本文：青空文庫（aozorahack／aozorabunko_text 経由）。外字（※）は注記を出すだけにしています。</p>
+    <p class="note" style="margin-top:18px">配色と文字の選択肢は、地図（青空文庫マップ）の「見た目」と同じです。設定はそれぞれ別に覚えます。<br>本文：青空文庫（aozorahack／aozorabunko_text 経由）。外字（※）は注記を出すだけにしています。</p>
   </div>
 </aside>
 
@@ -180,33 +182,37 @@ ai:['#eef2f8','#fbfcfe','#1a2338','#5b6680','#d5dcea','#264b8f'],matcha:['#f1f3e
 sakura:['#fbf1f2','#fffafa','#3a2228','#80646a','#efd9dd','#b44a66'],sumi:['#f3f3f1','#ffffff','#111111','#666666','#dddddd','#333333'],
 kosho:['#efe6d2','#f8f1e0','#3b2e1c','#7a6a52','#dccfb2','#8a5a2b'],kon:['#141a26','#1c2433','#e7e3d6','#9aa3b5','#2e3a50','#d9b45a']};
 const DARKPAL=new Set(['yoru','kon']);
-function mapTheme(){let t='';try{t=(JSON.parse(localStorage.getItem('aozoraMapLook')||'{}').theme)||''}catch(e){}
-  if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'yoru':'washi';return MAPPAL[t]?t:'washi'}
+/* 配色・文字の選択肢は地図と同じ。設定はビューワーだけで覚える */
+function getLook(){return {theme:C.theme,font:C.font}}
+function setLook(k,v){C[k]=v}
+const FONT_LOADED=new Set();
+function loadFont(f){if(!f||FONT_LOADED.has(f))return;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;600;700&display=swap';document.head.appendChild(l);FONT_LOADED.add(f);
+  if(document.fonts&&document.fonts.load)document.fonts.load('16px "'+f+'"').then(()=>{if(W&&W.doc&&C.mode!=='scroll'){clearTimeout(relayT);relayT=setTimeout(()=>layout(anchorNow()),200)}}).catch(()=>{})}
 
 /* ---------- 設定 ---------- */
-const DEF={mode:'scroll',cols:'1',fs:19,cpl:34,lh:1.85,theme:'map',font:'',ruby:'1'};
+const DEF={mode:'scroll',cols:'1',fs:19,cpl:34,lh:1.85,ruby:'1',drag:'select',theme:'',font:'Shippori Mincho'};
 let C={...DEF};
 try{Object.assign(C,JSON.parse(localStorage.getItem('yomu.cfg')||'{}'))}catch(e){}
-if(C.theme==='')C.theme='map';
+if(!C.drag)C.drag='select';if(C.theme===undefined||C.theme==='map'||!/^(washi|yoru|ai|matcha|sakura|sumi|kosho|kon)?$/.test(C.theme))C.theme='';if(C.font===undefined||C.font==='goth')C.font=DEF.font;
 function saveC(){try{localStorage.setItem('yomu.cfg',JSON.stringify(C))}catch(e){}}
 function applyC(){
-  const h=document.documentElement,r=h.style;
+  const h=document.documentElement,r=h.style,L=getLook();
   r.setProperty('--fs',C.fs+'px');r.setProperty('--cpl',C.cpl);r.setProperty('--lh',C.lh);
-  ['--bg','--paper','--ink','--sub','--rule','--shu','--bar','--barink','--hit'].forEach(k=>r.removeProperty(k));
-  delete h.dataset.theme;
-  if(C.theme==='map'){
-    const t=mapTheme(),p=MAPPAL[t];h.dataset.theme=DARKPAL.has(t)?'dark':'light';
-    r.setProperty('--bg',p[0]);r.setProperty('--paper',p[1]);r.setProperty('--ink',p[2]);r.setProperty('--sub',p[3]);r.setProperty('--rule',p[4]);r.setProperty('--shu',p[5]);
-    r.setProperty('--bar',p[2]);r.setProperty('--barink',p[1]);
-    r.setProperty('--hit',DARKPAL.has(t)?'#7a6214':'#f3d36b');
-  }else h.dataset.theme=C.theme;
-  C.font?h.dataset.font=C.font:delete h.dataset.font;
+  let t=L.theme||'';const tt=t&&MAPPAL[t]?t:(matchMedia('(prefers-color-scheme: dark)').matches?'yoru':'washi');
+  const p=MAPPAL[tt],dk=DARKPAL.has(tt);h.dataset.theme=dk?'dark':'light';
+  r.setProperty('--bg',p[0]);r.setProperty('--paper',p[1]);r.setProperty('--ink',p[2]);r.setProperty('--sub',p[3]);r.setProperty('--rule',p[4]);r.setProperty('--shu',p[5]);
+  r.setProperty('--bar',p[2]);r.setProperty('--barink',p[1]);r.setProperty('--hit',dk?'#7a6214':'#f3d36b');
+  const f=L.font||'';loadFont(f);
+  const fam=f?`"${f}","Hiragino Sans","Noto Sans JP",system-ui,sans-serif`:'"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif';
+  r.setProperty('--bf',fam);r.setProperty('--hf',fam);
   h.classList.toggle('noruby',C.ruby==='0');
+  book.classList.toggle('grabmode',C.drag==='grab');
   $('#sFs').value=C.fs;$('#oFs').textContent=C.fs+'px';
   $('#sCpl').value=C.cpl;$('#oCpl').textContent=C.cpl+'字';
   $('#sLh').value=C.lh;$('#oLh').textContent=(+C.lh).toFixed(2);
-  for(const[id,k]of[['#sMode','mode'],['#sCols','cols'],['#sTheme','theme'],['#sFont','font'],['#sRuby','ruby']])
-    $(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(C[k])));
+  const V={mode:C.mode,cols:C.cols,ruby:C.ruby,drag:C.drag,theme:t,font:f};
+  for(const[id,k]of[['#sMode','mode'],['#sCols','cols'],['#sTheme','theme'],['#sFont','font'],['#sRuby','ruby'],['#sDrag','drag']])
+    $(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(V[k])));
   $('#sCols').querySelectorAll('button').forEach(b=>b.disabled=C.mode==='scroll');
   $('#sCpl').disabled=C.mode!=='scroll';
 }
@@ -215,11 +221,12 @@ function changed(re){applyC();saveC();if(re&&W&&W.doc){clearTimeout(relayT);rela
 $('#sFs').oninput=e=>{C.fs=+e.target.value;changed(true)};
 $('#sCpl').oninput=e=>{C.cpl=+e.target.value;changed(true)};
 $('#sLh').oninput=e=>{C.lh=+e.target.value;changed(true)};
-for(const[id,k,re]of[['#sMode','mode',1],['#sCols','cols',1],['#sTheme','theme',0],['#sFont','font',1],['#sRuby','ruby',1]])
+for(const[id,k,re]of[['#sMode','mode',1],['#sCols','cols',1],['#sRuby','ruby',1],['#sDrag','drag',0]])
   $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;C[k]=b.dataset.v;changed(re)};
+$('#sTheme').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLook('theme',b.dataset.v);changed(false)};
+$('#sFont').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLook('font',b.dataset.v);changed(true)};
 $('#sReset').onclick=()=>{C={...DEF};changed(true)};
-addEventListener('storage',e=>{if(e.key==='aozoraMapLook'&&C.theme==='map')applyC()});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(C.theme==='map')applyC()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>applyC());
 applyC();
 
 /* ---------- 板 ---------- */
@@ -432,12 +439,58 @@ const horiz=()=>C.mode!=='pv';
 function maxS(){return horiz()?book.scrollWidth-book.clientWidth:book.scrollHeight-book.clientHeight}
 function fracNow(){const m=maxS();return m>0?(horiz()?Math.abs(book.scrollLeft):book.scrollTop)/m:0}
 function toFrac(f){if(horiz())book.scrollLeft=-(f*maxS());else book.scrollTop=f*maxS()}
-book.addEventListener('wheel',e=>{if(C.mode==='pv')return;if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){book.scrollLeft-=e.deltaY;e.preventDefault()}},{passive:false});
+/* ホイール：巻物は少しずつ横に、横めくりは1回で1ページ、縦スクロールはそのまま */
+let wheelLock=0,wheelAcc=0;
+book.addEventListener('wheel',e=>{
+  if(C.mode==='pv')return;
+  const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:-e.deltaX;
+  if(C.mode==='scroll'){book.scrollLeft-=d;e.preventDefault();return}
+  e.preventDefault();
+  if(Date.now()<wheelLock)return;
+  wheelAcc+=d;
+  if(Math.abs(wheelAcc)>=30){turnPage(wheelAcc>0?1:-1);wheelAcc=0;wheelLock=Date.now()+350}
+},{passive:false});
+function pageIndex(){const n=book.querySelectorAll('.page').length;if(!n)return 0;return Math.round(fracNow()*(n-1))}
+function turnPage(dir){
+  const pgs=book.querySelectorAll('.page');if(!pgs.length)return;
+  const k=Math.max(0,Math.min(pgs.length-1,pageIndex()+dir));
+  pgs[k].scrollIntoView({block:'start',inline:'center',behavior:'smooth'});
+}
+/* つかんで動かす（マウス） */
+let drag=null;
+book.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  if((C.drag==='grab')===e.altKey)return; // 文字を選ぶとき（Altで逆）
+  if(e.target.closest('a,button,input'))return;
+  drag={x:e.clientX,y:e.clientY,sl:book.scrollLeft,st:book.scrollTop,moved:false,id:e.pointerId,f0:fracNow()};
+});
+addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved){if(Math.hypot(dx,dy)<5)return;drag.moved=true;book.classList.add('grabbing');if(C.mode==='ph')book.style.scrollSnapType='none';try{book.setPointerCapture(drag.id)}catch(er){}getSelection().removeAllRanges()}
+  if(C.mode==='pv')book.scrollTop=drag.st-dy;else book.scrollLeft=drag.sl-dx;
+  e.preventDefault();
+});
+function endDrag(e){
+  if(!drag||(e&&e.pointerId!==drag.id))return;
+  const d=drag;drag=null;book.classList.remove('grabbing');
+  if(!d.moved)return;
+  if(C.mode==='ph'){
+    // 少し動かしたら次（前）のページへ、ちょっとならもとのページへ
+    const n=book.querySelectorAll('.page').length,from=Math.round(d.f0*(n-1)),now=fracNow()*(n-1);
+    const k=Math.abs(now-from)>0.15?(now>from?Math.ceil(now):Math.floor(now)):from;
+    book.style.scrollSnapType='';
+    const pg=book.querySelectorAll('.page')[Math.max(0,Math.min(n-1,k))];if(pg)pg.scrollIntoView({block:'start',inline:'center',behavior:'smooth'});
+  }
+  book.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true});
+}
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 book.addEventListener('keydown',e=>{
   const fw=['ArrowLeft',' ','PageDown'],bk=['ArrowRight','PageUp'];
   if(C.mode==='pv'){if(e.key===' '||e.key==='PageDown'||e.key==='ArrowDown'){book.scrollBy({top:book.clientHeight*.9});e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowUp'){book.scrollBy({top:-book.clientHeight*.9});e.preventDefault()}return}
-  const w=C.mode==='ph'?book.clientWidth:book.clientWidth*.85;
-  if(fw.includes(e.key)){book.scrollBy({left:-w});e.preventDefault()}else if(bk.includes(e.key)){book.scrollBy({left:w});e.preventDefault()}
+  if(C.mode==='ph'){if(fw.includes(e.key)){turnPage(1);e.preventDefault()}else if(bk.includes(e.key)){turnPage(-1);e.preventDefault()}}
+  const w=book.clientWidth*.85;
+  if(C.mode==='ph'){}else if(fw.includes(e.key)){book.scrollBy({left:-w});e.preventDefault()}else if(bk.includes(e.key)){book.scrollBy({left:w});e.preventDefault()}
   else if(e.key==='Home'){toFrac(0);e.preventDefault()}else if(e.key==='End'){toFrac(1);e.preventDefault()}
 });
 let st=0;
