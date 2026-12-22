@@ -44,6 +44,19 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #book.ph .page{width:var(--pw);height:100%;padding:14px 10px}
 #book.pv .page{width:100%;height:var(--ph);padding:10px 14px}
 .sheet{flex:1;min-height:0;background:var(--paper);box-shadow:0 1px 0 var(--rule),0 6px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;padding:10px 18px 4px}
+.sheet.spread{flex-direction:row;direction:rtl;padding:0;position:relative}
+.leaf{direction:ltr;flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:12px 26px 6px}
+.spread .leaf:nth-child(1){padding-left:var(--nodo)}.spread .leaf:nth-child(2){padding-right:var(--nodo)}
+.spread{--nodo:clamp(40px,3.6vw,72px)}
+.spread::after{content:"";position:absolute;inset:0 calc(50% - var(--nodo)*.85);pointer-events:none;background:linear-gradient(to right,transparent,rgb(0 0 0/.045) 30%,rgb(0 0 0/.2) 49.6%,rgb(0 0 0/.34) 50%,rgb(0 0 0/.2) 50.4%,rgb(0 0 0/.045) 70%,transparent)}
+:root[data-theme=dark] .spread::after{background:linear-gradient(to right,transparent,rgb(0 0 0/.16) 30%,rgb(0 0 0/.5) 49.6%,rgb(0 0 0/.75) 50%,rgb(0 0 0/.5) 50.4%,rgb(0 0 0/.16) 70%,transparent)}
+.spread .leaf:nth-child(1) .hashira{justify-content:flex-end}.spread .leaf:nth-child(1) .nombre{text-align:right}.spread .leaf:nth-child(2) .nombre{text-align:left}
+.spread .nombre{font-size:12px}
+.spread.mini{--nodo:18px}.mini .leaf{padding:6px 10px 2px}.mini .hashira{display:none}.mini .nombre{height:13px;font-size:10px;padding:0;line-height:13px}
+.mini .tx .au,.mini .au{padding-inline-start:4em}
+#book.ph .page:has(.mini){padding:4px 6px}#meas .page:has(.mini){padding:4px 6px!important}
+@media (max-height:520px){.hon .bar{flex-wrap:nowrap;padding:4px 8px;gap:6px;overflow-x:auto;scrollbar-width:none}.hon .bar .grp{flex-wrap:nowrap;flex:none}.hon .bar button,.hon .bar a.b,.hon .bar input[type=search]{min-height:32px;padding:2px 8px;font-size:13px}.hon .bar input[type=search]{width:110px;font-size:16px}.hon .bar h1{font-size:15px;max-width:26vw;flex:none}.hon .bar h1 small{display:none}}
+@media (horizontal-viewport-segments:2){.spread .leaf:nth-child(2){flex:none;width:calc(env(viewport-segment-width 0 0) - 6px)}.spread .leaf:nth-child(1){margin-left:calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0))}}
 .hashira{font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:2px;margin-bottom:8px;height:18px;overflow:hidden;white-space:nowrap}
 .hashira span{overflow:hidden;text-overflow:ellipsis}
 .nombre{font-size:11px;color:var(--sub);text-align:center;height:18px;padding-top:2px}
@@ -170,7 +183,8 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
   <div class="top"><b>設定</b><button class="x" data-close>✕</button></div>
   <div class="scrl">
     <label>表示のしかた</label><div class="chips" id="sMode"><button data-v="scroll">巻物（ページなし）</button><button data-v="ph">ページ・横にめくる</button><button data-v="pv">ページ・縦にスクロール</button></div>
-    <label>段組（ページのとき）</label><div class="chips" id="sCols"><button data-v="1">1段</button><button data-v="2">2段</button><button data-v="3">3段</button></div>
+    <div id="spPc"><label>見開き（ページのとき）</label><div class="chips" id="sSpread"><button data-v="1">見開き（真ん中にノド）</button><button data-v="0">1ページずつ</button></div></div><div id="spTe" hidden><label>見開き（本をひらいた形。真ん中にノド）</label><div class="chips" id="sHon"><button data-v="0">なし</button><button data-v="1">横に倒す・折りたたみをひらくと出す</button><button data-v="2">いつも出す</button></div></div><p class="note" id="spNote" style="margin:4px 0 0"></p>
+    <label id="lCols">段組（ページのとき）</label><div class="chips" id="sCols"><button data-v="1">1段</button><button data-v="2">2段</button><button data-v="3">3段</button></div>
     <label>文字の大きさ</label><div class="rng"><input type="range" id="sFs" min="14" max="30" step="1"><output id="oFs"></output></div>
     <label>1行の字数（巻物のとき）</label><div class="rng"><input type="range" id="sCpl" min="16" max="50" step="1"><output id="oCpl"></output></div>
     <label>行間</label><div class="rng"><input type="range" id="sLh" min="1.4" max="2.4" step="0.05"><output id="oLh"></output></div>
@@ -180,7 +194,7 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
     <p class="note" style="margin:4px 0 0">Alt（MacはOption）を押しながらドラッグすると、逆の動きになります。スマホは指でなぞると動き、長押しで文字を選べます。</p>
     <label>ふりがな</label><div class="chips" id="sRuby"><button data-v="1">出す</button><button data-v="0">出さない</button></div>
     <p style="margin-top:18px"><button class="x" id="sReset" style="padding:4px 12px">はじめの設定にもどす</button></p>
-    <p class="note" style="margin-top:18px">配色と文字の選択肢は、地図（青空文庫マップ）の「見た目」と同じです。設定はそれぞれ別に覚えます。<br>本文：青空文庫（aozorahack／aozorabunko_text 経由）。点線のついた字は、マウスをのせる（スマホはさわる）と字の説明が出ます。</p>
+    <p class="note" style="margin-top:18px">配色と文字の選択肢は、地図（文学ずかん）の「見た目」と同じです。設定はそれぞれ別に覚えます。<br>本文：青空文庫（aozorahack／aozorabunko_text 経由）。点線のついた字は、マウスをのせる（スマホはさわる）と字の説明が出ます。</p>
   </div>
 </aside>
 
@@ -206,13 +220,23 @@ function getLook(){return {theme:C.theme,font:C.font}}
 function setLook(k,v){C[k]=v}
 const FONT_LOADED=new Set();
 function loadFont(f){if(!f||FONT_LOADED.has(f))return;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;600;700&display=swap';document.head.appendChild(l);FONT_LOADED.add(f);
-  if(document.fonts&&document.fonts.load)document.fonts.load('16px "'+f+'"').then(()=>{if(W&&W.doc&&C.mode!=='scroll'){clearTimeout(relayT);relayT=setTimeout(()=>layout(anchorNow()),200)}}).catch(()=>{})}
+  if(document.fonts&&document.fonts.load)document.fonts.load('16px "'+f+'"').then(()=>{if(W&&W.doc&&md()!=='scroll'){clearTimeout(relayT);relayT=setTimeout(()=>layout(anchorNow()),200)}}).catch(()=>{})}
 
 /* ---------- 設定 ---------- */
-const DEF={mode:'scroll',cols:'1',fs:19,cpl:34,lh:1.85,ruby:'1',drag:'select',theme:'',font:'Shippori Mincho'};
+/* はじめての人：横長の広い画面なら見開きの本、せまい画面なら巻物 */
+const WIDE=(w,h)=>w>=900&&w>h*1.15;
+const mq=q=>matchMedia(q).matches;
+/* スマホを横に倒したとき、折りたたみをひらいたときは、本をひらいた形にする */
+const TOUCH=()=>mq('(pointer: coarse)'),SMIN=()=>Math.min(screen.width,screen.height),SMAX=()=>Math.max(screen.width,screen.height);
+const SEG=()=>mq('(horizontal-viewport-segments: 2)');                                  // 折り目が縦にある（少し折ったとき）
+const PHONE=()=>TOUCH()&&SMIN()<560,YOKO=()=>PHONE()&&innerWidth>=560&&innerWidth>innerHeight*1.25;  // スマホ／横に倒した
+const FOLD=()=>SEG()||(TOUCH()&&SMIN()>=560&&SMAX()/SMIN()<1.3&&innerWidth>=560&&innerWidth>innerHeight*.7);        // ひらいた折りたたみ（正方形に近い画面）
+const TE=()=>PHONE()||FOLD(),HON=()=>TE()&&(C.hon==='2'||(C.hon==='1'&&(YOKO()||FOLD())));                        // スマホ・折りたたみは、設定で出したときだけ
+const DEF={mode:WIDE(innerWidth,innerHeight-110)?'ph':'scroll',cols:'1',spread:'1',hon:'0',scols:'1',fs:19,cpl:34,lh:1.85,ruby:'1',drag:'select',theme:'',font:'Shippori Mincho'};
 let C={...DEF};
 try{Object.assign(C,JSON.parse(localStorage.getItem('yomu.cfg')||'{}'))}catch(e){}
-if(!C.drag)C.drag='select';if(C.theme===undefined||C.theme==='map'||!/^(washi|yoru|ai|matcha|sakura|sumi|kosho|kon)?$/.test(C.theme))C.theme='';if(C.font===undefined||C.font==='goth')C.font=DEF.font;
+if(!C.drag)C.drag='select';if(C.spread===undefined)C.spread='1';if(C.theme===undefined||C.theme==='map'||!/^(washi|yoru|ai|matcha|sakura|sumi|kosho|kon)?$/.test(C.theme))C.theme='';if(C.font===undefined||C.font==='goth')C.font=DEF.font;
+const md=()=>HON()?'ph':C.mode,isSp=()=>HON()||(!TE()&&md()!=='scroll'&&C.spread==='1'&&WIDE(book.clientWidth,book.clientHeight)),colK=()=>isSp()?'scols':'cols',colN=()=>isSp()&&HON()?'1':C[colK()];
 function saveC(){try{localStorage.setItem('yomu.cfg',JSON.stringify(C))}catch(e){}}
 function applyC(){
   const h=document.documentElement,r=h.style,L=getLook();
@@ -229,19 +253,22 @@ function applyC(){
   $('#sFs').value=C.fs;$('#oFs').textContent=C.fs+'px';
   $('#sCpl').value=C.cpl;$('#oCpl').textContent=C.cpl+'字';
   $('#sLh').value=C.lh;$('#oLh').textContent=(+C.lh).toFixed(2);
-  const V={mode:C.mode,cols:C.cols,ruby:C.ruby,drag:C.drag,theme:t,font:f};
-  for(const[id,k]of[['#sMode','mode'],['#sCols','cols'],['#sTheme','theme'],['#sFont','font'],['#sRuby','ruby'],['#sDrag','drag']])
+  const ph=TE();const V={mode:C.mode,cols:colN(),spread:C.spread,hon:C.hon,ruby:C.ruby,drag:C.drag,theme:t,font:f};
+  for(const[id,k]of[['#sMode','mode'],['#sCols','cols'],['#sSpread','spread'],['#sHon','hon'],['#sTheme','theme'],['#sFont','font'],['#sRuby','ruby'],['#sDrag','drag']])
     $(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(V[k])));
-  $('#sCols').querySelectorAll('button').forEach(b=>b.disabled=C.mode==='scroll');
-  $('#sCpl').disabled=C.mode!=='scroll';
+  $('#sCols').querySelectorAll('button').forEach(b=>b.disabled=md()==='scroll'||(HON()&&b.dataset.v!=='1'));$('#sSpread').querySelectorAll('button').forEach(b=>b.disabled=C.mode==='scroll');
+  $('#spPc').hidden=ph;$('#spTe').hidden=!ph;
+  $('#lCols').textContent=isSp()?'段組（見開きの、片方のページごと）':'段組（ページのとき）';
+  $('#spNote').textContent=ph?(C.hon==='1'&&!HON()?'縦に持っているあいだは、上でえらんだ「表示のしかた」で出ます。':''):C.mode==='scroll'?'「ページ」をえらぶと使えます。':C.spread==='1'&&!isSp()?'いまの画面は幅がせまいので、1ページずつ出しています。横長に広げると見開きになります。':'';
+  $('#sCpl').disabled=md()!=='scroll';
 }
 let relayT=0;
 function changed(re){applyC();saveC();if(re&&W&&W.doc){clearTimeout(relayT);relayT=setTimeout(()=>{const a=anchorNow();layout(a)},250)}}
 $('#sFs').oninput=e=>{C.fs=+e.target.value;changed(true)};
 $('#sCpl').oninput=e=>{C.cpl=+e.target.value;changed(true)};
 $('#sLh').oninput=e=>{C.lh=+e.target.value;changed(true)};
-for(const[id,k,re]of[['#sMode','mode',1],['#sCols','cols',1],['#sRuby','ruby',1],['#sDrag','drag',0]])
-  $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;C[k]=b.dataset.v;changed(re)};
+for(const[id,k,re]of[['#sMode','mode',1],['#sCols','cols',1],['#sSpread','spread',1],['#sHon','hon',1],['#sRuby','ruby',1],['#sDrag','drag',0]])
+  $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;C[k==='cols'?colK():k]=b.dataset.v;changed(re)};
 $('#sTheme').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLook('theme',b.dataset.v);changed(false)};
 $('#sFont').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLook('font',b.dataset.v);changed(true)};
 $('#sReset').onclick=()=>{C={...DEF};changed(true)};
@@ -367,32 +394,37 @@ function paraHTML(p,a,b){
   return `<${tag} class="${cls.trim()}"${st} data-i="${p.i}" data-a="${a}">${h}</${tag}>`;
 }
 /* ルビの途中で切らないための切れ目 */
-function snap(p,k){let pos=0;for(const u of p.us){const ub=pos+u.b.length;if(u.h&&k>pos&&k<ub)return pos;pos=ub;if(pos>=k)break}return k}
+const KH='、。，．・：；？！゛゜ヽヾゝゞ々ー〻’”）〕］｝〉》」』】ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ…―',KT='‘“（〔［｛〈《「『【';
+function snap(p,k){const k0=k=snap0(p,k);for(let n=0;n<6&&k>1&&k<p.len&&(KH.includes(p.plain[k])||KT.includes(p.plain[k-1]));n++)k=snap0(p,k-1);return k>0&&k0-k<9?k:k0}
+function snap0(p,k){let pos=0;for(const u of p.us){const ub=pos+u.b.length;if(u.h&&k>pos&&k<ub)return pos;pos=ub;if(pos>=k)break}return k}
 
 /* ---------- 組む（巻物／ページ） ---------- */
 function anchorNow(){
   // 今見ているあたりの段落と文字位置
-  const r=book.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
-  const el=document.elementFromPoint(C.mode==='scroll'?r.right-40:cx,C.mode==='scroll'?cy:cy);
+  const r=book.getBoundingClientRect();const cx=r.left+r.width*(book.querySelector('.spread')?.75:.5),cy=r.top+r.height/2;
+  const el=document.elementFromPoint(book.querySelector('.page')?cx:r.right-40,cy);
   const p=el&&el.closest&&el.closest('[data-i]');
   if(p)return {i:+p.dataset.i,a:+p.dataset.a};
+  if(book.querySelector('.page')){const g=book.querySelectorAll('.page')[pageIndex()],q=g&&g.querySelector('[data-i]');if(q)return {i:+q.dataset.i,a:+q.dataset.a}}
   return null;
 }
 async function layout(anchor){
-  const gen=++layoutGen;
-  book.className=C.mode;
+  const gen=++layoutGen;lastM=mKey();document.documentElement.classList.toggle('hon',HON()&&isSp());
+  book.className=md();
   hits=[];hi=-1;
-  if(C.mode==='scroll'){
+  if(md()==='scroll'){
+    $('#stat').style.minWidth='';
     book.innerHTML=`<article id="text" class="tx">${PARAS.map(p=>paraHTML(p)).join('')}</article>`;
     afterLayout(anchor);return;
   }
   // ページの大きさ
+  const stE=$('#stat');stE.style.minWidth='';stE.textContent=isSp()?'888・888／888ページ':'888／888ページ';stE.style.minWidth=Math.ceil(stE.getBoundingClientRect().width)+'px';
   const bw=book.clientWidth,bh=book.clientHeight;
-  const pw=C.mode==='ph'?bw:bw, ph=C.mode==='ph'?bh:Math.max(320,bh);
+  const pw=md()==='ph'?bw:bw, ph=md()==='ph'?bh:Math.max(320,bh);
   document.documentElement.style.setProperty('--pw',pw+'px');document.documentElement.style.setProperty('--ph',ph+'px');
   book.innerHTML='';
-  const meas=$('#meas');
-  meas.innerHTML=`<div class="page" style="width:${pw}px;height:${ph}px;padding:${C.mode==='ph'?'14px 10px':'10px 14px'}"><div class="sheet"><div class="hashira"><span>x</span></div><div class="pbody tx" style="columns:${C.cols}"></div><div class="nombre">1</div></div></div>`;
+  const meas=$('#meas'),sp=isSp(),cols=colN(),mini=sp&&HON()?' mini':'';applyC();
+  meas.innerHTML=`<div class="page" style="width:${pw}px;height:${ph}px;padding:${md()==='ph'?'14px 10px':'10px 14px'}">${sp?`<div class="sheet spread${mini}"><div class="leaf">`:'<div class="sheet">'}<div class="hashira"><span>x</span></div><div class="pbody tx" style="columns:${cols}"></div><div class="nombre">1</div></div>${sp?'<div class="leaf"></div></div>':''}</div>`;
   const body=meas.querySelector('.pbody');
   const fits=()=>body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1;
   const pages=[];let cur=[];
@@ -408,7 +440,7 @@ async function layout(anchor){
       // 入るところまで（文字単位で二分探索）
       let lo=a,hi2=p.len;
       while(lo<hi2){const mid=Math.ceil((lo+hi2)/2);body.insertAdjacentHTML('beforeend',paraHTML(p,a,mid));const ok=fits();body.lastElementChild.remove();if(ok)lo=mid;else hi2=mid-1}
-      let k=snap(p,lo);
+      let k=lo>a?snap(p,lo):lo;if(k<=a&&lo>a)k=snap0(p,lo);
       if(k>a){cur.push(paraHTML(p,a,k));a=k}
       else if(!cur.length){cur.push(paraHTML(p,a,Math.min(p.len,a+1)));a=a+1} // どうしても入らないとき
       pages.push(cur);cur=[];body.innerHTML='';
@@ -419,10 +451,15 @@ async function layout(anchor){
   if(cur.length)pages.push(cur);
   meas.innerHTML='';busy.hidden=true;
   const hd=esc((W.title||'')+(W.sub?'　'+W.sub:'')),au=esc(W.author||'');
-  book.innerHTML=pages.map((pg,x)=>`<section class="page" data-pg="${x}"><div class="sheet"><div class="hashira"><span>${x%2?hd:au}</span><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${C.cols}">${pg.join('')}</div><div class="nombre">${x+1}／${pages.length}</div></div></section>`).join('');
+  if(sp){
+    const leaf=x=>pages[x]?`<div class="leaf"><div class="hashira"><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pages[x].join('')}</div><div class="nombre">${x+1}</div></div>`:'<div class="leaf" aria-hidden="true"></div>';
+    let h='';for(let x=0;x<pages.length;x+=2)h+=`<section class="page" data-n="${pages[x+1]?`${x+1}・${x+2}`:x+1}／${pages.length}ページ"><div class="sheet spread${mini}">${leaf(x)}${leaf(x+1)}</div></section>`;
+    book.innerHTML=h;
+  }else book.innerHTML=pages.map((pg,x)=>`<section class="page" data-n="${x+1}／${pages.length}ページ"><div class="sheet"><div class="hashira"><span>${x%2?hd:au}</span><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pg.join('')}</div><div class="nombre">${x+1}／${pages.length}</div></div></section>`).join('');
   afterLayout(anchor);
 }
 function afterLayout(anchor){
+  szK=sz();
   hits=[...book.querySelectorAll('mark')];
   updHits();
   if(anchor&&anchor.hit!==undefined&&hits.length){go(anchor.hit);return}
@@ -432,7 +469,7 @@ function afterLayout(anchor){
 }
 function findAt(i,a){let best=null;book.querySelectorAll(`[data-i="${i}"]`).forEach(e=>{if(+e.dataset.a<=a)best=e});return best||book.querySelector(`[data-i="${i}"]`)}
 function showEl(el){
-  if(C.mode==='scroll'){el.scrollIntoView({block:'center',inline:'start'});return}
+  if(md()==='scroll'){el.scrollIntoView({block:'center',inline:'start'});return}
   const pg=el.closest('.page');if(pg)pg.scrollIntoView({block:'start',inline:'center'});
 }
 
@@ -477,7 +514,7 @@ function go(k){
   if(!hits.length)return;hi=((k%hits.length)+hits.length)%hits.length;
   hits.forEach((h,x)=>h.classList.toggle('cur',x===hi));
   const h=hits[hi];
-  if(C.mode==='scroll')h.scrollIntoView({block:'center',inline:'center'});else showEl(h);
+  if(md()==='scroll')h.scrollIntoView({block:'center',inline:'center'});else showEl(h);
   h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash');
   updHits();setURL($('#q').value,hi+1);onScroll();
 }
@@ -504,16 +541,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')gjHide()});
 document.addEventListener('scroll',gjHide,true);
 
 /* ---------- 位置・めくり ---------- */
-const horiz=()=>C.mode!=='pv';
+const horiz=()=>md()!=='pv';
 function maxS(){return horiz()?book.scrollWidth-book.clientWidth:book.scrollHeight-book.clientHeight}
 function fracNow(){const m=maxS();return m>0?(horiz()?Math.abs(book.scrollLeft):book.scrollTop)/m:0}
 function toFrac(f){if(horiz())book.scrollLeft=-(f*maxS());else book.scrollTop=f*maxS()}
 /* ホイール：巻物は少しずつ横に、横めくりは1回で1ページ、縦スクロールはそのまま */
 let wheelLock=0,wheelAcc=0;
 book.addEventListener('wheel',e=>{
-  if(C.mode==='pv')return;
+  if(md()==='pv')return;
   const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:-e.deltaX;
-  if(C.mode==='scroll'){book.scrollLeft-=d;e.preventDefault();return}
+  if(md()==='scroll'){book.scrollLeft-=d;e.preventDefault();return}
   e.preventDefault();
   if(Date.now()<wheelLock)return;
   wheelAcc+=d;
@@ -536,15 +573,15 @@ book.addEventListener('pointerdown',e=>{
 addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.moved){if(Math.hypot(dx,dy)<5)return;drag.moved=true;book.classList.add('grabbing');if(C.mode==='ph')book.style.scrollSnapType='none';try{book.setPointerCapture(drag.id)}catch(er){}getSelection().removeAllRanges()}
-  if(C.mode==='pv')book.scrollTop=drag.st-dy;else book.scrollLeft=drag.sl-dx;
+  if(!drag.moved){if(Math.hypot(dx,dy)<5)return;drag.moved=true;book.classList.add('grabbing');if(md()==='ph')book.style.scrollSnapType='none';try{book.setPointerCapture(drag.id)}catch(er){}getSelection().removeAllRanges()}
+  if(md()==='pv')book.scrollTop=drag.st-dy;else book.scrollLeft=drag.sl-dx;
   e.preventDefault();
 });
 function endDrag(e){
   if(!drag||(e&&e.pointerId!==drag.id))return;
   const d=drag;drag=null;book.classList.remove('grabbing');
   if(!d.moved)return;
-  if(C.mode==='ph'){
+  if(md()==='ph'){
     // 少し動かしたら次（前）のページへ、ちょっとならもとのページへ
     const n=book.querySelectorAll('.page').length,from=Math.round(d.f0*(n-1)),now=fracNow()*(n-1);
     const k=Math.abs(now-from)>0.15?(now>from?Math.ceil(now):Math.floor(now)):from;
@@ -556,22 +593,25 @@ function endDrag(e){
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 book.addEventListener('keydown',e=>{
   const fw=['ArrowLeft',' ','PageDown'],bk=['ArrowRight','PageUp'];
-  if(C.mode==='pv'){if(e.key===' '||e.key==='PageDown'||e.key==='ArrowDown'){book.scrollBy({top:book.clientHeight*.9});e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowUp'){book.scrollBy({top:-book.clientHeight*.9});e.preventDefault()}return}
-  if(C.mode==='ph'){if(fw.includes(e.key)){turnPage(1);e.preventDefault()}else if(bk.includes(e.key)){turnPage(-1);e.preventDefault()}}
+  if(md()==='pv'){if(e.key===' '||e.key==='PageDown'||e.key==='ArrowDown'){book.scrollBy({top:book.clientHeight*.9});e.preventDefault()}else if(e.key==='PageUp'||e.key==='ArrowUp'){book.scrollBy({top:-book.clientHeight*.9});e.preventDefault()}return}
+  if(md()==='ph'){if(fw.includes(e.key)){turnPage(1);e.preventDefault()}else if(bk.includes(e.key)){turnPage(-1);e.preventDefault()}}
   const w=book.clientWidth*.85;
-  if(C.mode==='ph'){}else if(fw.includes(e.key)){book.scrollBy({left:-w});e.preventDefault()}else if(bk.includes(e.key)){book.scrollBy({left:w});e.preventDefault()}
+  if(md()==='ph'){}else if(fw.includes(e.key)){book.scrollBy({left:-w});e.preventDefault()}else if(bk.includes(e.key)){book.scrollBy({left:w});e.preventDefault()}
   else if(e.key==='Home'){toFrac(0);e.preventDefault()}else if(e.key==='End'){toFrac(1);e.preventDefault()}
 });
-let st=0;
+let st=0,ka=0;
 function onScroll(){
   const f=fracNow();$('#prog i').style.width=(f*100).toFixed(1)+'%';
   let s=W&&W.doc?Math.round(f*100)+'%':'';
-  if(C.mode!=='scroll'){const n=book.querySelectorAll('.page').length;if(n){const k=Math.min(n,Math.round(f*(n-1))+1);s=`${k}／${n}ページ`}}
+  if(md()!=='scroll'){const g=book.querySelectorAll('.page');if(g.length)s=g[Math.min(g.length-1,Math.round(f*(g.length-1)))].dataset.n}
   $('#stat').textContent=s;
+  clearTimeout(ka);ka=setTimeout(keepA,120);
   clearTimeout(st);st=setTimeout(()=>{if(W&&W.doc&&!$('#q').value){try{localStorage.setItem('yomu.pos.'+W.id,f.toFixed(4))}catch(e){}}},400);
 }
 book.addEventListener('scroll',onScroll,{passive:true});
-let rzT=0;addEventListener('resize',()=>{if(!W||!W.doc||C.mode==='scroll')return;clearTimeout(rzT);rzT=setTimeout(()=>layout(anchorNow()),300)});
+let rzT=0,lastM='',lastA=null,szK='';const sz=()=>innerWidth+'x'+innerHeight,keepA=()=>{if(sz()===szK&&W&&W.doc)lastA={f:fracNow(),a:anchorNow()}};const mKey=()=>md()+isSp()+HON();
+function reflow(){clearTimeout(rzT);rzT=setTimeout(()=>{if(!W||!W.doc){applyC();return}const k=mKey();if(md()==='scroll'&&k===lastM){applyC();return}const a=(lastM.startsWith('scroll')||md()==='scroll')?(lastA?{frac:lastA.f}:null):lastA&&lastA.a;layout(a||anchorNow())},300)}
+addEventListener('resize',reflow);try{matchMedia('(horizontal-viewport-segments: 2)').addEventListener('change',reflow)}catch(e){}
 
 /* ---------- この作品について ---------- */
 const RN=['舞台','出来事','回想','名前が出ただけ','作中の話の中','たとえ','言い回し'];
