@@ -345,7 +345,7 @@ function parseAozora(txt){
   let i=0;const head=[];
   while(i<L.length&&L[i].trim()!==''&&!/^-{5,}/.test(L[i])){head.push(L[i].trim());i++}
   let j=i;while(j<L.length&&L[j].trim()==='')j++;
-  if(/^-{5,}/.test(L[j]||'')){let k=j+1;while(k<L.length&&!/^-{5,}/.test(L[k]))k++;i=k+1}else i=j;
+  if(/^-{5,}/.test(L[j]||'')){let k=j+1;while(k<L.length&&!/^-{5,}/.test(L[k]))k++;i=L.slice(j,k).join('').length<2500?k+1:j+1}else i=j;
   let end=L.length;for(let k=L.length-1;k>i;k--){if(/^底本：/.test(L[k])){end=k;break}}
   return {head,body:L.slice(i,end),oku:L.slice(end).filter(s=>s.trim())};
 }
