@@ -133,6 +133,11 @@ a{color:var(--acc)}
 .ro.m{border-color:var(--acc);color:var(--acc)}
 .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .wk .syn{font-size:12.5px;color:var(--sub);margin-top:2px}
+#fOpen{display:none}@media(max-width:700px){body:has(#tabs:not([style*=none])) #fOpen{display:block;width:calc(100% - 24px);margin:8px 12px}body:not(.fon) #filters{display:none!important}}
+.fs{display:inline-flex;align-items:center;gap:6px;max-width:100%}.fs .lab{white-space:nowrap}.fs select{min-width:0;max-width:210px}
+.no{display:inline-block;min-width:1.7em;padding:0 .4em;margin-right:.45em;border-radius:9px;background:var(--acc2,#e4eef3);color:var(--acc,#2c6e8f);font-size:.86em;font-weight:600;text-align:center;line-height:1.55;font-variant-numeric:tabular-nums}.wst{font-size:13px;margin-left:6px}td .wst{margin-left:0}.spn{font-style:normal;text-combine-upright:all;-webkit-text-combine:horizontal;margin-block-start:0;margin-inline-start:.5em}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px 16px;margin:6px 0}.cast>div{border-left:3px solid var(--line,#ccc);padding:2px 0 2px 10px;min-width:0}.cast .hero{border-left-color:#b5452c}.cast b{font-size:15px}.cast rt{font-size:.6em;font-weight:400}.cast i{font-style:normal;font-size:11px;margin-left:8px;color:#b5452c}.cast small{color:var(--sub);margin-left:8px;font-size:12px}.cast p{margin:2px 0;font-size:13px;line-height:1.65}.cast p span{display:block;color:var(--sub);font-size:12px}
+.ln{margin:10px 0;padding:2px 0 2px 12px;border-left:3px solid var(--line,#ccc);line-height:1.8}.dia{margin:6px 0}.dia p{margin:3px 0 3px 1em;font-size:13.5px;line-height:1.7}
 .synb{font-size:15px;line-height:1.85;margin:10px 0 6px}
 .mbox details{margin:6px 0}.mbox summary{cursor:pointer;color:var(--acc);font-size:13px;padding:3px 0}.mbox details p{margin:6px 0;line-height:1.85}
 .aitags{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:8px 0}.aitags span{color:var(--sub);margin-right:4px}
@@ -186,7 +191,7 @@ table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.14</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.15</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <label class="filebtn">JSONを読む<input type="file" id="fileIn" accept=".json" multiple style="display:none"></label>
   <button class="filebtn" id="exBtn" style="display:none;background:none;font:inherit;font-size:13px"></button>
@@ -210,19 +215,22 @@ table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.
   <label>塗りの濃さ <input type="range" id="sFill" min="10" max="100" value="78"></label>
   <div class="lab">設定はこのぶらうざに覚えておきます。</div>
 </div>
+<button id="fOpen" aria-expanded="false">🔍 しぼりこむ・さがす</button>
 <div class="filters" id="filters" style="display:none">
   <span class="lab fa">作家</span><span id="fAuthors" class="fa"></span>
-  <span class="lab">季節</span>
-  <select id="fSeason"><option value="">すべて</option><option>春</option><option>夏</option><option>秋</option><option>冬</option><option value="新">新年</option><option value="-">決まらず</option></select>
-  <span class="lab">長さ</span>
-  <select id="fLen"><option value="">すべて</option><option value="0-2000">掌編（〜2千字・約4分）</option><option value="2001-20000">短編（〜2万字・約40分）</option><option value="20001-80000">中編（〜8万字）</option><option value="80001-200000">長編（〜20万字）</option><option value="200001-">大長編（20万字〜）</option></select>
-  <span class="lab">形式</span><select id="fForm"><option value="">すべて</option></select>
-  <input type="search" id="fQ" placeholder="作品名・地名・生きもの" size="16">
-  <span class="lab">土地柄</span><select id="fLand"></select>
-  <span class="lab">場所</span><select id="fSpot"></select>
+  <span class="fs"><span class="lab">季節</span>
+  <select id="fSeason"><option value="">すべて</option><option>春</option><option>夏</option><option>秋</option><option>冬</option><option value="新">新年</option><option value="-">決まらず</option></select></span>
+  <span class="fs"><span class="lab">長さ</span>
+  <select id="fLen"><option value="">すべて</option><option value="0-2000">掌編（〜2千字・約4分）</option><option value="2001-20000">短編（〜2万字・約40分）</option><option value="20001-80000">中編（〜8万字）</option><option value="80001-200000">長編（〜20万字）</option><option value="200001-">大長編（20万字〜）</option></select></span>
+  <span class="fs"><span class="lab">形式</span><select id="fForm"><option value="">すべて</option></select></span>
+  <input type="search" id="fQ" placeholder="作品名・地名・生きもの・人物" size="22">
+  <span class="fs"><span class="lab">時代</span><select id="fEra"></select></span>
+  <span class="fs"><span class="lab">方言</span><select id="fDia"></select></span>
+  <span class="fs"><span class="lab">土地柄</span><select id="fLand"></select></span>
+  <span class="fs"><span class="lab">場所</span><select id="fSpot"></select></span>
   <label class="lab" title="AIが読んだ作品は、ふだん「舞台・出来事・回想」の土地だけを数えます"><input type="checkbox" id="fTalk"> 話に出ただけの土地も数える</label>
   <label class="lab"><input type="checkbox" id="fRisk"> あいまいな語も数える</label>
-  <span class="lab">地名は</span><select id="fMin"><option value="1">1回以上</option><option value="2">2回以上</option><option value="3">3回以上</option><option value="5">5回以上</option></select>
+  <span class="fs"><span class="lab">地名は</span><select id="fMin"><option value="1">1回以上</option><option value="2">2回以上</option><option value="3">3回以上</option><option value="5">5回以上</option></select></span>
   <span class="lab" id="fCount"></span>
 </div>
 <nav id="tabs" style="display:none">
@@ -789,7 +797,7 @@ const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n)
 let D = null, WBYID = new Map(), FW = [];
 let GJP = null, GPREF = null, GWORLD = null;
 const CODE = {}, PREFNAME = {}, PREFCODE = {}, ISONAME = {};
-const F = { authors: new Set(), season: '', len: '', form: '', q: '', risk: false, min: 1, talk: false, land: '', spot: '' };
+const F = { authors: new Set(), season: '', len: '', form: '', q: '', risk: false, min: 1, talk: false, land: '', spot: '', era: '', dia: '' };
 const ROLES = ['舞台', '出来事', '回想', '名前が出ただけ', '作中の話の中', 'たとえ', '言い回し'];
 const roleOf = (w, k) => w.pr ? w.pr[k] : undefined;
 const roTag = r => r === undefined ? '' : `<span class="ro ${r < 3 ? 'm' : ''}">${ROLES[r]}</span>`;
@@ -850,8 +858,8 @@ function setData(d) {
   $('auAll').onclick = () => auSet(true); $('auNone').onclick = () => auSet(false);
   const forms = [...new Set(d.works.map(w => w.form))].sort();
   $('fForm').innerHTML = '<option value="">すべて</option>' + forms.map(f => `<option>${esc(f)}</option>`).join('');
-  const cnt = k => { const c = {}; d.works.forEach(w => w.ai && w.ai[k].forEach(x => { c[x] = (c[x] || 0) + 1; })); return Object.entries(c).sort((a, b) => b[1] - a[1]); };
-  [['fLand', 'l', 'land'], ['fSpot', 'sp', 'spot']].forEach(([id, k, f]) => { const c = cnt(k); $(id).innerHTML = '<option value="">すべて</option>' + (c.length ? `<optgroup label="AIが読んだ作品だけ">${c.map(([x, n]) => `<option value="${esc(x)}">${esc(x)}（${n}）</option>`).join('')}</optgroup>` : ''); F[f] = ''; });
+  const cnt = k => { const c = {}; d.works.forEach(w => w.ai && [...new Set(k === 'dl' ? (w.ai.dl || []).map(x => x[0]) : w.ai[k] || [])].forEach(x => { c[x] = (c[x] || 0) + 1; })); return Object.entries(c).sort((a, b) => b[1] - a[1]); };
+  [['fEra', 'ek', 'era'], ['fDia', 'dl', 'dia'], ['fLand', 'l', 'land'], ['fSpot', 'sp', 'spot']].forEach(([id, k, f]) => { const c = cnt(k); $(id).innerHTML = '<option value="">すべて</option>' + (c.length ? `<optgroup label="AIが読んだ作品だけ">${c.map(([x, n]) => `<option value="${esc(x)}">${esc(x)}（${n}）</option>`).join('')}</optgroup>` : ''); F[f] = ''; });
   prepSakka();
   $('dataSt').textContent = `${d.works.length} 作品・作家 ${Object.keys(d.authors).length} 人（${(d.created || '').slice(0, 10)} 作成）`;
   $('dropZone').style.display = 'none';
@@ -865,6 +873,8 @@ function setData(d) {
 function passWork(w) { return F.authors.has(w.a) && passRest(w); }
 function passRest(w) {
   if (F.season === '-' ? w.se : (F.season && !(w.se || '').includes(F.season))) return false;
+  if (F.era && !(w.ai && (w.ai.ek || []).includes(F.era))) return false;
+  if (F.dia && !(w.ai && (w.ai.dl || []).some(x => x[0] === F.dia))) return false;
   if (F.land && !(w.ai && w.ai.l.includes(F.land))) return false;
   if (F.spot && !(w.ai && w.ai.sp.includes(F.spot))) return false;
   if (F.len) { const [lo, hi] = F.len.split('-'); if (w.ch < +lo || (hi && w.ch > +hi)) return false; }
@@ -872,7 +882,7 @@ function passRest(w) {
   if (F.q) {
     const q = F.q;
     const hit = (w.t + w.st).includes(q) || Object.keys(w.p).some(k => (D.places[k].label || '').includes(q) || (w.ps[k] || []).some(s => s.includes(q)))
-      || Object.keys(w.z).some(k => (D.zukan[k].name || '').includes(q)) || (w.ai && (w.ai.s + w.ai.mo.join() + w.ai.g.join() + w.ai.pe.join()).includes(q));
+      || Object.keys(w.z).some(k => (D.zukan[k].name || '').includes(q)) || (w.ai && (w.ai.s + w.ai.mo.join() + w.ai.g.join() + w.ai.pe.join() + (w.ai.ch || []).map(c => c[6] ? '' : c[0] + ' ' + c[1] + ' ' + c[2].join()).join()).includes(q));
     if (!hit) return false;
   }
   return true;
@@ -888,7 +898,7 @@ function openExList() {
     return { x, wid, k, w, e, words: w ? ((w.ps && w.ps[k]) || (w.zs && w.zs[k]) || []) : [] }; })
     .sort((a, b) => ((a.w && a.w.an) || '').localeCompare((b.w && b.w.an) || '', 'ja') || ((a.w && a.w.t) || '').localeCompare((b.w && b.w.t) || '', 'ja'));
   $('mbox').innerHTML = `<button class="x" id="mx">×</button><h2>「違う」りすと</h2><div class="lab">前後の文を見て「この作品では違う」にした語です。ここに入っている分は地図・図鑑の数から外れています。</div>
-    ${rows.length ? `<table style="margin-top:10px"><thead><tr><th>作品</th><th>作家</th><th>本文の表記</th><th>辞書の項目</th><th></th></tr></thead><tbody>${rows.map(r => `<tr class="exrow"><td>${r.w ? `<a href="#" data-open="${esc(r.wid)}">${esc(r.w.t)}</a>` : esc(r.wid)}</td><td>${esc(r.w ? r.w.an : '')}</td><td>${esc(r.words.join('・'))}</td><td>${esc(r.e ? (r.e.label || r.e.name) : r.k)}<div class="lab">${esc(r.e ? (r.e.note || (r.e.cat ? (CAT_LABEL[r.e.cat] || '') : '')) : '')}</div></td><td><button data-undo="${esc(r.x)}">取り消す</button></td></tr>`).join('')}</tbody></table>` : '<p class="lab">まだありません。</p>'}
+    ${rows.length ? `<table style="margin-top:10px"><thead><tr><th>作品</th><th>作家</th><th>本文の表記</th><th>辞書の項目</th><th></th></tr></thead><tbody>${rows.map(r => `<tr class="exrow"><td>${r.w ? `<a href="#" data-open="${esc(r.wid)}">${esc(r.w.t)}${r.w.st ? ' ' + esc(stT(r.w)) : ''}</a>` : esc(r.wid)}</td><td>${esc(r.w ? r.w.an : '')}</td><td>${esc(r.words.join('・'))}</td><td>${esc(r.e ? (r.e.label || r.e.name) : r.k)}<div class="lab">${esc(r.e ? (r.e.note || (r.e.cat ? (CAT_LABEL[r.e.cat] || '') : '')) : '')}</div></td><td><button data-undo="${esc(r.x)}">取り消す</button></td></tr>`).join('')}</tbody></table>` : '<p class="lab">まだありません。</p>'}
     <div class="exfoot"><button id="exDl">テキストで書き出す</button>${rows.length ? '<button id="exClear">全部取り消す</button>' : ''}</div>`;
   $('modal').classList.add('on');
   $('mx').onclick = closeModal;
@@ -945,6 +955,9 @@ function refresh() {
 ['fSeason', 'fLen', 'fForm', 'fMin'].forEach(id => $(id).onchange = () => { F[{ fSeason: 'season', fLen: 'len', fForm: 'form', fMin: 'min' }[id]] = id === 'fMin' ? +$(id).value : $(id).value; refresh(); });
 $('fRisk').onchange = () => { F.risk = $('fRisk').checked; refresh(); };
 $('fTalk').onchange = () => { F.talk = $('fTalk').checked; refresh(); };
+$('fOpen').onclick = () => { const o = document.body.classList.toggle('fon'); $('fOpen').setAttribute('aria-expanded', o); $('fOpen').textContent = o ? '▲ とじる' : '🔍 しぼりこむ・さがす'; };
+$('fEra').onchange = () => { F.era = $('fEra').value; refresh(); };
+$('fDia').onchange = () => { F.dia = $('fDia').value; refresh(); };
 $('fLand').onchange = () => { F.land = $('fLand').value; refresh(); };
 $('fSpot').onchange = () => { F.spot = $('fSpot').value; refresh(); };
 let qT; $('fQ').oninput = () => { clearTimeout(qT); qT = setTimeout(() => { F.q = $('fQ').value.trim(); refresh(); }, 250); };
@@ -1014,7 +1027,7 @@ function styleJp() {
 function workList(m, emptyMsg) {
   if (!m || !m.size) return `<div class="hint">${emptyMsg}</div>`;
   return [...m.values()].sort((a, b) => b.n - a.n || a.w.t.localeCompare(b.w.t, 'ja')).map(r =>
-    `<div class="wk" data-id="${esc(r.w.id)}" data-ks="${esc([...r.keys].join('\t'))}"><span class="cnt">${r.n} 回</span><b>${esc(r.w.t)}</b>${roTag(r.ro)}${stags(r.w.se)}<span class="au">${esc(r.w.an)}・${(r.w.ch / 1000).toFixed(1)}千字</span><div class="words">${esc([...r.words].join('、'))}</div>${r.w.ai ? `<div class="syn clamp">${esc(r.w.ai.s)}</div>` : ''}</div>`).join('');
+    `<div class="wk" data-id="${esc(r.w.id)}" data-ks="${esc([...r.keys].join('\t'))}"><span class="cnt">${r.n} 回</span><b>${esc(r.w.t)}</b>${r.w.st ? `<span class="wst">${stH(r.w)}</span>` : ''}${roTag(r.ro)}${stags(r.w.se)}<span class="au">${esc(r.w.an)}・${(r.w.ch / 1000).toFixed(1)}千字</span><div class="words">${esc([...r.words].join('、'))}</div>${r.w.ai ? `<div class="syn clamp">${esc(r.w.ai.s)}</div>` : ''}</div>`).join('');
 }
 function bindWk(el) { el.querySelectorAll('.wk').forEach(x => x.onclick = () => openWork(x.dataset.id, x.dataset.ks ? x.dataset.ks.split('\t') : [])); }
 function selectJp(kind, key) {
@@ -1102,7 +1115,7 @@ function renderPrices(prs) {
   $('zCats').innerHTML = `<span class="chip ${zCat === '' ? 'on' : ''}" data-c="">ぜんぶ</span> ` + Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="chip ${zCat === k ? 'on' : ''}" data-c="${esc(k)}">${esc(k)} ${n}</span>`).join(' ');
   $('zCats').querySelectorAll('.chip').forEach(el => el.onclick = () => { zCat = el.dataset.c; renderZukan(); });
   const rows = prs.filter(([, p]) => !zCat || p[2] === zCat).sort((a, b) => (a[0].y || 9999) - (b[0].y || 9999) || a[0].t.localeCompare(b[0].t, 'ja'));
-  $('zGrid').innerHTML = `<table class="kane"><thead><tr><th>何が</th><th>いくら</th><th>いつごろ</th><th>出てくる作品</th></tr></thead><tbody>${rows.map(([w, p]) => `<tr data-id="${esc(w.id)}"><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td>${esc(p[3])}</td><td>${esc(w.t)}<div class="lab">${esc(w.an)}${w.y ? '・' + w.y + '年' : ''}</div></td></tr>`).join('')}</tbody></table><p class="lab">作品の発表が古い順。AIが読みとったので、まちがいもあります。うすい字は本文の前後です。</p>`;
+  $('zGrid').innerHTML = `<table class="kane"><thead><tr><th>何が</th><th>いくら</th><th>いつごろ</th><th>出てくる作品</th></tr></thead><tbody>${rows.map(([w, p]) => `<tr data-id="${esc(w.id)}"><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td>${esc(p[3])}</td><td>${esc(w.t)}${w.st ? `<div class="wst">${stH(w)}</div>` : ''}<div class="lab">${esc(w.an)}${w.y ? '・' + w.y + '年' : ''}</div></td></tr>`).join('')}</tbody></table><p class="lab">作品の発表が古い順。AIが読みとったので、まちがいもあります。うすい字は本文の前後です。</p>`;
   $('zGrid').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => openWork(tr.dataset.id));
 }
 function selectZukan(k) {
@@ -1123,7 +1136,7 @@ function renderList() {
   $('lHead').querySelectorAll('th').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === 'pl' || k === 'zk') return; lSort = [k, lSort[0] === k ? -lSort[1] : 1]; renderList(); });
   const [k, dir] = lSort;
   const rows = FW.slice().sort((a, b) => { const x = a[k] ?? '', y = b[k] ?? ''; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ja')) * dir; });
-  $('lBody').innerHTML = rows.slice(0, lShown).map(w => `<tr data-id="${esc(w.id)}"><td><b>${esc(w.t)}</b>${w.st ? `<div class="lab">${esc(w.st)}</div>` : ''}</td><td>${esc(w.an)}</td><td class="num">${w.ch.toLocaleString()}</td><td class="num">${w.min} 分</td><td>${esc(w.form)}${w.kids ? '（児童）' : ''}</td><td class="num">${w.y || ''}</td><td>${stags(w.se)}</td><td>${esc(topPlaces(w, 3).join('、'))}</td><td>${esc(topZukan(w, 3).join('、'))}</td></tr>`).join('');
+  $('lBody').innerHTML = rows.slice(0, lShown).map(w => `<tr data-id="${esc(w.id)}"><td><b>${esc(w.t)}</b>${w.st ? `<div class="lab">${stH(w)}</div>` : ''}</td><td>${esc(w.an)}</td><td class="num">${w.ch.toLocaleString()}</td><td class="num">${w.min} 分</td><td>${esc(w.form)}${w.kids ? '（児童）' : ''}</td><td class="num">${w.y || ''}</td><td>${stags(w.se)}</td><td>${esc(topPlaces(w, 3).join('、'))}</td><td>${esc(topZukan(w, 3).join('、'))}</td></tr>`).join('');
   $('lBody').querySelectorAll('tr').forEach(tr => tr.onclick = () => openWork(tr.dataset.id));
   $('lMore').style.display = rows.length > lShown ? '' : 'none';
 }
@@ -1135,7 +1148,12 @@ const GYO = ['あいうえお', 'かきくけこ', 'さしすせそ', 'たちつ
 const SMALLK = { ぁ: 'あ', ぃ: 'い', ぅ: 'う', ぇ: 'え', ぉ: 'お', っ: 'つ', ゃ: 'や', ゅ: 'ゆ', ょ: 'よ', ゎ: 'わ' };
 const headOf = k => { let c = (k[0] || '').normalize('NFD')[0] || ''; c = SMALLK[c] || c; return c && GYO.some(g => g.includes(c)) ? c : 'その他'; };
 const KCOL = new Intl.Collator('ja', { numeric: true });
-const SK = { a: null, sort: 'kana', view: 'list', bl: 'f', q: '', open: new Set() }; let AL = [], BYA = new Map();
+const SK = { a: null, sort: 'kana', view: 'list', bl: 'f', q: '', open: new Set() }; 
+// 組もの（銭形平次・半七・中国怪奇小説集など）の番号。副題の頭の「03 」を取り出す。「その一」「第一夜」と自分で書いてあるものは、そちらにまかせる
+function serNo(st) { const m = /^([0-9０-９]+)[ 　]+(.+)$/.exec(st || ''); if (!m) return [0, st || '']; return [/^(その[一二三四五六七八九十]|第[一二三四五六七八九十]+[夜部回]|（[一二三四五六七八九十上中下]+）|[上中下]巻)/.test(m[2]) ? 0 : +m[1].normalize('NFKC'), m[2]]; }
+const noT = w => serNo(w.st)[0], stT = w => { const [n, t] = serNo(w.st); return (n ? n + '　' : '') + t; };
+const stH = w => { const [n, t] = serNo(w.st); return (n ? `<span class="no">${n}</span>` : '') + esc(t); };
+let AL = [], BYA = new Map();
 const blurb = w => SK.bl === 'b' ? w.ai.b || w.ai.f : w.ai.f || w.ai.b, BLS = '<button data-v="f">どんな話？</button><button data-v="b">ひと場面</button>';
 const blOn = el => el.querySelectorAll('button').forEach(b => { const on = b.dataset.v === SK.bl; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 try { const o = JSON.parse(localStorage.getItem('aozoraMapSakka') || '{}'); if (o.sort === 'year') SK.sort = 'year'; if (o.view === 'back') SK.view = 'back'; if (o.bl === 'b') SK.bl = 'b'; } catch (e) { }
@@ -1148,19 +1166,20 @@ function prepSakka() {
     const d = yearIn(w.died); w._late = !!(w.y && d && w.y > d + 1);   // 亡くなって2年目より後＝全集などで初めて出た年
     if (!BYA.has(w.a)) BYA.set(w.a, []); BYA.get(w.a).push(w);
   });
+  BYA.forEach(ws => { const g = {}; ws.forEach(w => { w._yy = w.y; w._yl = w._late; if (/^[0-9０-９]/.test(w.st || '')) (g[w.t] = g[w.t] || []).push(w); }); Object.values(g).forEach(a => { if (a.length < 2) return; const f = a.filter(w => w.y && !w._late).sort((x, y) => x.y - y.y)[0] || a.find(w => w.y); a.forEach(w => { w._yy = f ? f.y : null; w._yl = f ? f._late : false; }); }); });
   const I = D.ainfo || {};
   AL = [...BYA.keys()].map(id => ({ id, name: D.authors[id], yomi: (I[id] && I[id].yomi) || '', b: yearIn(BYA.get(id)[0].born), d: yearIn(BYA.get(id)[0].died) }))
     .sort((x, y) => KCOL.compare(kanaKey(x.yomi || x.name), kanaKey(y.yomi || y.name)));
   if (!BYA.has(SK.a)) { SK.a = null; $('v-sakka').classList.remove('pick'); }
 }
 const byYomi = (x, y) => (x._h === 'その他') - (y._h === 'その他') || KCOL.compare(x._k, y._k) || KCOL.compare(x.t, y.t) || KCOL.compare(x._s, y._s);
-const yrank = w => !w.y ? 2 : w._late ? 1 : 0;
-const byYear = (x, y) => yrank(x) - yrank(y) || (x.y && y.y ? x.y - y.y : 0) || byYomi(x, y);
-const ERAJ = w => !w.y ? '年がわからない作品' : w._late ? '亡くなったあとに全集などで出た作品（書いた年は、もっと前）' : w.y < 1868 ? '江戸' : w.y < 1912 ? '明治' : w.y < 1926 ? '大正' : w.y < 1946 ? '昭和（戦前）' : '昭和（戦後）';
+const yrank = w => !w._yy ? 2 : w._yl ? 1 : 0;
+const byYear = (x, y) => yrank(x) - yrank(y) || (x._yy && y._yy ? x._yy - y._yy : 0) || byYomi(x, y);
+const ERAJ = w => !w._yy ? '年がわからない作品' : w._yl ? '亡くなったあとに全集などで出た作品（書いた年は、もっと前）' : w._yy < 1868 ? '江戸' : w._yy < 1912 ? '明治' : w._yy < 1926 ? '大正' : w._yy < 1946 ? '昭和（戦前）' : '昭和（戦後）';
 const chJ = n => n < 1e4 ? (Math.round(n / 100) * 100 || n).toLocaleString() + '字' : (n / 1e4).toFixed(1) + '万字';
 function openSakka(a) { SK.a = a; SK.q = ''; SK.open.clear(); showView('sakka'); renderSakka(); $('aMain').scrollTop = 0; }
 function awRow(w, sub) {
-  return `<div class="aw${sub ? ' sub' : ''}" data-id="${esc(w.id)}"><div>${sub ? '' : `<b>${esc(w.t)}</b>`}${w.st ? `<span class="st">${esc(w.st)}</span>` : sub ? '<span class="st">（副題なし）</span>' : ''}${w.role === '翻訳者' ? '<span class="st">（翻訳）</span>' : ''}${stags(w.se)}</div><span class="num">${w.y ? w.y + (w._late ? '<small>（全集）</small>' : '') : ''}</span><span class="num ch">${chJ(w.ch)}</span><a class="yomu" href="${esc(yomuURL(w))}" target="yomu" title="縦書きで読む" aria-label="${esc(w.t)}を縦書きで読む">📖</a>${w.ai ? `<div class="syn clamp">${esc(w.ai.s)}</div>` : ''}</div>`;
+  return `<div class="aw${sub ? ' sub' : ''}" data-id="${esc(w.id)}"><div>${sub ? '' : `<b>${esc(w.t)}</b>`}${w.st ? `<span class="st">${stH(w)}</span>` : sub ? '<span class="st">（副題なし）</span>' : ''}${w.role === '翻訳者' ? '<span class="st">（翻訳）</span>' : ''}${stags(w.se)}</div><span class="num">${w.y ? w.y + (w._late ? '<small>（全集）</small>' : '') : ''}</span><span class="num ch">${chJ(w.ch)}</span><a class="yomu" href="${esc(yomuURL(w))}" target="yomu" title="縦書きで読む" aria-label="${esc(w.t)}を縦書きで読む">📖</a>${w.ai ? `<div class="syn clamp">${esc(w.ai.s)}</div>` : ''}</div>`;
 }
 function renderSakka() {
   if (!D) return;
@@ -1227,12 +1246,12 @@ const mark=c=>`<svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M
 
 function jacket(w) {
   const o = { a: w.an, id: w.id, t: w.t, genre: w.ai.g }, c = col(o.a), pid = w.a, id = String(w.id).padStart(6, '0'), cc = ccode(o), bt = blurb(w);
-  return `<div class="jk"><div class="sp" aria-hidden="true"><div>${esc(w.t)}<span>${esc(w.an)}</span></div></div>
+  return `<div class="jk"><div class="sp" aria-hidden="true"><div>${esc(w.t)}${noT(w) ? `<i class="spn">${noT(w)}</i>` : ''}<span>${esc(w.an)}</span></div></div>
 <div class="cv ba"><div class="in"><div class="up"><div class="bc">${bars('2' + pid.slice(1) + id)}${bars('192' + cc + '00000')}<div class="pr">定価：本体0円（税別）</div></div><p${bt.length > 112 ? ` style="height:${Math.min(92, Math.ceil(bt.length / 7) * 3.75 + 4)}cqw"` : ''}>${esc(bt)}</p></div><div class="lo"><div class="cd">AZR${pid}-${id}<br>C${cc} ¥0E</div>${mark(c)}</div></div></div></div>`;
 }
 function backCover(w) {
   return `<article data-id="${esc(w.id)}" style="--c:${col(w.an)}" tabindex="0" role="button" aria-label="${esc(w.t)}を大きく読む">${jacket(w)}
-<div class="un"><span><b>${esc(w.t)}</b> ${esc(w.st || '')}<br>${w.y ? w.y + '年　' : ''}約${chJ(w.ch)}</span><a class="yomu" target="yomu" href="${esc(yomuURL(w))}">縦書きで読む</a></div></article>`;
+<div class="un"><span><b>${esc(w.t)}</b> ${stH(w)}<br>${w.y ? w.y + '年　' : ''}約${chJ(w.ch)}</span><a class="yomu" target="yomu" href="${esc(yomuURL(w))}">縦書きで読む</a></div></article>`;
 }
 
 /* 大きくして、次々読む（縦書きの本と同じで、左がつぎ） */
@@ -1243,7 +1262,7 @@ function showR() {
   const w = WBYID.get(RL[RI]); if (!w) return;
   $('rB').style.setProperty('--c', col(w.an)); $('rB').innerHTML = jacket(w);
   $('rBl').hidden = !(w.ai.f && w.ai.b); if (!$('rBl').firstChild) $('rBl').innerHTML = BLS; blOn($('rBl'));
-  $('rN').textContent = `${w.an}　${RI + 1}／${RL.length}`; $('rT').innerHTML = `<b>${esc(w.t)}</b>${w.st ? ' ' + esc(w.st) : ''}<br>${w.y ? w.y + '年　' : ''}約${chJ(w.ch)}・読むのに約${w.min < 60 ? w.min + '分' : (w.min / 60).toFixed(1) + '時間'}`;
+  $('rN').textContent = `${w.an}　${RI + 1}／${RL.length}`; $('rT').innerHTML = `<b>${esc(w.t)}</b>${w.st ? ' ' + stH(w) : ''}<br>${w.y ? w.y + '年　' : ''}約${chJ(w.ch)}・読むのに約${w.min < 60 ? w.min + '分' : (w.min / 60).toFixed(1) + '時間'}`;
   $('rY').href = yomuURL(w); $('rNext').disabled = RI >= RL.length - 1; $('rPrev').disabled = RI <= 0;
 }
 const stepR = d => { const n = RI + d; if (n >= 0 && n < RL.length) { RI = n; showR(); } };
@@ -1277,11 +1296,14 @@ function openWork(id, keys) {
   const tot = w.ss.reduce((a, b) => a + b, 0) || 1;
   const sbar = `<div class="sbar">${w.ss.map((v, i) => `<i class="s-${SEASONS[i]}" style="width:${v / tot * 100}%"></i>`).join('')}</div><div class="lab">${SEASONS.map((s, i) => `${SEASON_NAME[s]} ${w.ss[i] ?? 0}`).join('　')}</div>`;
   $('mbox').innerHTML = `<button class="x" id="mx">×</button>
-    <h2>${esc(w.t)}</h2>${w.st ? `<div class="lab">${esc(w.st)}</div>` : ''}
+    <h2>${esc(w.t)}</h2>${w.st ? `<div class="lab">${stH(w)}</div>` : ''}
     <div class="facts"><span><button class="lk" id="mAu" title="この作家の作品をならべる">${esc(w.an)}</button>${w.role === '翻訳者' ? '（翻訳）' : ''}</span><span>${w.ch.toLocaleString()} 字・約 ${w.min} 分</span><span>${esc(w.form)}${w.kids ? '（児童）' : ''}</span>${w.y ? `<span>初出 ${w.y} 年</span>` : ''}<span>${esc(w.kana)}</span>${w.se ? `<span class="tag s-${w.se}">${SEASON_NAME[w.se] || w.se}の話っぽい</span>` : ''}</div>
     <div class="links"><a class="yomu" href="${esc(yomuURL(w))}" target="yomu">📖 縦書きで読む</a>${w.read ? `<a href="${esc(w.read)}" target="_blank" rel="noopener">青空文庫で本文を読む</a>` : ''}${w.card ? `<a href="${esc(w.card)}" target="_blank" rel="noopener">図書カード</a>` : ''}</div>
     ${A ? `<p class="synb">${esc(A.s)}</p>${fold('結末まで読む（ネタバレ）', A.e && `<p>${esc(A.e)}</p>`)}${fold('裏表紙の文', (A.f || A.b) && `${A.f ? `<p>${esc(A.f)}</p>` : ''}${A.b ? `<p>${A.f ? '<b>ひと場面</b>　' : ''}${esc(A.b)}</p>` : ''}`)}
-    <div class="aitags">${line('種類', A.g)}${line('雰囲気', A.mo)}${line('時代', A.er)}${line('主人公', A.h)}${line('土地柄', A.l)}${line('場所', A.sp)}${line('実在の人', A.pe)}</div>` : '<p class="lab" style="margin:8px 0">この作品は、まだAIが読んでいません（あらすじなし。地名と図鑑は、機械が辞書でひろったもの）。</p>'}
+    <div class="aitags">${line('種類', A.g)}${line('雰囲気', A.mo)}${line('時代', A.eg && A.er.length ? A.er.map((x, i) => i ? x : x + '（推定ふくむ）') : A.er)}${A.ch ? '' : line('主人公', A.h)}${line('土地柄', A.l)}${line('場所', A.sp)}${line('実在の人', A.pe)}</div>` : '<p class="lab" style="margin:8px 0">この作品は、まだAIが読んでいません（あらすじなし。地名と図鑑は、機械が辞書でひろったもの）。</p>'}
+    ${A && A.ch ? `<h4>登場人物</h4><div class="cast">${A.ch.map(c => `<div class="${c[3] ? 'hero' : ''}"><b>${c[1] ? `<ruby>${esc(c[0])}<rt>${esc(c[1])}</rt></ruby>` : esc(c[0])}</b>${c[3] ? `<i>${['', '主人公', '語り手', '主人公で語り手'][c[3]]}</i>` : ''}${c[2].length ? `<small>${esc(c[2].join('・'))}</small>` : ''}<p>${esc(c[4])}${c[5] ? `<span>${esc(c[5])}</span>` : ''}</p></div>`).join('')}</div>` : ''}
+    ${A && A.ln ? fold('心に残る文（話の山場がふくまれることも）', A.ln.map(l => `<blockquote class="ln">${esc(l[0])}</blockquote>`).join('')) : ''}
+    ${A && A.dl ? `<h4>方言・土地のことば</h4>${A.dl.map(d => `<div class="dia"><b>${esc(d[0])}</b>${d[1].length ? `<span class="lab"> ${esc(d[1].join('・'))}</span>` : ''}${d[2].map(q => `<p>「${esc(q)}」</p>`).join('')}</div>`).join('')}` : ''}
     <p class="lab" style="margin:6px 0 0">地名や生きものをクリックすると、本文の前後が出ます。</p>
     <h4>日本の市区町村（当時の名前 → 今）</h4>${jp.join('') || '<div class="lab">なし</div>'}
     ${pr.length ? `<h4>県・旧国名など広い地域</h4>${pr.join('')}` : ''}
@@ -1291,7 +1313,7 @@ function openWork(id, keys) {
     <h4>図鑑（歳時記の棚）</h4>${Object.keys(zk).length ? Object.entries(zk).sort((a, b) => BIGS.indexOf(a[0].split('｜')[0]) - BIGS.indexOf(b[0].split('｜')[0])).map(([c, a]) => `<div class="zchips"><span class="lab" style="border:none"><span class="big">${esc(c.split('｜')[0])}</span>${esc(c.split('｜')[1])}</span>${a.join('')}</div>`).join('') : '<div class="lab">なし</div>'}
     ${fold(`たとえ話にだけ出るもの ${zm.length}`, zm.length ? `<div class="zchips">${zm.map(chip).join('')}</div>` : '')}${fold(`機械がひろったけど、AIは選ばなかったもの ${zu.length}`, zu.length ? `<div class="zchips">${zu.map(chip).join('')}</div>` : '')}
     <h4>季節のことばの数</h4>${sbar}
-    <p class="lab" style="margin-top:14px">${A ? `※ あらすじ・地名・図鑑・値段は、AI（${esc(A.m)}）が全文を読んでつけたもの。まちがいもあります。` : '※ 地名・生きものは辞書との照らし合わせで数えています。人名や別の意味のこともあります（「あいまい」印）。'}</p>`;
+    <p class="lab" style="margin-top:14px">${A ? `※ あらすじ・人物・時代・地名・図鑑・値段は、AI（${esc(A.m)}）が全文を読んでつけたもの。まちがいもあります。` : '※ 地名・生きものは辞書との照らし合わせで数えています。人名や別の意味のこともあります（「あいまい」印）。'}</p>`;
   $('modal').classList.add('on');
   $('mx').onclick = closeModal; $('modal').scrollTop = 0;
   jumpTo(w, keys || []);
