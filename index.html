@@ -160,6 +160,12 @@ a{color:var(--acc)}
 .mbox details{margin:6px 0}.mbox summary{cursor:pointer;color:var(--acc);font-size:13px;padding:3px 0}.mbox details p{margin:6px 0;line-height:1.85}
 .aitags{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:8px 0}.aitags span{color:var(--sub);margin-right:4px}
 .lk{font:inherit;background:none;border:none;color:var(--acc);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.prow{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;margin:6px 0}.prow .chip{font:inherit;font-size:12.5px;color:var(--ink)}.prow .chip.on{color:#fff}.prow input[type=search],.prow select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.ruler{background:var(--acc2);border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px}.ruler .lk{margin-left:10px}.pnote{font-size:13px;margin:6px 0}.pnote summary{cursor:pointer;color:var(--acc)}.pnote p{margin:6px 0;line-height:1.75;max-width:46em}
+.ara{color:var(--sub)}.rl{font:inherit;font-size:12px;border:none;background:none;cursor:pointer;opacity:.55;padding:2px 3px;margin-left:2px}.rl:hover,.rl:focus-visible{opacity:1}tr.rul{background:var(--acc2)}
+#v-zukan.wide{grid-template-columns:minmax(0,1fr)}#v-zukan.wide .panel{display:none}
+.nen{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}.nen table{min-width:max-content;width:100%;table-layout:fixed}.nen th{position:static;cursor:default;text-align:center;white-space:normal;font-size:13px;color:var(--ink);background:var(--card)}.nen thead th{width:150px;border-left:1px solid var(--line)}.nen thead th:first-child,.nen tbody th{width:66px;position:sticky;left:0;z-index:1;border-left:none;font-size:12px;color:var(--sub)}.nen th small{display:block;font-weight:400;color:var(--sub);font-size:11px}
+.nen td{border-left:1px solid var(--line);padding:8px 6px;text-align:center;cursor:default;line-height:1.5}.nen tbody tr{cursor:default}.nen tbody tr:hover{background:none}.nen td button{font-family:inherit;border:none;background:none;color:var(--ink);cursor:pointer;padding:0 5px;border-radius:5px;line-height:1.45}.nen td button:hover{background:var(--acc2)}.nen td button.on{background:var(--acc);color:#fff}
 table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.kane .ctx{color:var(--sub);font-size:12px}
 #zGrid.pt{display:block}#zGrid.pt tr{cursor:pointer}
 /* 作家 */
@@ -206,14 +212,14 @@ table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.
   #filters{position:fixed;left:0;top:0;height:100vh;height:100dvh;width:min(330px,90vw);z-index:2600;box-shadow:0 0 40px #0006;padding-bottom:0}
   body.drw #dBack{display:block;position:fixed;inset:0;z-index:2550;background:#0006}
   #dDone{display:block;position:sticky;bottom:0;width:calc(100% + 28px);margin:12px -14px 0;font:inherit;font-size:16px;font-weight:600;border:none;background:var(--acc);color:#fff;padding:14px;cursor:pointer}
-  #fQ,#filters select{font-size:16px}.cr{min-height:36px}#dBtn{max-width:46vw}
+  #fQ,#filters select,.prow input[type=search]{font-size:16px}#v-zukan.wide{height:auto}#zGrid .kane th:nth-last-child(2),#zGrid .kane td:nth-last-child(2),#zGrid .kane .ctx{display:none}#zGrid .kane{font-size:12.5px}#zGrid .kane td.num{white-space:normal}table.kane td,table.kane th{padding:6px 4px}.nen thead th{width:128px}.cr{min-height:36px}#dBtn{max-width:46vw}
 }
 #filters.sk .fa{display:none}
 </style>
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.16</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.17</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <label class="filebtn">JSONを読む<input type="file" id="fileIn" accept=".json" multiple style="display:none"></label>
   <button class="filebtn" id="exBtn" style="display:none;background:none;font:inherit;font-size:13px"></button>
@@ -810,11 +816,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { normaliz
 const GEO_JP = 'https://cdn.jsdelivr.net/npm/japan-map-selector@0.2.5/src/data/simplified/municipalities-medium.geojson';
 const GEO_PREF = 'https://cdn.jsdelivr.net/npm/japan-map-selector@0.2.5/src/data/simplified/prefectures-medium.geojson';
 const GEO_WORLD = 'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
-const CAT_LABEL = { 器: '食器・焼き物', 寺: '寺・神社', 候: '季節・暦', 天: '空・天気', 星: '空・天気', 地: '季節の地形', 食: '食べもの', 衣: '着るもの', 住: '住まい・道具', 遊: '遊び・暮らし', 働: '仕事', 健: 'からだ', 乗: '乗り物', 行: '年中行事', 祭: '祭り', 忌: '忌日', 儀: '人生の行事', 獣: 'けもの', 鳥: '鳥', 虫: '虫・小さな生きもの', 水: '水の生きもの', 妖: '妖怪・想像', 花: '花・草', 木: '木', 菜: '野菜・作物', 建: '建物・遺跡', 宝: 'お金・宝', 神: '神・仏', 本: '本・芸能', 事: '事件・できごと', 他: 'その他' };
+const CAT_LABEL = { 器: '食器・焼き物', 寺: '寺・神社', 候: '季節・暦', 天: '空・天気', 星: '空・天気', 地: '季節の地形', 食: '食べもの', 衣: '着るもの', 髪: '髪型', 粧: '化粧', 飾: '小物', 姿: 'かっこう', 住: '住まい・道具', 遊: '遊び・暮らし', 働: '仕事', 健: 'からだ', 乗: '乗り物', 行: '年中行事', 祭: '祭り', 忌: '忌日', 儀: '人生の行事', 獣: 'けもの', 鳥: '鳥', 虫: '虫・小さな生きもの', 水: '水の生きもの', 妖: '妖怪・想像', 花: '花・草', 木: '木', 菜: '野菜・作物', 建: '建物・遺跡', 宝: 'お金・宝', 神: '神・仏', 本: '本・芸能', 事: '事件・できごと', 他: 'その他' };
 const VCAT_BIG = { 器: '生活', 寺: '地理', 候: '時候', 天: '天文', 星: '天文', 地: '地理', 食: '生活', 衣: '生活', 住: '生活', 遊: '生活', 働: '生活', 健: '生活', 乗: '生活', 行: '行事', 祭: '行事', 忌: '行事', 儀: '行事', 獣: '動物', 鳥: '動物', 虫: '動物', 水: '動物', 妖: '動物', 花: '植物', 木: '植物', 菜: '植物', 建: '地理', 宝: '生活', 神: '文化', 本: '文化', 事: '文化', 他: 'その他' };
 const BIGS = ['時候', '天文', '地理', '生活', '行事', '動物', '植物', '妖怪', '文化', 'その他'];
 const BIG_I = { 時候: '⏳', 天文: '🌙', 地理: '⛰️', 生活: '🏠', 行事: '🎎', 動物: '🐾', 植物: '🌸', 妖怪: '👹', 文化: '🎭', その他: '📦' };
-const CAT_I = { 器: '🍵', 寺: '⛩️', 候: '⏳', 天: '⛅', 星: '⛅', 地: '🏞️', 食: '🍙', 衣: '👘', 住: '🪑', 遊: '🎲', 働: '🔨', 健: '🧍', 乗: '🚃', 行: '🎍', 祭: '🏮', 忌: '🕯️', 儀: '🎂', 獣: '🐺', 鳥: '🐦', 虫: '🦋', 水: '🐟', 妖: '👹', 花: '🌼', 木: '🌲', 菜: '🥕', 建: '🏯', 宝: '💴', 神: '🙏', 本: '📖', 事: '⚡', 他: '📦' };
+const CAT_I = { 器: '🍵', 寺: '⛩️', 候: '⏳', 天: '⛅', 星: '⛅', 地: '🏞️', 食: '🍙', 衣: '👘', 髪: '💇', 粧: '💄', 飾: '👒', 姿: '🕴️', 住: '🪑', 遊: '🎲', 働: '🔨', 健: '🧍', 乗: '🚃', 行: '🎍', 祭: '🏮', 忌: '🕯️', 儀: '🎂', 獣: '🐺', 鳥: '🐦', 虫: '🦋', 水: '🐟', 妖: '👹', 花: '🌼', 木: '🌲', 菜: '🥕', 建: '🏯', 宝: '💴', 神: '🙏', 本: '📖', 事: '⚡', 他: '📦' };
 const PR_I = { '食べ物・飲みもの': '🍙', '給料・収入': '💴', '道具・手間賃': '🔨', '遊び・芸能': '🎲', '本・文具': '📖', '住まい': '🏠', '着物・身のまわり': '👘', '乗り物': '🚃', 'その他': '📦' };
 const SEASONS = ['春', '夏', '秋', '冬', '新'];
 const SEASON_NAME = { 春: '春', 夏: '夏', 秋: '秋', 冬: '冬', 新: '新年' };
@@ -1199,8 +1205,10 @@ function renderZukan() {
   $('zBig').querySelectorAll('.chip').forEach(el => el.onclick = () => { zBig = el.dataset.b; zCat = ''; renderZukan(); });
   const prs = []; FW.forEach(w => { if (w.ai && w.ai.pr) w.ai.pr.forEach(p => prs.push([w, p])); });
   if (prs.length) { $('zBig').insertAdjacentHTML('beforeend', `<span class="chip ${zBig === '値段' ? 'on' : ''}" data-b="値段">💰 物の値段 ${prs.length}</span>`); $('zBig').lastElementChild.onclick = () => { zBig = '値段'; zCat = ''; renderZukan(); }; }
-  $('zSort').parentElement.style.display = zBig === '値段' ? 'none' : ''; $('zGrid').classList.toggle('pt', zBig === '値段');
+  if (FW.some(w => w.ai)) { $('zBig').insertAdjacentHTML('beforeend', `<span class="chip ${zBig === '年表' ? 'on' : ''}" data-b="年表">🕰️ 時代でくらべる</span>`); $('zBig').lastElementChild.onclick = () => { zBig = '年表'; zCat = ''; renderZukan(); }; }
+  const sp = zBig === '値段' || zBig === '年表'; $('zSort').parentElement.style.display = sp ? 'none' : ''; $('zGrid').classList.toggle('pt', sp); if (zBig !== '年表') selE = ''; $('v-zukan').classList.toggle('wide', zBig === '値段' || (zBig === '年表' && !selE));
   if (zBig === '値段') { renderPrices(prs); return; }
+  if (zBig === '年表') { renderNenpyo(); return; }
   const inBig = used.filter(([, z]) => !zBig || bigOf(z) === zBig);
   const catCount = {}; inBig.forEach(([, z]) => { catCount[z.cat] = (catCount[z.cat] || 0) + 1; });
   const cats = Object.keys(CAT_LABEL).filter(c => catCount[c] && c !== '星');
@@ -1215,18 +1223,62 @@ function renderZukan() {
   $('zGrid').querySelectorAll('.zc').forEach(el => el.onclick = () => selectZukan(el.dataset.k));
 }
 $('zSort').onchange = renderZukan;
+const yen = n => n >= 1e12 ? +(n / 1e12).toFixed(1) + ' 兆円' : n >= 1e8 ? +(n / 1e8).toFixed(1) + ' 億円' : n >= 1e4 ? +(n / 1e4).toFixed(1) + ' 万円' : n.toLocaleString() + ' 円';
+const PERS = ['江戸', '幕末', '明治', '大正', '昭和のはじめ', '戦争のころ', '戦後'];
+const PZ = { per: '', sort: 'asc', q: '', ruler: null, n: 100 };
+const PNOTE = `<details class="pnote"><summary>「いまなら」は、どう計算したの？</summary>
+<p>むかしと今は、物と人の値うちがちがうので、<b>数字はだいたいの目安</b>です。</p>
+<p><b>明治から戦後</b>：日本銀行の「戦前基準指数」（企業のあいだで売り買いする物の値段）で、その年から2025年まで何倍になったかをかけました。明治34年より前は数字がないので、34年の倍率です。年がはっきりしないものは「ごろ」の年で計算し、うすい字にしています。</p>
+<p><b>江戸・幕末</b>：そば一杯16文を480円とみて、1文＝30円、1両＝12万円。くらべる物によって1両は5万〜12万円くらいのはばがあり、幕末はとくに値段があばれています。</p>
+<p><b>給料</b>は、物の値段でくらべると少なく見えます。むかしは物が高く、人の手間が安かったからです。同じ時代の物とくらべるほうが、よくわかります。📏を押すと、その品が「ものさし」になります。</p>
+<p class="lab">出典：日本銀行「教えて！にちぎん」企業物価指数（戦前基準指数）。</p></details>`;
+function rat(x) { return x >= 100 ? Math.round(x).toLocaleString() : x >= 10 ? Math.round(x) : x >= 1 ? +x.toFixed(1) : +x.toFixed(2); }
 function renderPrices(prs) {
-  const c = {}; prs.forEach(([, p]) => { c[p[2]] = (c[p[2]] || 0) + 1; });
-  $('zCats').innerHTML = `<span class="chip ${zCat === '' ? 'on' : ''}" data-c="">ぜんぶ</span> ` + Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="chip ${zCat === k ? 'on' : ''}" data-c="${esc(k)}">${PR_I[k] || '📦'} ${esc(k)} ${n}</span>`).join(' ');
-  $('zCats').querySelectorAll('.chip').forEach(el => el.onclick = () => { zCat = el.dataset.c; renderZukan(); });
-  const rows = prs.filter(([, p]) => !zCat || p[2] === zCat).sort((a, b) => (a[0].y || 9999) - (b[0].y || 9999) || a[0].t.localeCompare(b[0].t, 'ja'));
-  $('zGrid').innerHTML = `<table class="kane"><thead><tr><th>何が</th><th>いくら</th><th>いつごろ</th><th>出てくる作品</th></tr></thead><tbody>${rows.map(([w, p]) => `<tr data-id="${esc(w.id)}"><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td>${esc(p[3])}</td><td>${esc(w.t)}${w.st ? `<div class="wst">${stH(w)}</div>` : ''}<div class="lab">${esc(w.an)}${w.y ? '・' + w.y + '年' : ''}</div></td></tr>`).join('')}</tbody></table><p class="lab">作品の発表が古い順。AIが読みとったので、まちがいもあります。うすい字は本文の前後です。</p>`;
-  $('zGrid').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => openWork(tr.dataset.id));
+  const c = {}, pc = {}; prs.forEach(([, p]) => { if (!PZ.per || p[8] === PZ.per) c[p[2]] = (c[p[2]] || 0) + 1; if (!zCat || p[2] === zCat) pc[p[8]] = (pc[p[8]] || 0) + 1; });
+  const chip = (on, a, v, t) => `<button class="chip ${on ? 'on' : ''}" data-${a}="${esc(v)}">${t}</button>`;
+  $('zCats').innerHTML = `<div class="prow">${chip(!PZ.per, 'p', '', 'ぜんぶの時代')}${PERS.filter(k => pc[k]).map(k => chip(PZ.per === k, 'p', k, `${k} ${pc[k]}`)).join('')}</div>
+    <div class="prow">${chip(zCat === '', 'c', '', '品物ぜんぶ')}${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => chip(zCat === k, 'c', k, `${PR_I[k] || '📦'} ${esc(k)} ${n}`)).join('')}</div>
+    <div class="prow"><input type="search" id="pQ" placeholder="品物でさがす（そば、靴…）" aria-label="品物でさがす" value="${esc(PZ.q)}"><label class="lab">ならべ方 <select id="pS"><option value="asc">いまの値段が安い順</option><option value="desc">いまの値段が高い順</option><option value="old">古い順</option><option value="new">新しい順</option></select></label></div>
+    ${PZ.ruler ? `<div class="ruler">📏 ものさし：<b>${esc(PZ.ruler[0])}</b> ${esc(PZ.ruler[1])}（いまなら約 ${yen(PZ.ruler[5])}・${esc(PZ.ruler[3])}）<button class="lk" id="pX">やめる</button></div>` : ''}${PNOTE}`;
+  $('zCats').querySelectorAll('[data-c]').forEach(el => el.onclick = () => { zCat = el.dataset.c; PZ.n = 100; renderPrices(prs); });
+  $('zCats').querySelectorAll('[data-p]').forEach(el => el.onclick = () => { PZ.per = el.dataset.p; if (zCat && !prs.some(([, p]) => p[2] === zCat && (!PZ.per || p[8] === PZ.per))) zCat = ''; PZ.n = 100; renderPrices(prs); });
+  $('pS').value = PZ.sort; $('pS').onchange = () => { PZ.sort = $('pS').value; PZ.n = 100; draw(); };
+  $('pQ').oninput = () => { PZ.q = $('pQ').value.trim(); PZ.n = 100; draw(); }; if ($('pX')) $('pX').onclick = () => { PZ.ruler = null; renderPrices(prs); };
+  const draw = () => {
+    const S = { asc: (a, b) => (!a[1][5]) - (!b[1][5]) || a[1][5] - b[1][5], desc: (a, b) => (!a[1][5]) - (!b[1][5]) || b[1][5] - a[1][5], old: (a, b) => (a[1][6] || 9999) - (b[1][6] || 9999), new: (a, b) => (b[1][6] || 0) - (a[1][6] || 0) }[PZ.sort];
+    const rows = prs.filter(([, p]) => (!zCat || p[2] === zCat) && (!PZ.per || p[8] === PZ.per) && (!PZ.q || p[0].includes(PZ.q))).sort((a, b) => S(a, b) || a[0].t.localeCompare(b[0].t, 'ja')), R = PZ.ruler;
+    $('zGrid').innerHTML = rows.length ? `<table class="kane"><thead><tr><th>何が</th><th>そのとき</th><th>いまなら</th>${R ? '<th>ものさしの</th>' : ''}<th>いつごろ</th><th>出てくる作品</th></tr></thead><tbody>${rows.slice(0, PZ.n).map(([w, p], i) => `<tr data-id="${esc(w.id)}" class="${R === p ? 'rul' : ''}"><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td class="num${p[7] === 2 ? ' ara' : ''}">${p[5] ? `約 ${yen(p[5])}<button class="rl" data-r="${i}" title="これを、ものさしにする" aria-label="${esc(p[0])}を、ものさしにする">📏</button>` : '—'}</td>${R ? `<td class="num">${p[5] ? rat(p[5] / R[5]) + ' こ分' : ''}</td>` : ''}<td>${esc(p[3])}</td><td>${esc(w.t)}${w.st ? `<div class="wst">${stH(w)}</div>` : ''}<div class="lab">${esc(w.an)}</div></td></tr>`).join('')}</tbody></table>${rows.length > PZ.n ? `<button class="more" id="pM">もっと見る（のこり ${(rows.length - PZ.n).toLocaleString()}）</button>` : ''}<p class="lab">AIが読みとったので、まちがいもあります。うすい字は本文の前後です。</p>` : '<div class="hint">今の条件では見つかりませんでした。</div>';
+    $('zGrid').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => openWork(tr.dataset.id));
+    $('zGrid').querySelectorAll('[data-r]').forEach(b => b.onclick = e => { e.stopPropagation(); PZ.ruler = rows[b.dataset.r][1]; if (!PZ.per) PZ.per = PZ.ruler[8]; renderPrices(prs); document.querySelector('.zkwrap').scrollTop = 0; });
+    if ($('pM')) $('pM').onclick = () => { PZ.n += 200; draw(); };
+  };
+  draw();
+}
+/* ---------- 時代でくらべる（よそおい年表など） ---------- */
+let selE = '';
+const NG = { 'よそおい': ['👘', ['衣', '髪', '粧', '飾', '姿']], '食べもの・うつわ': ['🍙', ['食', '器']], '乗り物・すまい': ['🚃', ['乗', '住', '建']], '遊び・本': ['🎲', ['遊', '本', '祭', '行']] };
+const NZ = { g: 'よそおい', sort: 'rashi', same: false };
+const ERAS = { 江戸: '江戸', 明治: '明治', 大正: '大正', '昭和（戦前・戦中）': '昭和（戦前）', '昭和（戦後）': '昭和（戦後）' };
+function renderNenpyo() {
+  // 舞台の時代がひとつに決まる作品だけで数える
+  const W = {}, C = {}, tot = {}; let N = 0; const cats = NG[NZ.g][1];
+  FW.forEach(w => { const e = w.ai && w.ai.ek; if (!e || e.length !== 1) return; const k = e[0]; if (NZ.same && ERAS[k] !== wroOf(w)) return; (W[k] = W[k] || []).push(w); });
+  const es = ERAG[0][1].filter(k => !/いつとも|未来/.test(k) && (W[k] || []).length >= 15);
+  es.forEach(k => { C[k] = {}; W[k].forEach(w => { N++; Object.keys(w.z).forEach(z => { if (cats.includes(D.zukan[z].cat) && zukanOk(z, w)) { C[k][z] = (C[k][z] || 0) + 1; tot[z] = (tot[z] || 0) + 1; } }); }); });
+  $('zCats').innerHTML = `<div class="prow">${Object.entries(NG).map(([k, v]) => `<button class="chip ${NZ.g === k ? 'on' : ''}" data-g="${k}">${v[0]} ${k}</button>`).join('')}</div>
+    <div class="prow"><span class="seg" id="nS"><button data-v="rashi" class="${NZ.sort === 'rashi' ? 'on' : ''}">その時代らしい</button><button data-v="n" class="${NZ.sort === 'n' ? 'on' : ''}">よく出る</button></span><label class="lab"><input type="checkbox" id="nW" ${NZ.same ? 'checked' : ''}> その時代に書かれた作品だけ</label></div>
+    <p class="lab" style="margin:4px 0">話の舞台の時代でならべています。字が大きいほど、よく出ます。押すと、その時代の作品が${innerWidth > 820 ? '右' : '下'}に出ます。</p>`;
+  $('zCats').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { NZ.g = b.dataset.g; renderZukan(); }); $('nS').onclick = e => { if (e.target.dataset.v) { NZ.sort = e.target.dataset.v; renderZukan(); } }; $('nW').onchange = () => { NZ.same = $('nW').checked; renderZukan(); };
+  const cell = (k, c) => {
+    const n = W[k].length, l = Object.entries(C[k]).filter(([z]) => D.zukan[z].cat === c).map(([z, m]) => { const p = (m + .3) / (n + 1), q = (tot[z] - m + .3) / (N - n + 1); return [z, m, m / n, NZ.sort === 'n' ? m : m * Math.log2(p / q)]; }).filter(x => x[3] > 0 && (x[1] > 1 || n < 60)).sort((a, b) => b[3] - a[3]).slice(0, c === '衣' || cats.length < 3 ? 14 : 9);
+    return l.map(([z, m, r]) => `<button data-z="${esc(z)}" data-e="${esc(k)}" class="${selZ === z && selE === k ? 'on' : ''}" style="font-size:${(12.5 + Math.min(13, Math.sqrt(r) * 26)).toFixed(1)}px" title="${esc(k)}の話 ${n} 作品のうち ${m} 作品">${esc(D.zukan[z].name)}</button>`).join('') || '<span class="lab">—</span>'; };
+  $('zGrid').innerHTML = es.length ? `<div class="nen"><table><thead><tr><th></th>${es.map(k => `<th>${esc(k.replace('（戦前・戦中）', '<br>戦前・戦中').replace('（戦後）', '<br>戦後')).replace('&lt;br&gt;', '<br>')}<small>${W[k].length} 作品</small></th>`).join('')}</tr></thead><tbody>${cats.map(c => `<tr><th>${CAT_I[c]}<br>${CAT_LABEL[c]}</th>${es.map(k => `<td>${cell(k, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<div class="hint">この条件では、くらべられるほど作品がありません。${NZ.same ? '「その時代に書かれた作品だけ」を外してみてください。' : ''}</div>`;
+  $('zGrid').querySelectorAll('[data-z]').forEach(b => b.onclick = () => { selE = b.dataset.e; $('v-zukan').classList.remove('wide'); selectZukan(b.dataset.z); $('zGrid').querySelectorAll('[data-z]').forEach(x => x.classList.toggle('on', x === b)); if (innerWidth <= 820) $('panelZukan').scrollIntoView({ behavior: 'smooth' }); });
 }
 function selectZukan(k) {
-  selZ = k; const z = D.zukan[k], m = AGG.zk.get(k);
+  selZ = k; const z = D.zukan[k]; let m = AGG.zk.get(k); if (!z) return; if (selE && m) m = new Map([...m].filter(([, r]) => r.w.ai && r.w.ai.ek && r.w.ai.ek.length === 1 && r.w.ai.ek[0] === selE && (!NZ.same || ERAS[selE] === wroOf(r.w))));
   $('zGrid').querySelectorAll('.zc').forEach(el => el.classList.toggle('sel', el.dataset.k === k));
-  $('panelZukan').innerHTML = `<h3>${esc(z.name)}${stags(z.season)}</h3><div class="meta">${esc(bigOf(z))}・${CAT_LABEL[z.cat] || ''}・${m ? m.size : 0} 作品${z.risk ? '・<span class="risk">人名や別の意味のことがある語</span>' : ''}</div>` + workList(m, '今の条件では見つかりませんでした。');
+  $('panelZukan').innerHTML = `<h3>${esc(z.name)}${stags(z.season)}${selE ? `<small class="lab">　${esc(selE)}の話</small>` : ''}</h3><div class="meta">${esc(bigOf(z))}・${CAT_LABEL[z.cat] || ''}・${m ? m.size : 0} 作品${z.risk ? '・<span class="risk">人名や別の意味のことがある語</span>' : ''}</div>` + workList(m, '今の条件では見つかりませんでした。');
   bindWk($('panelZukan'));
 }
 
@@ -1414,7 +1466,7 @@ function openWork(id, keys) {
     ${pr.length ? `<h4>県・旧国名など広い地域</h4>${pr.join('')}` : ''}
     ${wd.length ? `<h4>世界</h4>${wd.join('')}` : ''}
     ${fold(`話に出ただけの土地 ${talk.length + (w.px || []).length}（地図には出していない）`, talk.length + (w.px || []).length ? talk.map(x => row(x, esc(nowOf(x[0])))).join('') + (w.px || []).map(x => `<div class="pl">${esc(x[0])}${roTag(x[2])} <span class="n">${esc(x[1] || 'どこか決まらない')}</span></div>`).join('') : '')}
-    ${A && A.pr ? `<h4>物の値段</h4><table class="kane"><tbody>${A.pr.map(p => `<tr><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td>${esc(p[3])}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${A && A.pr ? `<h4>物の値段</h4><table class="kane"><tbody>${A.pr.map(p => `<tr><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td class="num${p[7] === 2 ? ' ara' : ''}">${p[5] ? 'いまなら<br>約 ' + yen(p[5]) : ''}</td><td>${esc(p[3])}</td></tr>`).join('')}</tbody></table>` : ''}
     <h4>図鑑（歳時記の棚）</h4>${Object.keys(zk).length ? Object.entries(zk).sort((a, b) => BIGS.indexOf(a[0].split('｜')[0]) - BIGS.indexOf(b[0].split('｜')[0])).map(([c, a]) => `<div class="zchips"><span class="lab" style="border:none"><span class="big">${BIG_I[c.split('｜')[0]] || ''} ${esc(c.split('｜')[0])}</span>${esc(c.split('｜')[1])}</span>${a.join('')}</div>`).join('') : '<div class="lab">なし</div>'}
     ${fold(`たとえ話にだけ出るもの ${zm.length}`, zm.length ? `<div class="zchips">${zm.map(chip).join('')}</div>` : '')}${fold(`機械がひろったけど、AIは選ばなかったもの ${zu.length}`, zu.length ? `<div class="zchips">${zu.map(chip).join('')}</div>` : '')}
     <h4>季節のことばの数</h4>${sbar}
