@@ -662,7 +662,7 @@ function getInfo(id,path){
   // 地図から開いていないとき（ネットに置いたとき）：作家のデータを直接読む
   if(/^https?:$/.test(location.protocol))setTimeout(async()=>{if(TRIAL[id])return;try{
     const it=IDX[id],mk=await getMokuji();if(mk.local)return;const a=mk.authors.find(x=>it&&x.name===it[1]);if(!a)return;
-    const d=await(await fetch('data/'+a.file)).json(),w=d.works.find(x=>String(parseInt(x.id,10))===id);if(!w)return;
+    const d=await getD(mk.base+a.file),w=d.works.find(x=>String(parseInt(x.id,10))===id);if(!w)return;
     putInfo(id,{ai:w.ai,pl:Object.entries(w.p).filter(([k])=>w.pr||!d.places[k].risk).sort((x,y)=>y[1]-x[1]).map(([k,n])=>{const e=d.places[k];return[(w.ps[k]||[]).join('・'),w.pr?w.pr[k]:-1,e.note||e.label,w.ps[k]||[],(w.pg||[]).includes(k)?1:0,n]})})}catch(e){}},700);
 }
 const MAPOK=new Set(['舞台','出来事','回想']);
@@ -744,10 +744,15 @@ function prep(w){const x=IDX[w.id];
   if(x){w.ty=w.ty||x[4]||'';w.sty=w.sty||x[5]||'';w.y=w.y||x[6]||null}
   w.k=kanaKey(w.ty||w.t);w.sk=/^[0-9０-９]/.test(w.st)?w.st.normalize('NFKC'):kanaKey(w.sty||w.st);w.h=headOf(w.k);return w}
 const COL=new Intl.Collator('ja',{numeric:true});
+/* .gz（ちぢめたデータ）は、ひらいてから読む */
+async function getD(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const b=new Uint8Array(await r.arrayBuffer());
+  if(b[0]!==0x1f||b[1]!==0x8b)return JSON.parse(new TextDecoder().decode(b));
+  if(typeof DecompressionStream==='undefined')throw new Error('このブラウザは古いため、データをひらけません');
+  return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
 async function getMokuji(){
   if(MK)return MK;
   let m=null;
-  try{const r=await fetch('data/mokuji.json',{cache:'no-cache'});if(r.ok)m=await r.json()}catch(e){}
+  for(const b of['data2/','data/']){if(m)break;try{const r=await fetch(b+'mokuji.json',{cache:'no-cache'});if(r.ok){m=await r.json();m.base=b}}catch(e){}}
   if(!m){ // data がないとき：中に入れてあるぶん
     const by={};Object.entries(IDX).forEach(([id,v])=>{if(v[8])return;(by[v[1]]=by[v[1]]||[]).push(prep({id,t:v[0],st:v[3],an:v[1],p:v[2],y:v[6]||null,ty:v[4],sty:v[5],role:v[7]?'翻訳者':''}))});
     m={local:true,authors:Object.keys(by).map(n=>({id:n,name:n,works:by[n].length}))};
@@ -759,7 +764,7 @@ async function getMokuji(){
 }
 async function getWorks(a){
   if(AUW[a.id])return AUW[a.id];
-  const r=await fetch('data/'+a.file,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();
+  const d=await getD(MK.base+a.file);
   AUW[a.id]=d.works.map(w=>{const m=(w.src||'').match(/cards\/(\d+)\/files\/([^/]+?)(?:\.zip|\/[^/]+\.txt)$/i);
     return prep({id:String(parseInt(w.id,10)),t:w.t,st:w.st||'',an:w.an,y:w.y||null,ch:w.ch,min:w.min,ty:w.ty||'',sty:w.sty||'',role:w.role,p:m?m[1]+'/files/'+m[2]+'/'+m[2]+'.txt':''})});
   return AUW[a.id];
