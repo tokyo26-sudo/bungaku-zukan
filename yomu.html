@@ -491,6 +491,10 @@ async function layout(anchor){
   }else book.innerHTML=pages.map((pg,x)=>`<section class="page" data-n="${x+1}／${pages.length}ページ"><div class="sheet"><div class="hashira"><span>${x%2?hd:au}</span><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pg.join('')}</div><div class="nombre">${x+1}／${pages.length}</div></div></section>`).join('');
   afterLayout(anchor);
 }
+/* とんだ直後に、上の行や字の形が変わって本文が組みなおされたら、もう一度その場所へ。さわったら、やめる */
+let KEEP=null;const kRO=new ResizeObserver(()=>{if(KEEP&&performance.now()<KEEP.t)KEEP.f()});kRO.observe(book);
+function keepAt(f){if(md()!=='scroll')return;KEEP={f,t:performance.now()+4000};const t=$('#text');if(t)kRO.observe(t)}
+['pointerdown','wheel','touchstart','keydown'].forEach(k=>addEventListener(k,()=>{KEEP=null},{capture:true,passive:true}));
 function afterLayout(anchor){
   szK=sz();
   {const sn=new Set();hits=[...book.querySelectorAll('mark')].filter(m=>!sn.has(m.dataset.h)&&sn.add(m.dataset.h))}
@@ -549,7 +553,7 @@ function updHits(){$('#bPrev').disabled=$('#bNext').disabled=hits.length<2;$('#h
 function go(k){
   if(!hits.length)return;hi=((k%hits.length)+hits.length)%hits.length;
   const h=hits[hi];book.querySelectorAll('mark').forEach(m=>m.classList.toggle('cur',m.dataset.h===h.dataset.h));
-  if(md()==='scroll')h.scrollIntoView({block:'center',inline:'center'});else showEl(h);
+  updHits();const mv=()=>{if(md()==='scroll')h.scrollIntoView({block:'center',inline:'center'});else showEl(h)};mv();keepAt(mv);
   h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash');
   updHits();setURL($('#q').value,hi+1);onScroll();
 }

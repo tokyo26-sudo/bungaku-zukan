@@ -167,6 +167,29 @@ a{color:var(--acc)}
 .nen td{border-left:1px solid var(--line);padding:8px 6px;text-align:center;cursor:default;line-height:1.5}.nen tbody tr{cursor:default}.nen tbody tr:hover{background:none}.nen td button{font-family:inherit;border:none;background:none;color:var(--ink);cursor:pointer;padding:0 5px;border-radius:5px;line-height:1.45}.nen td button:hover{background:var(--acc2)}.nen td button.on{background:var(--acc);color:#fff}
 table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.kane .ctx{color:var(--sub);font-size:12px}
 #zGrid.pt{display:block}#zGrid.pt tr{cursor:pointer}
+#v-zukan.on{grid-template-rows:auto minmax(0,1fr)}
+#zTop{grid-column:1/-1;display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid var(--line);background:var(--card)}
+#zTop button{font:inherit;font-size:14.5px;color:var(--sub);background:none;border:1px solid transparent;border-bottom:none;border-radius:9px 9px 0 0;padding:7px 16px;cursor:pointer;white-space:nowrap}#zTop button:hover{color:var(--ink);background:var(--acc2)}#zTop button.on{color:var(--acc);text-shadow:.4px 0 currentColor;background:var(--bg);border-color:var(--line);margin-bottom:-1px}
+.shelf .chip small,#zCats .chip small{opacity:.6;font-size:11px;font-weight:400}
+#v-zukan.ent #zBig,#v-zukan.ent #zSort,#v-zukan.ent .zsl,#v-zukan.ent #zCats{display:none}#v-zukan #zQ{min-width:min(280px,100%)}
+#zGrid.entg{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
+.ze{font:inherit;color:var(--ink);text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}.ze:hover,.ze:focus-visible{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}
+.ze i{font-style:normal;font-size:36px;line-height:1.1;grid-row:1/3}.ze b{font-size:18px}.ze b small{font-weight:400;font-size:12px;color:var(--sub);margin-left:8px}.ze span{font-size:13px;color:var(--sub);line-height:1.55}
+.pct{font-size:14px;font-weight:600;margin:6px 0 8px}.pct .lab{font-weight:400;margin-left:8px}
+#pCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:8px}
+.pc{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;display:flex;flex-direction:column;gap:1px}.pc:hover,.pc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}.pc>b{font-size:14.5px;margin-bottom:3px}
+.pc span{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.pc span i{font-style:normal;color:var(--sub);font-size:12px}
+.pcd{grid-column:1/-1;background:var(--card);border:1px solid var(--acc);border-radius:10px;padding:4px 14px 10px}.pcd h4{margin:8px 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+.pr2{font:inherit;color:var(--ink);background:none;border:none;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:11em 6.5em 8em minmax(0,1fr);gap:0 14px;padding:8px 2px;align-items:baseline;font-size:14px}.pr2:hover{background:var(--acc2)}.pr2 b{text-align:right}.pr2 .nw{text-align:right;color:var(--sub);font-size:13px}.pr2 .wn{color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr2 .ctx{color:var(--sub);font-size:12px;display:block}
+.pmore{margin:8px 0 18px}
+@media (max-width:820px){#v-zukan.on{grid-template-rows:auto}#zTop{padding:6px 6px 0;gap:0}#zTop button{flex:1 1 0;min-width:0;font-size:11.5px;padding:5px 1px;letter-spacing:-.03em;line-height:1.35}#zTop button i{display:block;font-size:19px}
+#zBig.shelf{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-16px;scrollbar-width:none}#zBig .chip{flex:none}
+#zGrid.entg{grid-template-columns:1fr 1fr;gap:8px}.ze{padding:11px 10px;gap:0 9px}.ze i{font-size:27px;grid-row:1}.ze b{font-size:15.5px}.ze b small{display:block;margin:0}.ze span{grid-column:1/-1;font-size:12px;margin-top:4px}
+#pCards{grid-template-columns:1fr 1fr}.pc{padding:8px 10px}.pc span{font-size:13px}
+.pr2{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px}.pr2 .wn{order:1}.pr2 b{order:2}.pr2 .nw{order:3;grid-column:1/-1}.pr2 .wk2{order:4;grid-column:1/-1}}
+#zTop i{font-style:normal}
+a.ctx,table.kane a.ctx{display:block;color:var(--sub);font-size:12px;text-decoration:none;line-height:1.6}a.ctx u{text-decoration:underline dotted;text-underline-offset:3px;text-decoration-thickness:1px}a.ctx b{color:var(--ink);font-weight:600}a.ctx:hover,a.ctx:focus-visible{color:var(--acc)}a.ctx:hover b{color:var(--acc)}a.ctx:hover u{text-decoration-style:solid}
+.pr2 .wt{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;text-align:left}.pr2 .wt:hover{color:var(--acc)}
 /* 作家 */
 #v-sakka.on{grid-template-columns:230px minmax(0,1fr);height:calc(100vh - var(--hd,150px));min-height:480px}
 #aList{border-right:1px solid var(--line);background:var(--card);overflow:auto}
@@ -211,7 +234,7 @@ table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.
   #filters{position:fixed;left:0;top:0;height:100vh;height:100dvh;width:min(330px,90vw);z-index:2600;box-shadow:0 0 40px #0006;padding-bottom:0}
   body.drw #dBack{display:block;position:fixed;inset:0;z-index:2550;background:#0006}
   #dDone{display:block;position:sticky;bottom:0;width:calc(100% + 28px);margin:12px -14px 0;font:inherit;font-size:16px;font-weight:600;border:none;background:var(--acc);color:#fff;padding:14px;cursor:pointer}
-  #fQ,#filters select,.prow input[type=search]{font-size:16px}#v-zukan.wide{height:auto}#zGrid .kane th:nth-last-child(2),#zGrid .kane td:nth-last-child(2),#zGrid .kane .ctx{display:none}#zGrid .kane{font-size:12.5px}#zGrid .kane td.num{white-space:normal}table.kane td,table.kane th{padding:6px 4px}.nen thead th{width:128px}.cr{min-height:36px}#dBtn{max-width:46vw}
+  #fQ,#filters select,.prow input[type=search]{font-size:16px}#v-zukan.wide{height:auto}#zGrid .kane th:nth-last-child(2),#zGrid .kane td:nth-last-child(2){display:none}#zGrid .kane{font-size:12.5px}#zGrid .kane td.num{white-space:normal}table.kane td,table.kane th{padding:6px 4px}.nen thead th{width:128px}.cr{min-height:36px}#dBtn{max-width:46vw}
 }
 .tl{display:inline-flex;gap:2px;white-space:nowrap}.wk .tl{float:right;clear:right;margin-left:6px}.tl button,#rF .fs{font:inherit;font-size:15px;line-height:1;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer;padding:4px 5px;min-width:30px;min-height:28px}.tl button:hover{background:var(--acc2)}
 .fs{filter:grayscale(1);opacity:.45}.fs[class*="c-"]{filter:none;opacity:1}.fs.c-ki,.fsc.c-ki.on,.dot.c-ki{background:#ffe27a!important}.fs.c-momo,.fsc.c-momo.on,.dot.c-momo{background:#ffb3c7!important}.fs.c-ao,.fsc.c-ao.on,.dot.c-ao{background:#a9d6f5!important}
@@ -256,7 +279,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.26</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.28</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="setBtn" style="background:none;font:inherit;font-size:13px;margin-left:auto">⚙ 見た目</button>
   <div id="edBar" hidden><b>🔧 修正中</b><button id="exBtn"></button><button id="edDl">修正りすとを保存</button><label>りすとを読みこむ<input type="file" id="edIn" accept=".json" hidden></label><label>JSONを読む<input type="file" id="fileIn" accept=".json" multiple hidden></label><span id="edMsg"></span><button id="edEnd">おわる</button></div>
@@ -327,13 +350,14 @@ body:not(.naosu) .ed{display:none}
   <aside class="panel" id="panelWorld"><div class="hint">国か、丸い点（都市）をクリックすると、出てくる作品が並びます。</div></aside>
 </div>
 <div class="view" id="v-zukan">
+  <div id="zTop" role="tablist"></div>
   <div class="zkwrap">
     <div class="shelf" id="zBig"></div>
     <div id="zCats"></div>
-    <div class="row" style="margin-top:6px"><span class="lab">並べ方</span> <select id="zSort"><option value="n">作品数の多い順</option><option value="name">名前順</option><option value="season">季節順</option><option value="yr" hidden disabled>起きた年の順</option></select> <input type="search" id="zQ" placeholder="棚のなかをさがす（家康、関ヶ原…）" aria-label="棚のなかをさがす"></div>
+    <div class="row" style="margin-top:6px"><span class="lab zsl">並べ方</span> <select id="zSort"><option value="n">作品数の多い順</option><option value="name">名前順</option><option value="season">季節順</option><option value="yr" hidden disabled>起きた年の順</option></select> <input type="search" id="zQ" placeholder="札をさがす（家康、関ヶ原…）" aria-label="札をさがす"></div>
     <div class="zgrid" id="zGrid"></div>
   </div>
-  <aside class="panel" id="panelZukan"><div class="hint">カードをクリックすると、その生きもの・花・星が出てくる作品が並びます。</div></aside>
+  <aside class="panel" id="panelZukan"><div class="hint">札をクリックすると、出てくる作品が並びます。</div></aside>
 </div>
 <div class="view" id="v-list">
   <table><thead><tr id="lHead"></tr></thead><tbody id="lBody"></tbody></table>
@@ -37951,7 +37975,8 @@ function selectWorld(kind, key) {
 }
 
 /* ---------- 図鑑（歳時記の7分類の棚） ---------- */
-let zBig = '', zCat = '', selZ = null;
+let zBig = '', zCat = '', selZ = null, zAll = false, ZLAST = '';
+const ZTOPS = ['値段', '年表', '文豪'];
 const qBest = ([k]) => (QK.ex && QK.ex.has(k) ? 1e6 : 0) + (AGG.zk.has(k) ? AGG.zk.get(k).size : 0);
 /* 検索したら、右の欄も、その言葉に切りかえる */
 function qSelect() { if (!F.q) { selZ = null; return; } const ks = [...qAll().s].filter(k => AGG.zk.has(k)); selZ = ks.sort((a, b) => qBest([b]) - qBest([a]))[0] || null; }
@@ -37959,21 +37984,31 @@ function renderZukan() {
   if (!D) return;
   const used = Object.entries(D.zukan).filter(([k]) => AGG.zk.has(k));
   const bigCount = {}; used.forEach(([, z]) => { const b = bigOf(z); bigCount[b] = (bigCount[b] || 0) + 1; });
-  $('zBig').innerHTML = `<span class="chip ${zBig === '' ? 'on' : ''}" data-b="">📚 すべて ${used.length}</span>` + BIGS.filter(b => bigCount[b]).map(b => `<span class="chip ${zBig === b ? 'on' : ''}" data-b="${b}">${BIG_I[b]} ${b} ${bigCount[b]}</span>`).join('');
-  $('zBig').querySelectorAll('.chip').forEach(el => el.onclick = () => { zBig = el.dataset.b; zCat = ''; const y = zBig === '歴史の事件', o = $('zSort').querySelector('[value=yr]'); o.hidden = o.disabled = !y; if (y) $('zSort').value = 'yr'; else if ($('zSort').value === 'yr' || !$('zSort').value) $('zSort').value = 'n'; renderZukan(); });
   const prs = []; FW.forEach(w => { if (w.ai && w.ai.pr) w.ai.pr.forEach(p => prs.push([w, p])); });
-  if (prs.length) { $('zBig').insertAdjacentHTML('beforeend', `<span class="chip ${zBig === '値段' ? 'on' : ''}" data-b="値段">💰 物の値段 ${prs.length}</span>`); $('zBig').lastElementChild.onclick = () => { zBig = '値段'; zCat = ''; renderZukan(); }; }
-  if (FW.some(w => w.ai)) { $('zBig').insertAdjacentHTML('beforeend', `<span class="chip ${zBig === '年表' ? 'on' : ''}" data-b="年表">🕰️ 時代でくらべる</span>`); $('zBig').lastElementChild.onclick = () => { zBig = '年表'; zCat = ''; renderZukan(); }; }
-  if (Object.keys(D.zukan).some(k => k.startsWith('h:'))) { $('zBig').insertAdjacentHTML('beforeend', `<span class="chip ${zBig === '文豪' ? 'on' : ''}" data-b="文豪">📝 文豪、文豪を語る</span>`); $('zBig').lastElementChild.onclick = () => { zBig = '文豪'; zCat = ''; selZ = null; renderZukan(); }; }
+  const tops = [['', '📚', '図鑑の棚', 1], ['値段', '💰', '物の値段', D.works.some(w => w.ai && w.ai.pr)], ['年表', '🕰️', '時代でくらべる', D.works.some(w => w.ai)], ['文豪', '📝', '文豪、文豪を語る', Object.keys(D.zukan).some(k => k.startsWith('h:'))]], topOf = b => ZTOPS.includes(b) ? b : '';
+  $('zTop').innerHTML = tops.filter(t => t[3]).map(([b, i, t]) => `<button role="tab" aria-selected="${topOf(zBig) === b}" class="${topOf(zBig) === b ? 'on' : ''}" data-b="${b}"><i>${i}</i> ${t}</button>`).join('');
+  $('zTop').querySelectorAll('button').forEach(el => el.onclick = () => { const b = el.dataset.b; if (b || topOf(zBig)) { zBig = b; if (!b) zBig = ZLAST; } else { zBig = ''; ZLAST = ''; zAll = false; $('zQ').value = ''; } zCat = ''; if (b === '文豪') selZ = null; renderZukan(); document.querySelector('.zkwrap').scrollTop = 0; if (!b && zBig === '' && !F.q) { selZ = null; reselect(); } });
+  if (!topOf(zBig)) ZLAST = zBig;
+  const ent = zBig === '' && !zAll && !F.q; $('v-zukan').classList.toggle('ent', ent); $('zBig').style.display = topOf(zBig) ? 'none' : '';
+  const setBig = b => { zBig = b; zAll = !b; zCat = ''; const y = b === '歴史の事件', o = $('zSort').querySelector('[value=yr]'); o.hidden = o.disabled = !y; if (y) $('zSort').value = 'yr'; else if ($('zSort').value === 'yr' || !$('zSort').value) $('zSort').value = 'n'; renderZukan(); };
+  $('zBig').innerHTML = BIGS.filter(b => bigCount[b]).map(b => `<span class="chip ${zBig === b ? 'on' : ''}" data-b="${b}">${BIG_I[b]} ${b} <small>${bigCount[b].toLocaleString()}</small></span>`).join('') + `<span class="chip ${zBig === '' ? 'on' : ''}" data-b="">すべて <small>${used.length.toLocaleString()}</small></span>`;
+  $('zBig').querySelectorAll('.chip').forEach(el => el.onclick = () => setBig(el.dataset.b));
   $('zGrid').classList.toggle('bgw', zBig === '文豪');
-  const sp = zBig === '値段' || zBig === '年表' || zBig === '文豪'; $('zSort').parentElement.style.display = sp ? 'none' : ''; $('zGrid').classList.toggle('pt', sp); if (zBig !== '年表') selE = ''; $('v-zukan').classList.toggle('wide', zBig === '値段' || (zBig === '年表' && !selE));
+  const sp = zBig === '値段' || zBig === '年表' || zBig === '文豪'; $('zSort').parentElement.style.display = sp ? 'none' : ''; $('zGrid').classList.toggle('pt', sp); if (zBig !== '年表') selE = ''; $('v-zukan').classList.toggle('wide', zBig === '値段');
+  $('zGrid').classList.toggle('entg', ent && !$('zQ').value.trim());
   if (zBig === '値段') { renderPrices(prs); return; }
   if (zBig === '年表') { renderNenpyo(); return; }
   if (zBig === '文豪') { if (curView === 'zukan') renderBungo(); return; }
+  if (ent && !$('zQ').value.trim()) {
+    const ex = {}; used.forEach(([k, z]) => { if (!z.risk && z.name.length > 1) (ex[bigOf(z)] = ex[bigOf(z)] || []).push([AGG.zk.get(k).size, z.name]); });
+    $('zGrid').innerHTML = BIGS.filter(b => bigCount[b]).map(b => `<button class="ze" data-b="${b}"><i>${BIG_I[b]}</i><b>${b}<small>${bigCount[b].toLocaleString()} 枚</small></b><span>${esc((ZEX[b] || []).filter(n => (ex[b] || []).some(x => x[1] === n)).concat((ex[b] || []).sort((x, y) => y[0] - x[0]).map(x => x[1])).filter((n, i, l) => l.indexOf(n) === i).slice(0, 5).join('、'))}…</span></button>`).join('') + `<div style="grid-column:1/-1"><button class="lk" id="zAllB">棚に分けずに、ぜんぶの札を見る（${used.length.toLocaleString()} 枚）</button></div>`;
+    $('zGrid').querySelectorAll('.ze').forEach(el => el.onclick = () => { setBig(el.dataset.b); document.querySelector('.zkwrap').scrollTop = 0; if (innerWidth <= 820) { const c = $('zBig').querySelector('.on'); if (c) $('zBig').scrollLeft = c.offsetLeft - 40; } }); $('zAllB').onclick = () => setBig('');
+    return;
+  }
   const inBig = used.filter(([, z]) => !zBig || bigOf(z) === zBig);
   const catCount = {}; inBig.forEach(([, z]) => { catCount[z.cat] = (catCount[z.cat] || 0) + 1; });
   const cats = Object.keys(CAT_LABEL).filter(c => catCount[c] && c !== '星');
-  $('zCats').innerHTML = zBig && cats.length > 1 ? `<span class="chip ${zCat === '' ? 'on' : ''}" data-c="">${zBig}ぜんぶ</span> ` + cats.map(c => `<span class="chip ${zCat === c ? 'on' : ''}" data-c="${c}">${CAT_I[c] || ''} ${CAT_LABEL[c]} ${catCount[c]}</span>`).join(' ') : '';
+  $('zCats').innerHTML = zBig && cats.length > 1 ? `<span class="chip ${zCat === '' ? 'on' : ''}" data-c="">${zBig}ぜんぶ</span> ` + cats.map(c => `<span class="chip ${zCat === c ? 'on' : ''}" data-c="${c}">${CAT_I[c] || ''} ${CAT_LABEL[c]} <small>${catCount[c]}</small></span>`).join(' ') : '';
   $('zCats').querySelectorAll('.chip').forEach(el => el.onclick = () => { zCat = el.dataset.c; renderZukan(); });
   let items = inBig.filter(([, z]) => !zCat || z.cat === zCat || (zCat === '天' && z.cat === '星'));
   const zq = $('zQ').value.trim(); if (zq) { const ks = qOne(zq).s, kk = kanaKey(zq); items = items.filter(([k, z]) => ks.has(k) || (kk && kanaKey(z.yomi).includes(kk))); }
@@ -37999,13 +38034,41 @@ const PNOTE = `<details class="pnote"><summary>「いまなら」は、どう計
 <p><b>給料</b>は、物の値段でくらべると少なく見えます。むかしは物が高く、人の手間が安かったからです。同じ時代の物とくらべるほうが、よくわかります。📏を押すと、その品が「ものさし」になります。</p>
 <p class="lab">出典：日本銀行「教えて！にちぎん」企業物価指数（戦前基準指数）。</p></details>`;
 function rat(x) { return x >= 100 ? Math.round(x).toLocaleString() : x >= 10 ? Math.round(x) : x >= 1 ? +x.toFixed(1) : +x.toFixed(2); }
+const KURABE = [["🍜","そば・うどん",[["056379","蕎麦","十六文",0,0,1],["002058","天麩羅蕎麦","三十二文",0,0,0],["000785","蕎麦の盛りかけ","八厘",0,0,1],["057265","うどんかそば一杯","二銭",0,0,0],["003656","もりかけ（蕎麦）","二銭",0,0,1],["024349","並うどん一杯","五銭",0,0,0]]],["♨️","銭湯",[["056298","銭湯の湯銭","八文",0,0,1],["048020","湯屋へ入るときの入浴料（湯銭）","八厘",0,0,1],["048020","湯屋へ入るときの入浴料（湯銭）","二銭五厘",0,0,0],["000789","銭湯に入る料金","二銭五厘",0,0,0],["048405","銭湯の湯銭","二銭五厘",0,0,0],["000545","風呂銭","三銭",0,0,1],["059009","銭湯","五銭",0,0,0],["000289","銭湯","五銭",0,0,1]]],["🚃","電車の運賃",[["000752","汽車の切符","三銭",0,0,1],["058153","電車の往復切符（割引）","五銭",0,0,0],["056321","電車に乗る運賃","八銭","昭和のはじめ","戦後の十年ほど前",1],["056321","電車に乗る運賃","十円","戦後","戦後",1]]],["🍚","米 一升",[["001505","米（一升）","六百二十四文",0,0,1],["001505","白米一升","六百文",0,0,0],["001506","米一升（小売り）","四百二十四文",0,0,0],["043211","米一升","十銭",0,0,1],["000930","米一升","十銭",0,0,0],["002141","米一升","十銭",0,0,0],["000106","米一升","七十銭",0,0,1],["001813","米一升","一円",0,0,0],["050780","当今三等米一升","四十三錢",0,0,0],["048392","白米一升","七十銭",0,0,1],["042812","米一升","四十円",0,0,1]]],["🍛","ライスカレー",[["000939","ライスカレー一杯","十銭",0,0,1],["000737","白米のカレーライス一皿","十円","戦後","昭和二十年の暮れ",1],["047288","白米のカレーライス一杯","十五円",0,0,0]]],["☕","コーヒー 一杯",[["000939","珈琲一杯","十銭",0,0,1],["000732","リプトンの珈琲一杯","十銭",0,0,1],["000249","コーヒー一杯","十銭",0,0,0],["000337","珈琲一杯","十円",0,0,1]]],["🎬","映画",[["059763","活動写真館の入場料の相場","二十銭",0,0,1],["000940","浅草の活動写真を一人で見る料金","七十銭",0,0,0],["001577","目黒キネマで見る映画の入場券","三十銭",0,0,1],["001684","映画劇場の入場料（均一）","五十銭",0,0,0],["042624","ニュース映画館への入場","十銭",0,0,0]]],["✍️","文豪の原稿料 一枚",[["059304","「秘密」一枚分の稿料","一円",0,0,1],["059304","「悪魔」一枚分の稿料","一円二十銭",0,0,0],["003782","「芋粥」の原稿一枚","四十銭",0,0,0],["003782","原稿一枚（一年ほど後）","二円",0,0,0],["001813","原稿一枚の代金","三十銭",0,0,0],["000062","小説の原稿一枚分の原稿料","九十銭",0,0,0],["000175","原稿一枚分の原稿料","四十銭",0,0,1],["000018","一枚分の原稿料（最高の時）","十円",0,0,1],["001570","原稿料（一枚分）","五十銭",0,0,0],["042615","一流の雑誌の原稿一枚分の稿料","二円",0,0,0],["001587","小説一枚分の稿料","五円",0,0,0]]],["📮","はがき・手紙",[["001507","郵便切手一枚","一銭",0,0,1],["000794","郵便切手（手紙を出す料金）","三銭",0,0,0],["000785","封書に貼る切手（手紙の郵便料金）","三銭",0,0,0],["001937","手紙に貼る切手の代金","三銭",0,0,0],["003547","端書（はがき）","一銭五厘",0,0,1],["001466","郵便切手一枚","三銭",0,0,0],["002118","郵便の葉書一枚","一銭五厘",0,0,1],["056321","東京のハガキ1通","五円","戦後","戦後",1]]],["🎪","寄席・見世物",[["057214","小屋の木戸銭（見物の入場料）","十六文",0,0,1],["001027","観世物小屋の木戸銭","十六文",0,0,0],["001014","河童の見世物の木戸銭","八文",0,0,0],["042351","大抵の寄席に入る木戸銭","三銭",0,0,0],["042351","円朝の出る寄席に入る木戸銭","四銭",0,0,1],["042351","寄席の木戸銭","四銭",0,0,0],["000785","寄席の入場料","三銭",0,0,0],["000287","見世物小屋の入場料（一人分）","十銭",0,0,1]]],["🚕","タクシー",[["000940","東京の真中から端まで乗る貸自動車","三四円",0,0,1],["001741","東京市内の円タクの料金","五十銭",0,0,1],["000833","円タクでS町まで行く料金","二十銭",0,0,0],["045818","ニコライ堂まで自動車に乗る料金","三十銭",0,0,0],["001684","タクシーで曙町まで行く料金","五十銭",0,0,0],["045903","東京で旅館から駅まで七百メートルを行く自動車の料金（作者の見積もり）","百円",0,0,0],["045903","旅館から駅まで七百メートルを行く自動車の料金","二百五十円",0,0,0],["043245","円タクで銀座あたりまでの乗車料金","二百四十円",0,0,1]]],["🛺","人力車",[["049526","上野から浅草まで人力車で乗せること","二銭",0,0,1],["049526","銀座から千歳座までの人力車","六銭",0,0,0],["001104","麻布まで行く車代","二十五銭",0,0,1],["046171","一里の俥賃","八銭",0,0,0],["050774","俥に乗る運賃","三十五錢",0,0,0]]],["🍶","酒 一合",[["001813","御神酒一合","弐拾五銭",0,0,0],["001813","コップ酒","十五銭",0,0,1],["042903","酒一合","十二銭",0,0,0],["045867","参道の小料理屋で酒一本","十五銭",0,0,1],["045867","酒一本（正味ほぼ一合）","十二銭",0,0,0]]],["🚬","たばこ 一箱",[["002679","敷島（たばこ）","十銭",0,0,0],["052290","朝日の煙草","九銭",0,0,1],["046392","十本入りのバツト（煙草）","六銭",0,0,1],["000732","ロビンという煙草一箱","十銭",0,0,0],["000278","バット（たばこ）","九銭",0,0,0],["000737","光の煙草一箱","十円","戦後","昭和二十年ごろ",1]]],["🍱","弁当",[["049526","弁当","五銭",0,0,1],["055742","弁当","三銭",0,0,0],["002599","弁当","十二銭",0,0,0],["000017","弁当","二十銭",0,0,1],["000940","出前弁当","二十銭",0,0,0],["045935","弁当一食","十三銭",0,0,1],["045867","弁当一食","十三銭",0,0,0],["001584","弁当","六十銭",0,0,0]]],["🐟","うなぎ",[["002058","鰻の丼","二百文",0,0,1],["001304","鰻めし（大どんぶり）","六百文",0,0,0],["049526","竹葉の蒲焼一皿","十二銭五厘",0,0,1],["001684","蒲焼","三十銭",0,0,1]]],["🧈","豆腐 一丁",[["001504","豆腐一丁","四十二文",0,0,1],["050786","豆腐一丁","五厘",0,0,1],["050786","豆腐一丁","二錢",0,0,0],["001813","豆腐","五銭",0,0,1]]],["🛏️","宿の一泊",[["001304","本陣に一泊する料金","九十六文",0,0,1],["055742","水戸の一晩の宿賃（弁当つき）","二十二銭",0,0,0],["055742","筑波山の一晩の宿賃（弁当つき）","二十七銭",0,0,0],["043574","宿屋に一泊すること","二十五銭",0,0,0],["004626","一泊の宿（はたご）","十銭",0,0,1],["049584","はたご（一泊の宿）","十銭",0,0,0],["024405","室戸の宿の宿泊料","十一銭",0,0,0],["001141","一等の宿賃（一泊）","三十五銭",0,0,0],["001813","旅人宿（木賃宿）一泊","三十銭",0,0,1],["001813","旅館の一泊","一円",0,0,0],["001569","宿屋の泊まり代（一泊）","三円五十銭",0,0,0],["052524","一泊の宿代","五圓",0,0,0],["049951","商人宿に一泊する料金","三百円",0,0,1]]],["🏠","家賃（一か月）",[["045488","二畳、三畳、六畳の三間の貸家の家賃","一円二十銭",0,0,1],["033197","借家一軒の家賃（月）","一円五十銭",0,0,0],["001073","借家の家賃（一か月分）","七円五十銭",0,0,0],["000752","玄関付きの家の家賃の月額","六円",0,0,0],["050420","赤シヤツの家の家賃（1か月）","九円五十銭",0,0,0],["002679","この家の家賃（1か月）","三十五円",0,0,0],["001306","麻布の仮住まいの貸家の家賃（一か月）","四十五円",0,0,0],["058093","大森の借家の月々の家賃","二十円",0,0,1],["001816","今の家の家賃","八円",0,0,1],["042334","貸家一軒の家賃","五拾円",0,0,0],["056698","蘆屋の家の一か月の家賃","五十五円",0,0,0],["052378","八疊・三疊・一疊の小さい家の家賃","六圓五十錢",0,0,0]]],["👩‍🏫","先生の月給",[["000039","小学校教員の月給（月俸）","十五円",0,0,0],["050390","中学校の教員の月給","三十円",0,0,0],["043537","小学校の教員の月給","十一円",0,0,0],["043537","校長の月給（四年間昇給なし）","二十円",0,0,0],["000752","中学校の数学の教師の月給","四十円",0,0,1],["024411","大学講師としての月給","三十五円",0,0,0],["055089","女房の月給（女学校の教師）","六十九円",0,0,1],["055789","大学講師の月給","七十五円",0,0,0],["042833","大学教師の一か月の給料","六百五十円",0,0,1]]]];
+/* 値段の引用：押すと、縦書きのその場所へ。同じ値段がいくつもある作品は、前後の文字で見わける */
+function prCtx(w, p) {
+  const t = p[4], v = p[1]; let i = -1, d = 1e9; for (let j = t.indexOf(v); j >= 0; j = t.indexOf(v, j + 1)) { const x = Math.abs(j - PRPOS); if (x < d) { d = x; i = j; } }
+  if (i < 0) return `<div class="ctx">…${esc(t)}…</div>`;
+  const a = t.slice(0, i), z = t.slice(i + v.length), u = new URLSearchParams(yomuURL(w, [v]).split('?')[1]);
+  u.set('n', 1); u.set('cb', a.split(/[\s　]/).pop()); u.set('ca', z.split(/[\s　]/)[0]); u.set('h', 1);
+  return `<a class="yomu ctx" href="yomu.html?${esc(u.toString())}" target="yomu" title="縦書きで、ここを開く">…<u>${esc(a)}<b>${esc(v)}</b>${esc(z)}</u>… 📖</a>`;
+}
+const PRPOS = 25;
+function drawKurabe(prs) {
+  const m = new Map(); prs.forEach(([w, p]) => m.set(w.id + '|' + p[0] + '|' + p[1], [w, p]));
+  const L = KURABE.map(([i, n, r]) => [i, n, r.map(x => [x, m.get(x[0] + '|' + x[1] + '|' + x[2])]).filter(x => x[1])]).filter(x => x[2].length > 1);
+  if (!L.length) { $('pTop').innerHTML = ''; return; }
+  const per = ([x, [, p]]) => x[3] || p[8], show = PZ.all ? L : L.slice(0, 8);
+  $('pTop').innerHTML = `<div class="pct">むかしは、いくら？<span class="lab">押すと、出てくる作品がならびます。引用を押すと、縦書きでその場所がひらきます</span></div><div id="pCards">${show.map(([i, n, r]) => { let f = r.filter(x => x[0][5]); if (f.length < 2) f = r.slice(0, 4); return `<button class="pc ${PZ.pick === n ? 'on' : ''}" data-n="${esc(n)}" aria-expanded="${PZ.pick === n}"><b>${i} ${esc(n)}</b>${f.map(x => `<span><i>${per(x)}</i>${esc(x[1][1][1])}</span>`).join('')}</button>`; }).join('')}</div>${L.length > 8 ? `<button class="more pmore" id="pAll">${PZ.all ? 'たたむ' : `ほかの品も見る（あと ${L.length - 8}）`}</button>` : ''}`;
+  const place = () => {
+    const o = $('pCards').querySelector('.pcd'); if (o) o.remove(); const c = [...$('pCards').children], k = c.find(e => e.dataset.n === PZ.pick); c.forEach(e => { e.classList.toggle('on', e === k); e.setAttribute('aria-expanded', e === k); }); if (!k) return;
+    const [i, n, r] = L.find(x => x[1] === PZ.pick), last = c.filter(e => e.offsetTop === k.offsetTop).pop(), d = document.createElement('div'); d.className = 'pcd';
+    d.innerHTML = `<h4><span>${i} ${esc(n)}</span><button class="lk" style="font-size:13px;font-weight:400">閉じる</button></h4>${r.map(([x, [w, p]]) => `<div class="pr2" data-id="${esc(w.id)}"><span class="wn">${esc(x[4] || p[3].replace(/（推定）/, '') || x[3] || p[8])}</span><b>${esc(p[1])}</b><span class="nw">${p[5] && !x[3] ? 'いまなら約 ' + yen(p[5]) : ''}</span><span class="wk2"><button class="wt">${esc(w.t)}<small class="lab">　${esc(w.an)}</small></button><small class="lab">　${esc(p[0])}</small>${prCtx(w, p)}</span></div>`).join('')}`;
+    last.after(d); d.querySelector('.lk').onclick = () => { PZ.pick = ''; place(); }; d.querySelectorAll('.pr2').forEach(b => b.onclick = e => { if (!e.target.closest('a')) openWork(b.dataset.id); });
+  };
+  $('pCards').querySelectorAll('.pc').forEach(b => b.onclick = () => { PZ.pick = PZ.pick === b.dataset.n ? '' : b.dataset.n; place(); });
+  if ($('pAll')) $('pAll').onclick = () => { PZ.all = !PZ.all; drawKurabe(prs); if (!PZ.all) document.querySelector('.zkwrap').scrollTop = 0; };
+  PZ.place = place; place();
+}
+{ let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0 && zBig === '値段' && PZ.place && $('pCards')) { w0 = innerWidth; PZ.place(); } }); }
 function renderPrices(prs) {
   const c = {}, pc = {}; prs.forEach(([, p]) => { if (!PZ.per || p[8] === PZ.per) c[p[2]] = (c[p[2]] || 0) + 1; if (!zCat || p[2] === zCat) pc[p[8]] = (pc[p[8]] || 0) + 1; });
   const chip = (on, a, v, t) => `<button class="chip ${on ? 'on' : ''}" data-${a}="${esc(v)}">${t}</button>`;
-  $('zCats').innerHTML = `<div class="prow">${chip(!PZ.per, 'p', '', 'ぜんぶの時代')}${PERS.filter(k => pc[k]).map(k => chip(PZ.per === k, 'p', k, `${k} ${pc[k]}`)).join('')}</div>
-    <div class="prow">${chip(zCat === '', 'c', '', '品物ぜんぶ')}${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => chip(zCat === k, 'c', k, `${PR_I[k] || '📦'} ${esc(k)} ${n}`)).join('')}</div>
+  $('zCats').innerHTML = `<div id="pTop"></div><div class="pct">ぜんぶの値段<span class="lab">${prs.length.toLocaleString()} 件</span></div><div class="prow">${chip(!PZ.per, 'p', '', 'ぜんぶの時代')}${PERS.filter(k => pc[k]).map(k => chip(PZ.per === k, 'p', k, `${k} <small>${pc[k]}</small>`)).join('')}</div>
+    <div class="prow">${chip(zCat === '', 'c', '', '品物ぜんぶ')}${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => chip(zCat === k, 'c', k, `${PR_I[k] || '📦'} ${esc(k)} <small>${n}</small>`)).join('')}</div>
     <div class="prow"><input type="search" id="pQ" placeholder="品物でさがす（そば、靴…）" aria-label="品物でさがす" value="${esc(PZ.q)}"><label class="lab">ならべ方 <select id="pS"><option value="asc">いまの値段が安い順</option><option value="desc">いまの値段が高い順</option><option value="old">古い順</option><option value="new">新しい順</option></select></label></div>
     ${PZ.ruler ? `<div class="ruler">📏 ものさし：<b>${esc(PZ.ruler[0])}</b> ${esc(PZ.ruler[1])}（いまなら約 ${yen(PZ.ruler[5])}・${esc(PZ.ruler[3])}）<button class="lk" id="pX">やめる</button></div>` : ''}${PNOTE}`;
+  drawKurabe(prs);
   $('zCats').querySelectorAll('[data-c]').forEach(el => el.onclick = () => { zCat = el.dataset.c; PZ.n = 100; renderPrices(prs); });
   $('zCats').querySelectorAll('[data-p]').forEach(el => el.onclick = () => { PZ.per = el.dataset.p; if (zCat && !prs.some(([, p]) => p[2] === zCat && (!PZ.per || p[8] === PZ.per))) zCat = ''; PZ.n = 100; renderPrices(prs); });
   $('pS').value = PZ.sort; $('pS').onchange = () => { PZ.sort = $('pS').value; PZ.n = 100; draw(); };
@@ -38013,15 +38076,16 @@ function renderPrices(prs) {
   const draw = () => {
     const S = { asc: (a, b) => (!a[1][5]) - (!b[1][5]) || a[1][5] - b[1][5], desc: (a, b) => (!a[1][5]) - (!b[1][5]) || b[1][5] - a[1][5], old: (a, b) => (a[1][6] || 9999) - (b[1][6] || 9999), new: (a, b) => (b[1][6] || 0) - (a[1][6] || 0) }[PZ.sort];
     const rows = prs.filter(([, p]) => (!zCat || p[2] === zCat) && (!PZ.per || p[8] === PZ.per) && (!PZ.q || p[0].includes(PZ.q))).sort((a, b) => S(a, b) || a[0].t.localeCompare(b[0].t, 'ja')), R = PZ.ruler;
-    $('zGrid').innerHTML = rows.length ? `<table class="kane"><thead><tr><th>何が</th><th>そのとき</th><th>いまなら</th>${R ? '<th>ものさしの</th>' : ''}<th>いつごろ</th><th>出てくる作品</th></tr></thead><tbody>${rows.slice(0, PZ.n).map(([w, p], i) => `<tr data-id="${esc(w.id)}" class="${R === p ? 'rul' : ''}"><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td class="num${p[7] === 2 ? ' ara' : ''}">${p[5] ? `約 ${yen(p[5])}<button class="rl" data-r="${i}" title="これを、ものさしにする" aria-label="${esc(p[0])}を、ものさしにする">📏</button>` : '—'}</td>${R ? `<td class="num">${p[5] ? rat(p[5] / R[5]) + ' こ分' : ''}</td>` : ''}<td>${esc(p[3])}</td><td>${esc(w.t)}${w.st ? `<div class="wst">${stH(w)}</div>` : ''}<div class="lab">${esc(w.an)}</div></td></tr>`).join('')}</tbody></table>${rows.length > PZ.n ? `<button class="more" id="pM">もっと見る（のこり ${(rows.length - PZ.n).toLocaleString()}）</button>` : ''}<p class="lab">AIが読みとったので、まちがいもあります。うすい字は本文の前後です。</p>` : '<div class="hint">今の条件では見つかりませんでした。</div>';
-    $('zGrid').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => openWork(tr.dataset.id));
-    $('zGrid').querySelectorAll('[data-r]').forEach(b => b.onclick = e => { e.stopPropagation(); PZ.ruler = rows[b.dataset.r][1]; if (!PZ.per) PZ.per = PZ.ruler[8]; renderPrices(prs); document.querySelector('.zkwrap').scrollTop = 0; });
+    $('zGrid').innerHTML = rows.length ? `<table class="kane"><thead><tr><th>何が</th><th>そのとき</th><th>いまなら</th>${R ? '<th>ものさしの</th>' : ''}<th>いつごろ</th><th>出てくる作品</th></tr></thead><tbody>${rows.slice(0, PZ.n).map(([w, p], i) => `<tr data-id="${esc(w.id)}" class="${R === p ? 'rul' : ''}"><td>${esc(p[0])}${prCtx(w, p)}</td><td class="num"><b>${esc(p[1])}</b></td><td class="num${p[7] === 2 ? ' ara' : ''}">${p[5] ? `約 ${yen(p[5])}<button class="rl" data-r="${i}" title="これを、ものさしにする" aria-label="${esc(p[0])}を、ものさしにする">📏</button>` : '—'}</td>${R ? `<td class="num">${p[5] ? rat(p[5] / R[5]) + ' こ分' : ''}</td>` : ''}<td>${esc(p[3])}</td><td>${esc(w.t)}${w.st ? `<div class="wst">${stH(w)}</div>` : ''}<div class="lab">${esc(w.an)}</div></td></tr>`).join('')}</tbody></table>${rows.length > PZ.n ? `<button class="more" id="pM">もっと見る（のこり ${(rows.length - PZ.n).toLocaleString()}）</button>` : ''}<p class="lab">AIが読みとったので、まちがいもあります。うすい字は本文の前後で、押すと縦書きでその場所がひらきます。</p>` : '<div class="hint">今の条件では見つかりませんでした。</div>';
+    $('zGrid').querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (!e.target.closest('a')) openWork(tr.dataset.id); });
+    $('zGrid').querySelectorAll('[data-r]').forEach(b => b.onclick = e => { e.stopPropagation(); PZ.ruler = rows[b.dataset.r][1]; if (!PZ.per) PZ.per = PZ.ruler[8]; renderPrices(prs); document.querySelector('.ruler').scrollIntoView({ block: 'nearest' }); });
     if ($('pM')) $('pM').onclick = () => { PZ.n += 200; draw(); };
   };
   draw();
 }
 /* ---------- 時代でくらべる（よそおい年表など） ---------- */
 let selE = '';
+const ZEX = { 時候: ['正月', '大晦日', '梅雨', '初夏'], 天文: ['吹雪', '夕立', '天の川', '流星'], 地理: ['城', '神社', '井戸', '小学校'], 生活: ['着物', '煙草', '蕎麦', '火鉢', '人力車'], 行事: ['花見', '相撲', '婚礼', '縁日'], 動物: ['蜘蛛', '金魚', '蝙蝠', '狐', '鴉'], 植物: ['朝顔', '紅葉', '彼岸花', '銀杏'], 妖怪: ['河童', '天狗', '幽霊', '鬼'], 有名人: ['徳川家康', '夏目漱石', '聖徳太子', 'ナポレオン'], 歴史の事件: ['関東大震災', '関ヶ原の戦い', '明治維新', '本能寺の変'], 文化: ['浄瑠璃', '仏壇', '十手', '小説'], その他: ['人形', '電報', '将棋'] };
 const NG = { 'よそおい': ['👘', ['衣', '髪', '粧', '飾', '姿']], '食べもの・うつわ': ['🍙', ['食', '器']], '乗り物・すまい': ['🚃', ['乗', '住', '建']], '家の道具': ['🪑', ['住']], '武器・いくさ': ['⚔️', ['武']], 'からだ・医者': ['🩺', ['医', '健']], '遊び・本': ['🎲', ['遊', '本', '祭', '行']] };
 const NZ = { g: 'よそおい', sort: 'rashi', same: false };
 const ERAS = { 江戸: '江戸', 明治: '明治', 大正: '大正', '昭和（戦前・戦中）': '昭和（戦前）', '昭和（戦後）': '昭和（戦後）' };
@@ -38466,7 +38530,7 @@ function openWork(id, keys) {
     ${pr.length ? `<h4>県・旧国名など広い地域</h4>${pr.join('')}` : ''}
     ${wd.length ? `<h4>世界</h4>${wd.join('')}` : ''}
     ${fold(`話に出ただけの土地 ${talk.length + (w.px || []).length}（地図には出していない）`, talk.length + (w.px || []).length ? talk.map(x => row(x, esc(nowOf(x[0])))).join('') + (w.px || []).map(x => `<div class="pl">${esc(x[0])}${roTag(x[2])} <span class="n">${esc(x[1] || 'どこか決まらない')}</span></div>`).join('') : '')}
-    ${A && A.pr ? `<h4>物の値段</h4><table class="kane"><tbody>${A.pr.map(p => `<tr><td>${esc(p[0])}<div class="ctx">…${esc(p[4])}…</div></td><td class="num"><b>${esc(p[1])}</b></td><td class="num${p[7] === 2 ? ' ara' : ''}">${p[5] ? 'いまなら<br>約 ' + yen(p[5]) : ''}</td><td>${esc(p[3])}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${A && A.pr ? `<h4>物の値段</h4><table class="kane"><tbody>${A.pr.map(p => `<tr><td>${esc(p[0])}${prCtx(w, p)}</td><td class="num"><b>${esc(p[1])}</b></td><td class="num${p[7] === 2 ? ' ara' : ''}">${p[5] ? 'いまなら<br>約 ' + yen(p[5]) : ''}</td><td>${esc(p[3])}</td></tr>`).join('')}</tbody></table>` : ''}
     <h4>図鑑（歳時記の棚）</h4>${zShelf(zk)}${fold(`ほかに本文に出てくるもの ${Object.values(zn).flat().length}（機械が数えました）`, Object.keys(zn).length ? zShelf(zn) : '')}
     ${fold(`たとえ話にだけ出るもの ${zm.length}`, zm.length ? `<div class="zchips">${zm.map(chip).join('')}</div>` : '')}${fold(`機械がひろったけど、AIは選ばなかったもの ${zu.length}`, zu.length ? `<div class="zchips">${zu.map(chip).join('')}</div>` : '')}
     <h4>季節のことばの数</h4>${sbar}
