@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>文学ずかん</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f8f'/%3E%3Cg transform='translate(6 6.5) scale(1.3)'%3E%3Cpath d='M3 9Q12 5 20 11Q28 5 37 9V33Q28 29 20 35Q12 29 3 33Z' fill='%23fff'/%3E%3Cpath d='M20 12V33' stroke='%232f6f8f' stroke-width='2'/%3E%3Cpath d='M28.5 12.2a5 5 0 0 1 5 5c0 3.6-5 8.6-5 8.6s-5-5-5-8.6a5 5 0 0 1 5-5z' fill='%23d2553a'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -218,12 +220,19 @@ a.ctx,table.kane a.ctx{display:block;color:var(--sub);font-size:12px;text-decora
 .abk{display:none}
 /* 裏表紙 */
 .shelfb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:32px 26px;padding-top:20px}
+.sbi{min-height:3.2em;padding:10px 2px 6px;font-size:14px;color:var(--sub)}.sbi b{color:var(--ink);font-size:16px}
+.sbs{--h:350px;--r:calc(var(--h) + 58px);display:flex;flex-wrap:wrap;gap:0 3px;padding:0 10px;background:repeating-linear-gradient(180deg,transparent 0 calc(var(--h) + 16px),#8a7a5c calc(var(--h) + 16px) calc(var(--h) + 25px),transparent calc(var(--h) + 25px) var(--r))}
+.sb{--u:1px;position:relative;box-sizing:border-box;height:var(--h);margin:16px 0 42px;flex:none;background:var(--c);border-radius:2px 2px 0 0;transition:transform .12s}
+.sb{cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.sb *{pointer-events:none}.sbs.mv .sb{cursor:grab}.sb.drag{transition:none;outline:none;box-shadow:0 14px 26px #0008;z-index:5;cursor:grabbing}.sbs.dg{cursor:grabbing}.sbs.dg .sb:not(.drag):hover{transform:none;outline:none}#sbP .mvb{display:flex;gap:8px}#sbP .mvb button{border-color:var(--line);color:var(--ink);font-weight:400;font-size:13px;padding:7px}#sbP .mvb button:disabled{opacity:.35}
+.sb:hover,.sb:focus-visible,.sb.on{transform:translateY(-9px);outline:2px solid var(--ink);outline-offset:1px}
+.sb>i{position:absolute;top:-13px;right:18%;width:min(64%,20px);height:27px;border-radius:1px;box-shadow:0 1px 2px #0004}.sb>i.c-ki{background:#ffe27a}.sb>i.c-momo{background:#ffb3c7}.sb>i.c-ao{background:#a9d6f5}@media (prefers-reduced-motion:reduce){.sb{transition:none}}
+#v-fusen{position:relative}#sbP{position:absolute;z-index:20;width:min(270px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px #0006;padding:14px;font-size:13px;line-height:1.6}#sbP b{font-size:16px}#sbP a,#sbP button{display:block;width:100%;box-sizing:border-box;font:600 15px/1.3 inherit;font-size:15px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;border:1px solid var(--acc);border-radius:9px;padding:11px 8px;margin-top:9px;background:none;color:var(--acc)}#sbP a{background:var(--acc);color:var(--card)}
 .shelfb article{width:100%;max-width:calc(420px*var(--bw,1));margin:0 auto;content-visibility:auto;contain-intrinsic-size:auto 540px;cursor:pointer}
 .jk{display:grid;grid-template-columns:var(--sw,9fr) 105fr;color:#161616;box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 26px rgba(0,0,0,.2);border-radius:2px;overflow:hidden}
 .cv{container-type:inline-size;aspect-ratio:105/148;background:#fff;position:relative;overflow:hidden}
 .in{position:absolute;inset:0;padding:8cqw 8cqw 7cqw}
 .sp{container-type:inline-size;background:var(--c);color:#fff;position:relative}
-.sp div{position:absolute;inset:0;padding:var(--p1,75cqw) 0 var(--p2,60cqw);writing-mode:vertical-rl;display:flex;align-items:center;font:700 var(--f1,46cqw)/1 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;white-space:nowrap}.sp span{margin-top:auto;font-size:var(--f2,36cqw);font-weight:500}
+.sl{position:absolute;inset:0;color:#fff;overflow:hidden;font:700 calc(var(--u)*14)/1.1 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif}.sl>div{position:absolute;left:0;right:0;display:flex;justify-content:center}.sl span{writing-mode:vertical-rl;white-space:nowrap;flex:none}.sl .s1{top:calc(var(--u)*20)}.sl .s1 span{line-height:1.08}.sl .s1 i{font:600 .82em/1 system-ui,sans-serif;text-combine-upright:all;-webkit-text-combine:horizontal;margin-block-start:0;margin-inline-start:.5em}.sl .s2{font-weight:500}.sl .s3{bottom:calc(var(--u)*15)}.sl svg{display:block;aspect-ratio:66/106;flex:none}
 .mk{width:10cqw;height:10cqw;flex:none}
 .ba .in{padding:8cqw 7.5cqw}.up{display:flex;justify-content:space-between;gap:4cqw;align-items:flex-start}
 .bc{width:35cqw;flex:none}.bc svg{display:block;width:100%;height:auto;margin-bottom:3cqw}
@@ -289,7 +298,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.38</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.40</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="rndBtn" hidden title="裏表紙が、ランダムに次々出てきます">🎲 ランダム裏表紙</button>
   <button class="filebtn" id="setBtn" style="background:none;font:inherit;font-size:13px">⚙ 見た目</button>
@@ -43768,6 +43777,7 @@ Havre港	Havre|こう
 Ｙ市	Ｙ|し
 Ｙ港	Ｙ|こう
 Ｙ署	Ｙ|しょ</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 66 106"><g transform="translate(-1.8 -8) scale(1.74)"><path d="M3 9Q12 5 20 11Q28 5 37 9V33Q28 29 20 35Q12 29 3 33Z" fill="#fff"/><path d="M20 12V33" stroke="var(--c)" stroke-width="1.6"/><path d="M28.5 13a4.2 4.2 0 0 1 4.2 4.2c0 3-4.2 7.4-4.2 7.4s-4.2-4.4-4.2-7.4a4.2 4.2 0 0 1 4.2-4.2z" fill="var(--c)"/></g><path fill="#fff" d="M9.6 59.3V62.8H1V65.4H4.1C5.3 68.6 6.8 71.4 8.8 73.6C6.6 75.3 3.8 76.6 0.6 77.5C1.1 78.1 1.9 79.4 2.2 80C5.6 79 8.5 77.6 10.9 75.6C13.2 77.6 16.1 79.1 19.6 80C20 79.2 20.9 78 21.5 77.3C18.1 76.6 15.4 75.3 13.1 73.6C15.1 71.3 16.7 68.7 17.9 65.4H21.1V62.8H12.3V59.3ZM11 71.7C9.3 69.9 8 67.7 7.1 65.4H14.8C13.9 67.9 12.6 69.9 11 71.7ZM53.7 70.3V71.8H45.2V74.2H53.7V77.1C53.7 77.4 53.5 77.5 53.1 77.5C52.6 77.5 51 77.5 49.6 77.4C50 78.1 50.5 79.3 50.7 80C52.6 80 53.9 80 55 79.6C56.1 79.2 56.4 78.5 56.4 77.1V74.2H64.9V71.8H56.5C58.3 70.7 60.1 69.3 61.3 68L59.6 66.7L59.1 66.8H49.1V69.1H56.6C56.1 69.6 55.5 70 54.9 70.3ZM52.5 60C53 60.9 53.5 61.9 53.9 62.8H50.4L51.2 62.4C50.8 61.6 50 60.4 49.2 59.5L46.9 60.5C47.5 61.2 48.1 62.1 48.5 62.8H45.5V68.2H47.9V65.1H62V68.2H64.6V62.8H61.7C62.3 62 63 61.1 63.6 60.3L60.7 59.5C60.3 60.5 59.5 61.8 58.8 62.8H55.5L56.5 62.4C56.3 61.5 55.5 60.2 54.8 59.2ZM19.5 84.3 17.7 85C18.3 85.8 18.8 86.8 19.2 87.6L21.1 86.9C20.7 86.1 20.1 85.1 19.5 84.3ZM11.3 95.2C11.6 97.1 10.8 97.8 9.9 97.8C9 97.8 8.2 97.1 8.2 96.1C8.2 94.9 9.1 94.4 9.9 94.4C10.5 94.4 11 94.6 11.3 95.2ZM16.6 84.9 14.8 85.7C15.3 86.5 15.8 87.3 16.2 88.2H13.6L13.6 87.5C13.6 87.1 13.7 85.9 13.7 85.6H10.6C10.6 85.9 10.7 86.6 10.8 87.5L10.8 88.2C7.8 88.2 3.8 88.3 1.3 88.3L1.4 91C4.1 90.8 7.5 90.7 10.8 90.6L10.8 92.1C10.6 92.1 10.3 92 10 92C7.6 92 5.5 93.7 5.5 96.2C5.5 98.8 7.7 100.2 9.3 100.2C9.7 100.2 10.1 100.2 10.4 100.1C9.2 101.4 7.2 102.1 5 102.6L7.3 105C12.7 103.4 14.4 99.8 14.4 96.9C14.4 95.8 14.1 94.7 13.6 93.9L13.5 90.6C16.5 90.6 18.6 90.7 19.9 90.7L19.9 88.1L16.6 88.2L18.1 87.5C17.7 86.7 17.1 85.7 16.6 84.9ZM39.7 87.7 37.1 88.8C38.7 90.7 40.2 94.7 40.8 97.2L43.6 95.9C42.9 93.8 41.1 89.6 39.7 87.7ZM23.2 90.1 23.5 93.1C24.2 93 25.3 92.9 25.9 92.7L27.8 92.5C27 95.5 25.5 100 23.4 102.9L26.2 104C28.3 100.8 29.9 95.6 30.7 92.2C31.4 92.2 31.9 92.1 32.3 92.1C33.6 92.1 34.4 92.4 34.4 94.1C34.4 96.3 34.1 99 33.5 100.2C33.2 101 32.6 101.2 31.9 101.2C31.3 101.2 30 101 29.1 100.7L29.6 103.6C30.4 103.8 31.4 103.9 32.3 103.9C33.9 103.9 35.2 103.4 35.9 101.9C36.8 100 37.1 96.4 37.1 93.8C37.1 90.7 35.5 89.6 33.2 89.6C32.7 89.6 32 89.7 31.3 89.7L31.8 87.4C31.9 86.9 32 86.2 32.2 85.6L28.9 85.3C28.9 86.7 28.7 88.3 28.4 89.9C27.3 90 26.3 90.1 25.6 90.1C24.8 90.2 24 90.2 23.2 90.1ZM56.7 86.7 53.6 85.4C53.2 86.3 52.8 87 52.5 87.6C51.3 89.7 46.8 98.7 45.2 103.1L48.3 104.2C48.6 103 49.4 100.5 50 99.3C50.8 97.5 52 95.9 53.5 95.9C54.3 95.9 54.7 96.4 54.8 97.2C54.8 98.1 54.8 99.9 54.9 101C55 102.6 56.1 104.1 58.6 104.1C62 104.1 64 101.6 65.1 97.8L62.8 95.9C62.1 98.6 61 101.1 59 101.1C58.3 101.1 57.7 100.8 57.6 99.9C57.5 99 57.6 97.2 57.5 96.2C57.4 94.4 56.5 93.4 54.8 93.4C54 93.4 53.1 93.6 52.3 94C53.4 92.1 54.9 89.3 56 87.7C56.2 87.3 56.5 87 56.7 86.7Z"/></symbol></svg>
 <div id="rd" role="dialog" aria-modal="true" aria-label="裏表紙を次々読む" hidden>
   <div class="rp"></div>
   <div class="rtop"><i id="rBar" aria-hidden="true"></i><span id="rN"></span><span class="seg" id="rBl" role="group" aria-label="裏表紙にのせる文"></span><button id="rX" aria-label="閉じる">✕</button></div>
@@ -44364,7 +44374,7 @@ function mergeParts(parts) {
 }
 function setData(d) {
   if (!d || d.format !== 'aozora-map-data') throw new Error('このファイルは青空文庫マップのデータではありません');
-  D = d; WBYID = new Map(d.works.map(w => [w.id, w]));
+  d.works.forEach(w => { if (w.t.includes('※［＃小書き片仮名ヲ］')) w.t = w.t.replace('※［＃小書き片仮名ヲ］', 'ヲ'); }); D = d; WBYID = new Map(d.works.map(w => [w.id, w]));
   F.authors = new Set(Object.keys(d.authors));
   const yo = id => kanaKey(((d.ainfo || {})[id] || {}).yomi || d.authors[id]);
   const nOf = {}; d.works.forEach(w => { nOf[w.a] = (nOf[w.a] || 0) + 1; });
@@ -44734,30 +44744,66 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => { const b = e.target.closest('[data-exw]'); if (!b) return; EXCLW.add(b.dataset.exw); selZ = null; saveExcl(); refresh(); $('edMsg').textContent = `「${edName(b.dataset.exw)}」をはずしました（りすとから、もどせます）`; });
 /* メモがある付箋は、うっかり消さないように2回押す */
 function confirmF(b) { if (b.dataset.sure) return true; b.dataset.sure = '1'; const t = b.textContent; b.textContent = '消す？'; setTimeout(() => { delete b.dataset.sure; b.textContent = t; }, 2500); return false; }
-addEventListener('storage', e => { if (e.key === FKEY) { loadFS(); paintFS(); if (curView === 'fusen') renderFusen(); } });
+addEventListener('storage', e => { if (e.key === FKEY || e.key === FOK) { loadFS(); loadFO(); paintFS(); if (curView === 'fusen') renderFusen(); } });
 function drawFsBox(w) {
   const el = $('fsBox'); if (!el || el.dataset.id !== w.id) return; const f = FS[fid(w)];
   el.innerHTML = `<b>🔖 付箋</b>${FC.map(([c, n]) => `<button data-c="${c}" class="fsc c-${c} ${f && f.c === c ? 'on' : ''}" aria-pressed="${!!(f && f.c === c)}">${n}</button>`).join('')}${f ? `<input type="text" id="fsM" placeholder="ひとことメモ" aria-label="付箋のメモ" value="${esc(f.m)}">` : ''}`;
   el.onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const g = FS[fid(w)]; if (g && g.c === b.dataset.c) { if (g.m && !confirmF(b)) return; setFS(w, null); } else setFS(w, b.dataset.c); drawFsBox(w); if (curView === 'fusen') renderFusen(); };
   if ($('fsM')) $('fsM').oninput = () => setFS(w, undefined, $('fsM').value);
 }
-const FV = { c: '', view: 'list', sort: 't' };
+const FV = { c: '', view: 'list', sort: 'm' }; try { const o = localStorage.getItem('bungaku.fusenSort'); if (['m', 't', 's', 'l', 'y', 'k', 'a'].includes(o)) FV.sort = o; const v = localStorage.getItem('bungaku.fusenView'); if (['list', 'back', 'se'].includes(v)) FV.view = v; } catch (e) { }
+/* 付箋の本棚：背表紙をならべて、押したらすぐ縦書きの画面へ */
+function spine(w) { const f = FS[fid(w)]; return `<div class="sb" role="button" tabindex="0" data-sb="${esc(w.id)}" style="--c:${col(w.an)};width:${(seW(w) * 3.6).toFixed(1)}px" aria-label="${esc(w.t)}${w.st ? ' ' + esc(w.st) : ''}（${esc(w.an)}）" aria-haspopup="dialog">${seIn(w, 3.6)}<i class="c-${f.c}"></i></div>`; }
+const SBH = () => '背表紙を押すと、裏表紙を見るか、縦書きで読むかを選べます。<br>' + (FV.sort === 'm' ? '本をつかんで動かすと、好きな順にならべられます（スマホは、長く押してから）。' : 'ならべ方を「自分の順」にすると、本を好きな場所へ動かせます。');
+/* 自分の順：付箋とは別に、作品番号のならびだけ覚える。まだならべていない新しい付箋は、いちばん左 */
+const FOK = 'bungaku.fusenOrder'; let FORD = [];
+function loadFO() { try { const o = JSON.parse(localStorage.getItem(FOK) || '[]'); FORD = Array.isArray(o) ? o.map(String) : []; } catch (e) { } } loadFO();
+function myOrd(ws) { const p = new Map(FORD.map((x, i) => [x, i])); return [...ws].sort((a, b) => { const i = p.get(fid(a)), j = p.get(fid(b)); return i === undefined ? (j === undefined ? FS[fid(b)].t - FS[fid(a)].t : -1) : j === undefined ? 1 : i - j; }); }
+function saveFO() { /* 色でしぼっているときは、見えている本どうしの場所だけ入れかえる */
+  const now = [...document.querySelectorAll('.sb')].map(e => fid(WBYID.get(e.dataset.sb))), set = new Set(now), full = myOrd(D.works.filter(w => FS[fid(w)])).map(fid); let i = 0; FORD = full.map(x => set.has(x) ? now[i++] : x);
+  try { localStorage.setItem(FOK, JSON.stringify(FORD)); } catch (e) { }
+}
+function dragSb(box) {
+  let el = null, gx = 0, gy = 0, x0 = 0, y0 = 0, px = 0, py = 0, on = false, tm = 0, raf = 0, id = null;
+  const follow = () => { const v = box.getBoundingClientRect(); el.style.transform = `translate(${(px - gx - (v.left + el.offsetLeft - box.offsetLeft)).toFixed(1)}px,${(py - gy - (v.top + el.offsetTop - box.offsetTop) - 8).toFixed(1)}px) rotate(1.5deg)`; };
+  const start = () => { on = true; closeSb(); { const v = box.getBoundingClientRect(); gx = x0 - (v.left + el.offsetLeft - box.offsetLeft); gy = y0 - (v.top + el.offsetTop - box.offsetTop); } el.classList.add('drag'); box.classList.add('dg'); follow(); if (navigator.vibrate) try { navigator.vibrate(15); } catch (e) { } loop(); };
+  const loop = () => { if (!on) return; const d = py < 70 ? -9 : py > innerHeight - 70 ? 9 : 0; if (d) { scrollBy(0, d); place(); follow(); } raf = requestAnimationFrame(loop); };
+  const place = () => { const t = document.elementsFromPoint(px, py).map(e => e.closest && e.closest('.sb')).find(e => e && e !== el && box.contains(e)); if (!t) return; const r = t.getBoundingClientRect(); if (px < r.left + r.width / 2) { if (t.previousElementSibling !== el) box.insertBefore(el, t); } else if (t.nextElementSibling !== el) box.insertBefore(el, t.nextElementSibling); };
+  const end = ok => { clearTimeout(tm); cancelAnimationFrame(raf); if (on) { el.style.transform = ''; el.classList.remove('drag'); box.classList.remove('dg'); saveFO(); box.dataset.just = '1'; setTimeout(() => delete box.dataset.just, 60); } on = false; el = null; id = null; };
+  box.addEventListener('pointerdown', e => { if (e.button || el) return; const t = e.target.closest('.sb'); if (!t) return; el = t; id = e.pointerId; x0 = px = e.clientX; y0 = py = e.clientY; if (e.pointerType !== 'mouse') tm = setTimeout(() => el && start(), 350); });
+  const mv = e => { if (!el || e.pointerId !== id) return; if (!box.isConnected) return end(); px = e.clientX; py = e.clientY; if (!on) { if (Math.hypot(px - x0, py - y0) < 7) return; if (e.pointerType !== 'mouse') return end(); start(); } place(); follow(); };
+  if (dragSb.off) dragSb.off(); const up = e => { if (e.pointerId === id) end(); }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); dragSb.off = () => { on = false; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); };
+  box.addEventListener('touchmove', e => { if (on) e.preventDefault(); }, { passive: false }); box.addEventListener('contextmenu', e => { if (e.target.closest('.sb') && (on || tm)) e.preventDefault(); });
+}
+function moveSb(d) { const a = document.querySelector('.sb.on'), b = a && (d < 0 ? a.previousElementSibling : a.nextElementSibling); if (!b) return; d < 0 ? b.before(a) : b.after(a); saveFO(); posSb(a); }
+function posSb(a) { const p = $('sbP'), v = $('v-fusen').getBoundingClientRect(), r = a.getBoundingClientRect(), W = p.offsetWidth; p.style.left = Math.max(12, Math.min(v.width - W - 12, r.left - v.left + r.width / 2 - W / 2)) + 'px'; p.style.top = (r.top - v.top + Math.max(60, (r.height - p.offsetHeight) / 2)) + 'px'; p.querySelectorAll('[data-mv]').forEach(b => b.disabled = !(b.dataset.mv < 0 ? a.previousElementSibling : a.nextElementSibling)); }
+function closeSb(back) { const p = $('sbP'); if (!p) return; p.remove(); const o = document.querySelector('.sb.on'); if (o) { o.classList.remove('on'); if (back) o.focus({ preventScroll: true }); } }
+function pickSb(a, ids) {
+  const was = a.classList.contains('on'); closeSb(); if (was) return; a.classList.add('on'); const w = WBYID.get(a.dataset.sb), p = document.createElement('div'); p.id = 'sbP'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.t + 'をどうする？');
+  p.innerHTML = `${sbInfo(w)}${covOK(w) ? '<button id="sbU">📕 裏表紙を見る</button>' : ''}<a id="sbY" target="yomu" href="${esc(yomuURL(w))}">${yomuL(w)}</a>${FV.sort === 'm' ? '<div class="mvb"><button data-mv="-1">◀ 左へ動かす</button><button data-mv="1">右へ動かす ▶</button></div>' : ''}`; $('v-fusen').append(p);
+  posSb(a); p.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => moveSb(+b.dataset.mv));
+  if ($('sbU')) $('sbU').onclick = () => { closeSb(); openReader(w.id, ids); }; $('sbY').onclick = () => setTimeout(closeSb, 0); p.querySelector('button,a').focus({ preventScroll: true }); p.scrollIntoView({ block: 'nearest' });
+}
+document.addEventListener('click', e => { if ($('sbP') && !e.target.closest('#sbP,.sb')) closeSb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('sbP')) closeSb(true); });
+const sbInfo = w => { const f = FS[fid(w)] || {}; return `<b>${esc(w.t)}</b> ${stH(w)}　${esc(w.an)}<br>約${chJ(w.ch)}・読むのに約${minJ(w.min)}${f.m ? `　🔖 ${esc(f.m)}` : ''}`; };
 function renderFusen() {
   if (!D) return; const all = D.works.filter(w => FS[fid(w)]), cnt = {}; all.forEach(w => { const c = FS[fid(w)].c; cnt[c] = (cnt[c] || 0) + 1; });
-  const S = { t: (a, b) => FS[fid(b)].t - FS[fid(a)].t, s: (a, b) => a.ch - b.ch, l: (a, b) => b.ch - a.ch, y: byYear, k: byYomi, a: (a, b) => KCOL.compare(kanaKey(((D.ainfo || {})[a.a] || {}).yomi || a.an), kanaKey(((D.ainfo || {})[b.a] || {}).yomi || b.an)) || byYomi(a, b) };
-  if (FV.c && !cnt[FV.c]) FV.c = ''; const ws = all.filter(w => !FV.c || FS[fid(w)].c === FV.c).sort(S[FV.sort]);
+  const S = { m: () => 0, t: (a, b) => FS[fid(b)].t - FS[fid(a)].t, s: (a, b) => a.ch - b.ch, l: (a, b) => b.ch - a.ch, y: byYear, k: byYomi, a: (a, b) => KCOL.compare(kanaKey(((D.ainfo || {})[a.a] || {}).yomi || a.an), kanaKey(((D.ainfo || {})[b.a] || {}).yomi || b.an)) || byYomi(a, b) };
+  if (FV.c && !cnt[FV.c]) FV.c = ''; const w0 = all.filter(w => !FV.c || FS[fid(w)].c === FV.c), ws = FV.sort === 'm' ? myOrd(w0) : w0.sort(S[FV.sort]);
   $('v-fusen').innerHTML = `<div class="ahead"><h3>🔖 付箋をつけた作品</h3> <span class="lab">${ws.length} 作品・ぜんぶ読むと約${minJ(ws.reduce((n, w) => n + w.min, 0))}</span>
     <div class="row"><span class="fcs"><button class="chip ${FV.c ? '' : 'on'}" data-fc="">ぜんぶ ${all.length}</button>${FC.filter(c => cnt[c[0]]).map(([c, n]) => `<button class="chip ${FV.c === c ? 'on' : ''}" data-fc="${c}"><i class="dot c-${c}"></i>${n} ${cnt[c]}</button>`).join('')}</span>
-    <span class="seg"><button data-fv="list" class="${FV.view === 'list' ? 'on' : ''}">リスト</button><button data-fv="back" class="${FV.view === 'back' ? 'on' : ''}">裏表紙</button></span>
-    <label class="lab">ならべ方 <select id="fsS">${[['t', 'つけた順'], ['s', '短い順'], ['l', '長い順'], ['y', '古い順'], ['k', '50音順'], ['a', '作家順']].map(([v, n]) => `<option value="${v}"${FV.sort === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div></div>
-    <div id="fsBody">${!ws.length ? '<div class="hint" style="padding:30px 4px">まだ付箋がありません。<br>作品のよこの 🔖 を押すと、ここに集まります。</div>' : FV.view === 'back' ? `<div class="shelfb">${ws.filter(covOK).map(backCover).join('')}</div>` : ws.map(w => awRow(w, false, true)).join('')}</div>
+    <span class="seg"><button data-fv="list" class="${FV.view === 'list' ? 'on' : ''}">リスト</button><button data-fv="back" class="${FV.view === 'back' ? 'on' : ''}">裏表紙</button><button data-fv="se" class="${FV.view === 'se' ? 'on' : ''}">背表紙</button></span>
+    <label class="lab">ならべ方 <select id="fsS">${[['m', '自分の順'], ['t', 'つけた順'], ['s', '短い順'], ['l', '長い順'], ['y', '古い順'], ['k', '50音順'], ['a', '作家順']].map(([v, n]) => `<option value="${v}"${FV.sort === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div></div>
+    <div id="fsBody">${!ws.length ? '<div class="hint" style="padding:30px 4px">まだ付箋がありません。<br>作品のよこの 🔖 を押すと、ここに集まります。</div>' : FV.view === 'se' ? `<div class="sbi" id="sbI">${SBH()}</div><div class="sbs${FV.sort === 'm' ? ' mv' : ''}">${ws.map(spine).join('')}</div>` : FV.view === 'back' ? `<div class="shelfb">${ws.filter(covOK).map(backCover).join('')}</div>` : ws.map(w => awRow(w, false, true)).join('')}</div>
     <p class="lab fsn">付箋は、このブラウザの中だけに覚えています。ブラウザのデータを消したり、別の機械で見たりすると出てきません。<button class="lk" id="fsOut">控えを保存</button>　<label class="lk">控えを読みこむ<input type="file" id="fsIn" accept=".json" hidden></label> <span id="fsMsg"></span></p>`;
-  $('v-fusen').querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { FV.c = b.dataset.fc; renderFusen(); }); $('v-fusen').querySelectorAll('[data-fv]').forEach(b => b.onclick = () => { FV.view = b.dataset.fv; renderFusen(); });
-  $('fsS').onchange = () => { FV.sort = $('fsS').value; renderFusen(); };
-  $('fsBody').onclick = e => { if (e.target.closest('a,.tl')) return; const w = e.target.closest('[data-id]'); if (w) FV.view === 'back' ? openReader(w.dataset.id, ws.filter(covOK).map(x => x.id)) : openWork(w.dataset.id); };
-  $('fsBody').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('article')) openReader(e.target.dataset.id, ws.filter(covOK).map(x => x.id)); };
-  $('fsOut').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: 'bungaku-fusen', version: 1, fusen: FS }, null, 1)], { type: 'application/json' })); a.download = 'bungaku-fusen.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
-  $('fsIn').onchange = async () => { let msg; try { const o = JSON.parse(await $('fsIn').files[0].text()); if (o.format !== 'bungaku-fusen' || typeof o.fusen !== 'object') throw 0; let n = 0; loadFS(); for (const [i, f] of Object.entries(o.fusen)) if (/^\d+$/.test(i) && f && FC.some(c => c[0] === f.c)) { FS[i] = { c: f.c, m: String(f.m || '').slice(0, 500), t: +f.t || Date.now() }; n++; } saveFS(); msg = n + ' まい読みこみました'; } catch (x) { msg = 'このファイルは、付箋の控えではないみたいです'; } renderFusen(); $('fsMsg').textContent = msg; };
+  $('v-fusen').querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { FV.c = b.dataset.fc; renderFusen(); }); $('v-fusen').querySelectorAll('[data-fv]').forEach(b => b.onclick = () => { FV.view = b.dataset.fv; try { localStorage.setItem('bungaku.fusenView', FV.view); } catch (e) { } renderFusen(); });
+  if ($('sbI')) { const sh = e => { const a = e.target.closest('.sb'); $('sbI').innerHTML = a ? sbInfo(WBYID.get(a.dataset.sb)) : SBH(); }; $('fsBody').onmouseover = sh; $('fsBody').onfocusin = sh; const bx = document.querySelector('.sbs'); if (bx && FV.sort === 'm') dragSb(bx); } else $('fsBody').onmouseover = null;
+  $('fsS').onchange = () => { FV.sort = $('fsS').value; try { localStorage.setItem('bungaku.fusenSort', FV.sort); } catch (e) { } renderFusen(); };
+  $('fsBody').onclick = e => { const sb = e.target.closest('.sb'); if (sb) { if (sb.parentElement.dataset.just) return; pickSb(sb, [...document.querySelectorAll('.sb')].map(x => x.dataset.sb).filter(x => covOK(WBYID.get(x)))); return; } if (e.target.closest('a,.tl')) return; const w = e.target.closest('[data-id]'); if (w) FV.view === 'back' ? openReader(w.dataset.id, ws.filter(covOK).map(x => x.id)) : openWork(w.dataset.id); };
+  $('fsBody').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.sb')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.matches('article')) openReader(e.target.dataset.id, ws.filter(covOK).map(x => x.id)); };
+  $('fsOut').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: 'bungaku-fusen', version: 1, fusen: FS, order: FORD }, null, 1)], { type: 'application/json' })); a.download = 'bungaku-fusen.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  $('fsIn').onchange = async () => { let msg; try { const o = JSON.parse(await $('fsIn').files[0].text()); if (o.format !== 'bungaku-fusen' || typeof o.fusen !== 'object') throw 0; let n = 0; loadFS(); for (const [i, f] of Object.entries(o.fusen)) if (/^\d+$/.test(i) && f && FC.some(c => c[0] === f.c)) { FS[i] = { c: f.c, m: String(f.m || '').slice(0, 500), t: +f.t || Date.now() }; n++; } saveFS(); if (Array.isArray(o.order) && o.order.length) { const a = o.order.map(String).filter(x => /^\d+$/.test(x)), s = new Set(a); FORD = a.concat(FORD.filter(x => !s.has(x))); try { localStorage.setItem(FOK, JSON.stringify(FORD)); } catch (x) { } } msg = n + ' まい読みこみました'; } catch (x) { msg = 'このファイルは、付箋の控えではないみたいです'; } renderFusen(); $('fsMsg').textContent = msg; };
 }
 function selectJp(kind, key) {
   selJp = [kind, key];
@@ -45317,13 +45363,25 @@ const mark=c=>`<svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M
 /* 背の太さ：『銀河鉄道の夜』（約4.3万字）までが一番細い。そこから字数に比例して太り、『坊っちゃん』で9、『吾輩は猫である』（約31.8万字）で一番太く、それ以上は同じ */
 const SPN = [10000, 318354, 5.5, 19.3], seW = w => SPN[2] + (SPN[3] - SPN[2]) * Math.max(1.45 / 13.8, Math.min(1, (w.ch - SPN[0]) / (SPN[1] - SPN[0])));
 const bwW = w => ((105 + seW(w)) / 114).toFixed(4);
-function seSty(w) {
-  const s = seW(w), q = x => (x / s * 100).toFixed(2) + 'cqw', f2 = s < 9 ? 3 + (s - 5.5) * .07 : 3.24 + (s - 9) * .15, f0 = Math.min(4.14, 3.7 + (s - 5.5) * .126);
-  const f1 = Math.max(f0, Math.min(f0 + Math.max(0, s - 9) * .35, (128 - [...w.an].length * f2) / ([...w.t].length + (noT(w) ? 2 : 0)))); return ` style="--sw:${s.toFixed(2)}fr;--p1:${q(6.75)};--p2:${q(5.4)};--f1:${q(f1)};--f2:${q(f2)}"`;
+const seSty = w => { const s = seW(w); return ` style="--sw:${s.toFixed(2)}fr;--u:${(14800 / 350 / s).toFixed(4)}cqw"`; };
+/* 題名の長さ（半角は約半分）。16字より長ければ、切れのいいところで2行に */
+const tLen = t => [...t].reduce((n, c) => n + (/[A-Z]/.test(c) ? .74 : /[ -~À-ÿ]/.test(c) ? .56 : 1), 0);
+const SPLM = '明治三十四年／東京帝国大学文学部卒業生に|ペンネンネンネンネン・／ネネムの伝記|〔ひとひははかなく／ことばをくだし〕|〔最も親しき友らにさへ／これを秘して〕|タネリはたしかに／いちにち噛んでいたようだった|『お話の木』を／主宰するに当たりて宣言す|川端康成第四短篇集「心中」を／主題とせるヴァリエイシヨン|「生活」＋「戦争」＋／「競技」÷０＝能|時の観念とエントロピー／ならびにプロバビリティ'.split('|').map(x => x.split('／'));
+function spl(t) {
+  if (tLen(t) <= 16) return [t]; const h = SPLM.find(x => x.join('') === t); if (h) return h; const a = [...t]; let best = null;
+  for (let i = 3; i < a.length - 2; i++) { const p = a[i - 1], n = a[i]; if (/[（「『［(]/.test(p) || /[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮー）」』］)、。・，]/.test(n) || (/[!-~]/.test(p) && /[!-~]/.test(n))) continue;
+    const x = tLen(a.slice(0, i).join('')), y = tLen(a.slice(i).join('')), k = Math.abs(x - y) + (/[\s、」』）]/.test(p) || /\s/.test(n) ? -6 : /[はにをのでとるた]/.test(p) && !/[ぁ-ん]/.test(n) ? -4 : /[一-龥]/.test(p) && /[一-龥]/.test(n) || /[ァ-ヶ]/.test(p) && /[ァ-ヶ]/.test(n) ? 4 : 0); if (!best || k < best[0]) best = [k, i]; }
+  if (!best) return [t]; return [a.slice(0, best[1]).join('').trim(), a.slice(best[1]).join('').trim()];
+}
+/* 背：題名（上）・作家名（高さをそろえる）・マークと「文学ずかん」（大きさも高さもそろえる）。背の高さを350としたときの寸法。k＝太さ1あたりの幅 */
+function seIn(w, k) {
+  const s = seW(w), q = k / 3.6, n = noT(w), L = spl(w.t), two = L.length > 1, len = Math.max(...L.map(tLen)) + (n ? 1.6 : 0), A = [...w.an].length, d = Math.max(0, s - 9);
+  const f1 = Math.min(two ? (s * k - 2) / 2.3 : 99, q * (14 + d * 1.15), (two ? 188 : 186) / len / 1.06), f2 = Math.min(q * (11 + d * .4), 64 / A), y = k > 3 ? 218 : 226;
+  return `<div class="sl"><div class="s1" style="font-size:calc(var(--u)*${f1.toFixed(2)})"><span>${L.map(esc).join('<br>')}${n ? `<i>${n}</i>` : ''}</span></div><div class="s2" style="top:calc(var(--u)*${y});font-size:calc(var(--u)*${f2.toFixed(2)})"><span>${esc(w.an)}</span></div><div class="s3"><svg style="width:calc(var(--u)*${(5.4 * k).toFixed(2)})"><use href="#lg"/></svg></div></div>`;
 }
 function jacket(w) {
   const o = { a: w.an, id: w.id, t: w.t, genre: w.ai.g }, c = col(o.a), pid = w.a, id = String(w.id).padStart(6, '0'), cc = ccode(o), bt = blurb(w);
-  return `<div class="jk"${seSty(w)}><div class="sp" aria-hidden="true"><div>${esc(w.t)}${noT(w) ? `<i class="spn">${noT(w)}</i>` : ''}<span>${esc(w.an)}</span></div></div>
+  return `<div class="jk"${seSty(w)}><div class="sp" aria-hidden="true">${seIn(w, 350 / 148)}</div>
 <div class="cv ba"><div class="in"><div class="up"><div class="bc">${bars('2' + pid.slice(1) + id)}${bars('192' + cc + '00000')}<div class="pr">定価：本体0円（税別）</div></div><p${bt.length > 112 ? ` style="height:${Math.min(92, Math.ceil(bt.length / 7) * 3.75 + 4)}cqw"` : ''}>${esc(bt)}</p></div><div class="lo"><div class="cd">AZR${pid}-${id}<br>C${cc} ¥0E</div>${mark(c)}</div></div></div></div>`;
 }
 function backCover(w) {
