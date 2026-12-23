@@ -397,20 +397,29 @@ function toParas(doc){
   out.forEach(p=>{p.plain=plainOf(p.us);p.len=p.plain.length});
   return out;
 }
-function setRanges(rx){PARAS.forEach(p=>{p.rg=[];if(!rx||!p.len||/ttl|au|oku/.test(p.cls||''))return;rx.lastIndex=0;let m;while((m=rx.exec(p.plain))){if(!m[0].length){rx.lastIndex++;continue}p.rg.push([m.index,m.index+m[0].length])}})}
+let BAD=null,CTX=null;
+function fromMap(id,q){BAD=null;CTX=null;if(!P.get('h')||String(+P.get('id'))!==id||P.get('q')!==q)return;
+  try{const o=JSON.parse(localStorage.getItem('yomu.hits')||'null');if(o&&String(o.id)===id&&Array.isArray(o.bad))BAD=new Set(o.bad)}catch(e){}
+  if(P.has('cb'))CTX=[P.get('cb')||'',P.get('ca')||'',+P.get('n')||1]}
+const okHit=(t,a,b)=>!BAD||!BAD.has(((t[a-1]||'')+t.slice(a,b)+(t[b]||'')).replace(/[\s　]/g,''));
+/* 前後の文字がいちばん長く合う所。外字は、何の字とでも合うことにする */
+function ctxHit(){const[cb,ca,n]=CTX;let k=0,best=-1,bk=0;const same=(x,y)=>x===y||x==='※'||y==='〓';
+  PARAS.forEach(p=>(p.rg||[]).forEach(([a,b])=>{let s=0;for(let i=1;i<=cb.length&&a-i>=0&&same(cb[cb.length-i],p.plain[a-i]);i++)s++;for(let i=0;i<ca.length&&b+i<p.len&&same(ca[i],p.plain[b+i]);i++)s++;
+    if(s>best||(s===best&&Math.abs(k+1-n)<Math.abs(bk+1-n))){best=s;bk=k}k++}));return k?bk+1:n}
+function setRanges(rx){PARAS.forEach(p=>{p.rg=[];if(!rx||!p.len||/ttl|au|oku/.test(p.cls||''))return;rx.lastIndex=0;let m;while((m=rx.exec(p.plain))){if(!m[0].length){rx.lastIndex++;continue}if(okHit(p.plain,m.index,m.index+m[0].length))p.rg.push([m.index,m.index+m[0].length])}})}
 /* 段落の a〜b 文字目を HTML に */
 function paraHTML(p,a,b){
   if(a===undefined){a=0;b=p.len}
-  const rg=p.rg||[],inR=(x,y)=>rg.some(([s,e])=>x<e&&y>s);
+  const rg=p.rg||[],inR=(x,y)=>rg.findIndex(([s,e])=>x<e&&y>s),mk=(x,y,h)=>{const r=inR(x,y);return r<0?h:`<mark data-h="${p.i}.${r}">${h}</mark>`};
   let pos=0,h='';
   for(const u of p.us){
     const ua=pos,ub=pos+u.b.length;pos=ub;
     if(ub<=a||ua>=b)continue;
-    if(u.h){h+=inR(ua,ub)?`<mark>${u.h}</mark>`:u.h;continue}
+    if(u.h){h+=mk(ua,ub,u.h);continue}
     const s0=Math.max(a,ua),e0=Math.min(b,ub);
     let cut=[s0,e0];for(const[s,e]of rg){if(s>s0&&s<e0)cut.push(s);if(e>s0&&e<e0)cut.push(e)}
     cut=[...new Set(cut)].sort((x,y)=>x-y);
-    for(let k=0;k<cut.length-1;k++){const s=u.b.slice(cut[k]-ua,cut[k+1]-ua);h+=inR(cut[k],cut[k+1])?`<mark>${tcy(s)}</mark>`:tcy(s)}
+    for(let k=0;k<cut.length-1;k++){const s=u.b.slice(cut[k]-ua,cut[k+1]-ua);h+=mk(cut[k],cut[k+1],tcy(s))}
   }
   const tag=p.k==='h3'?'h3':'p';
   const cls=(p.cls||'')+(a>0?' cont':'');
@@ -484,7 +493,7 @@ async function layout(anchor){
 }
 function afterLayout(anchor){
   szK=sz();
-  hits=[...book.querySelectorAll('mark')];
+  {const sn=new Set();hits=[...book.querySelectorAll('mark')].filter(m=>!sn.has(m.dataset.h)&&sn.add(m.dataset.h))}
   updHits();
   if(anchor&&anchor.hit!==undefined&&hits.length){go(anchor.hit);return}
   if(anchor&&anchor.i!==undefined){const el=findAt(anchor.i,anchor.a);if(el){showEl(el);onScroll();return}}
@@ -523,8 +532,11 @@ function mkRx(q){
   if(!ws.length)return null;ws.sort((a,b)=>b.length-a.length);
   return new RegExp(ws.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 }
+let SQ='';
 async function search(q,n,first){
-  RX=mkRx(q);setRanges(RX);
+  if(first)fromMap(String(W.id),q);else if(q!==SQ){BAD=null;CTX=null}SQ=q;
+  RX=mkRx(q);setRanges(RX);if(BAD&&!PARAS.some(p=>p.rg.length)){BAD=null;setRanges(RX)}
+  if(CTX){n=ctxHit();CTX=null}
   let anchor=null;
   if(q)anchor={hit:Math.max((+n||1)-1,0)};
   else if(first){let f=0;try{f=+(localStorage.getItem('yomu.pos.'+W.id)||0)}catch(e){}anchor={frac:f}}
@@ -536,8 +548,7 @@ async function search(q,n,first){
 function updHits(){$('#bPrev').disabled=$('#bNext').disabled=hits.length<2;$('#hitN').textContent=hits.length?`${hi+1}／${hits.length}`:''}
 function go(k){
   if(!hits.length)return;hi=((k%hits.length)+hits.length)%hits.length;
-  hits.forEach((h,x)=>h.classList.toggle('cur',x===hi));
-  const h=hits[hi];
+  const h=hits[hi];book.querySelectorAll('mark').forEach(m=>m.classList.toggle('cur',m.dataset.h===h.dataset.h));
   if(md()==='scroll')h.scrollIntoView({block:'center',inline:'center'});else showEl(h);
   h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash');
   updHits();setURL($('#q').value,hi+1);onScroll();
@@ -545,7 +556,7 @@ function go(k){
 $('#bNext').onclick=()=>go(hi+1);$('#bPrev').onclick=()=>go(hi-1);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(W&&W.doc)search($('#q').value.trim(),1)}});
 $('#q').addEventListener('search',()=>{if(W&&W.doc&&!$('#q').value)search('',0)});
-function setURL(q,n){if(!W)return;const u=new URLSearchParams();u.set('id',W.id);u.set('p',W.path);if(W.title)u.set('t',W.title);if(W.author)u.set('a',W.author);if(q){u.set('q',q);if(n>1)u.set('n',n)}history.replaceState(null,'','?'+u.toString())}
+function setURL(q,n){if(!W)return;const u=new URLSearchParams();u.set('id',W.id);u.set('p',W.path);if(W.title)u.set('t',W.title);if(W.author)u.set('a',W.author);if(q){u.set('q',q);if(n>1)u.set('n',n);if(BAD)u.set('h',1)}history.replaceState(null,'','?'+u.toString())}
 
 /* ---------- 字の説明（点線の字にマウスをのせる・さわる） ---------- */
 const gjp=document.createElement('div');gjp.id='gjp';gjp.hidden=true;gjp.setAttribute('role','tooltip');document.body.append(gjp);let gjAt=null;
@@ -685,7 +696,13 @@ const mark=c=>`<svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M
 let UBL='f';try{if(JSON.parse(localStorage.getItem('aozoraMapSakka')||'{}').bl==='b')UBL='b'}catch(e){}
 /* 裏表紙は「随筆集である。」でなく「随筆集。」と言い切る。種類の言葉と「読みどころ」はどこでも、ほかは最後の一文だけ */
 const KIRI = /(随筆|随筆集|随想|随想集|評論|評論集|評伝|伝記|作品|作品集|連作|童話|童話集|文章|怪談|怪談集|奇談|小説|短編|短編集|短篇|長編|長篇|中編|掌編|小品|小品集|一編|一篇|一冊|一作|一話|物語|昔話|民話|伝説|寓話|記録|捕物帳|捕物帖|捕物|序文|紀行|紀行文|手紙|書簡|書簡集|日記|戯曲|脚本|詩|散文詩|詩集|歌集|句集|連載|編集後記|あとがき|まえがき|はしがき|談話|講演|対談|回想|回想記|回想録|話|エッセイ|ルポルタージュ|読みどころ|見どころ|ひとつ|一つ)である。/g;
-const kiri = t => String(t || '').replace(KIRI, '$1。').replace(/([一-龥々ァ-ヶー」』])である。$/, '$1。');
+function yomido(t) {
+  return String(t || '').replace(/[^。]*読みどころ[^。]*。/g, s => {
+    let m = /^(.+?)(が|も)、?読みどころ(?:である|だ|となる|となっている|になっている|になる|(?:の一つ|のひとつ)(?:である|だ)?)?。$/.exec(s), x = m && m[1] + (m[2] === 'も' ? 'も' : '');
+    if (!m) { m = /^読みどころは、?(.+?)(?:である|だ|にある)?。$/.exec(s); x = m && m[1]; }
+    return !x || x.length < 8 || /(?:[しりきみいえれせてでくちびず]|ながら|から)、/.test(x) ? s : x + '。'; });
+}
+const kiri = t => yomido(t).replace(KIRI, '$1。').replace(/([一-龥々ァ-ヶー」』])である。$/, '$1。');
 function uJacket(){const t=TRIAL[W&&W.id],A=t&&t.ai;if(!A||!(A.f||A.b))return'';
   const c=ucol(W.author),pid=W.path.split('/')[0],id=String(W.id).padStart(6,'0'),cc=ccode({genre:A.g}),bt=kiri(UBL==='b'?A.b||A.f:A.f||A.b),n=serNo(W.sub)[0];
   return `<div class="jk" style="--c:${c}"><div class="sp" aria-hidden="true"><div>${esc(W.title)}${n?`<i class="spn">${n}</i>`:''}<span>${esc(W.author)}</span></div></div><div class="cv ba"><div class="in"><div class="up"><div class="bc">${bars('2'+pid.slice(1)+id)}${bars('192'+cc+'00000')}<div class="pr">定価：本体0円（税別）</div></div><p${bt.length>112?` style="height:${Math.min(92,Math.ceil(bt.length/7)*3.75+4)}cqw"`:''}>${esc(bt)}</p></div><div class="lo"><div class="cd">AZR${pid}-${id}<br>C${cc} ¥0E</div>${mark(c)}</div></div></div></div>`}
