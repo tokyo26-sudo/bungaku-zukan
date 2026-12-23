@@ -233,7 +233,7 @@ table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.20</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.21</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <label class="filebtn">JSONを読む<input type="file" id="fileIn" accept=".json" multiple style="display:none"></label>
   <button class="filebtn" id="exBtn" style="display:none;background:none;font:inherit;font-size:13px"></button>
@@ -38203,7 +38203,10 @@ function serNo(st) { const m = /^([0-9０-９]+)[ 　]+(.+)$/.exec(st || ''); if
 const noT = w => serNo(w.st)[0], stT = w => { const [n, t] = serNo(w.st); return (n ? n + '　' : '') + t; };
 const stH = w => { const [n, t] = serNo(w.st); return (n ? `<span class="no">${n}</span>` : '') + esc(t); };
 let AL = [], BYA = new Map();
-const blurb = w => SK.bl === 'b' ? w.ai.b || w.ai.f : w.ai.f || w.ai.b, BLS = '<button data-v="f">どんな話？</button><button data-v="b">ひと場面</button>';
+/* 裏表紙は「随筆集である。」でなく「随筆集。」と言い切る。種類の言葉と「読みどころ」はどこでも、ほかは最後の一文だけ */
+const KIRI = /(随筆|随筆集|随想|随想集|評論|評論集|評伝|伝記|作品|作品集|連作|童話|童話集|文章|怪談|怪談集|奇談|小説|短編|短編集|短篇|長編|長篇|中編|掌編|小品|小品集|一編|一篇|一冊|一作|一話|物語|昔話|民話|伝説|寓話|記録|捕物帳|捕物帖|捕物|序文|紀行|紀行文|手紙|書簡|書簡集|日記|戯曲|脚本|詩|散文詩|詩集|歌集|句集|連載|編集後記|あとがき|まえがき|はしがき|談話|講演|対談|回想|回想記|回想録|話|エッセイ|ルポルタージュ|読みどころ|見どころ|ひとつ|一つ)である。/g;
+const kiri = t => String(t || '').replace(KIRI, '$1。').replace(/([一-龥々ァ-ヶー」』])である。$/, '$1。');
+const blurb = w => kiri(SK.bl === 'b' ? w.ai.b || w.ai.f : w.ai.f || w.ai.b), BLS = '<button data-v="f">どんな話？</button><button data-v="b">ひと場面</button>';
 const blOn = el => el.querySelectorAll('button').forEach(b => { const on = b.dataset.v === SK.bl; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 try { const o = JSON.parse(localStorage.getItem('aozoraMapSakka') || '{}'); if (['year', 'short', 'long'].includes(o.sort)) SK.sort = o.sort; if (o.view === 'back') SK.view = 'back'; if (o.bl === 'b') SK.bl = 'b'; } catch (e) { }
 const saveSK = () => { try { localStorage.setItem('aozoraMapSakka', JSON.stringify({ sort: SK.sort, view: SK.view, bl: SK.bl })); } catch (e) { } };

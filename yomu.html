@@ -683,8 +683,11 @@ const mark=c=>`<svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M
 
 /* ---------- 裏表紙（今読んでいる作品） ---------- */
 let UBL='f';try{if(JSON.parse(localStorage.getItem('aozoraMapSakka')||'{}').bl==='b')UBL='b'}catch(e){}
+/* 裏表紙は「随筆集である。」でなく「随筆集。」と言い切る。種類の言葉と「読みどころ」はどこでも、ほかは最後の一文だけ */
+const KIRI = /(随筆|随筆集|随想|随想集|評論|評論集|評伝|伝記|作品|作品集|連作|童話|童話集|文章|怪談|怪談集|奇談|小説|短編|短編集|短篇|長編|長篇|中編|掌編|小品|小品集|一編|一篇|一冊|一作|一話|物語|昔話|民話|伝説|寓話|記録|捕物帳|捕物帖|捕物|序文|紀行|紀行文|手紙|書簡|書簡集|日記|戯曲|脚本|詩|散文詩|詩集|歌集|句集|連載|編集後記|あとがき|まえがき|はしがき|談話|講演|対談|回想|回想記|回想録|話|エッセイ|ルポルタージュ|読みどころ|見どころ|ひとつ|一つ)である。/g;
+const kiri = t => String(t || '').replace(KIRI, '$1。').replace(/([一-龥々ァ-ヶー」』])である。$/, '$1。');
 function uJacket(){const t=TRIAL[W&&W.id],A=t&&t.ai;if(!A||!(A.f||A.b))return'';
-  const c=ucol(W.author),pid=W.path.split('/')[0],id=String(W.id).padStart(6,'0'),cc=ccode({genre:A.g}),bt=UBL==='b'?A.b||A.f:A.f||A.b,n=serNo(W.sub)[0];
+  const c=ucol(W.author),pid=W.path.split('/')[0],id=String(W.id).padStart(6,'0'),cc=ccode({genre:A.g}),bt=kiri(UBL==='b'?A.b||A.f:A.f||A.b),n=serNo(W.sub)[0];
   return `<div class="jk" style="--c:${c}"><div class="sp" aria-hidden="true"><div>${esc(W.title)}${n?`<i class="spn">${n}</i>`:''}<span>${esc(W.author)}</span></div></div><div class="cv ba"><div class="in"><div class="up"><div class="bc">${bars('2'+pid.slice(1)+id)}${bars('192'+cc+'00000')}<div class="pr">定価：本体0円（税別）</div></div><p${bt.length>112?` style="height:${Math.min(92,Math.ceil(bt.length/7)*3.75+4)}cqw"`:''}>${esc(bt)}</p></div><div class="lo"><div class="cd">AZR${pid}-${id}<br>C${cc} ¥0E</div>${mark(c)}</div></div></div></div>`}
 function uDraw(){const A=TRIAL[W.id].ai;$('#uJ').innerHTML=uJacket();$('#uBl').hidden=!(A.f&&A.b);$('#uBl').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===UBL));$('#uT').innerHTML=`<b>${esc(W.title)}</b>${W.sub?' '+stH(W.sub):''}　${esc(W.author)}`}
 let uF=null;
