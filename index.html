@@ -233,7 +233,12 @@ body:not(.naosu) .ed{display:none}
 .kw a.kl{display:flex;gap:8px;align-items:baseline;color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding:6px 4px;margin:0 -4px;border-radius:4px}.kw a.kl span{flex:1;min-width:0}.kw a.kl i{font-style:normal;opacity:.35;flex:none}.kw a.kl:hover,.kw a.kl:focus-visible{background:var(--acc2)}.kw a.kl:hover i,.kw a.kl:focus-visible i{opacity:1}.kwmore{font:inherit;font-size:13px;width:100%;padding:8px;margin-top:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 .rp{display:none}
 @media (min-width:821px){#rd{background:rgba(0,0,0,.45);grid-template:auto auto auto/1fr 76px auto 76px 1fr;align-content:center;cursor:default}.rp{display:block;grid-area:1/2/4/5;background:var(--bg);border-radius:14px;box-shadow:0 12px 50px #0007}#rd .rtop{grid-area:1/3;padding:12px 0 10px;gap:14px}#rd #rNext{grid-area:2/2}#rd .rb{grid-area:2/3;width:min(calc(100vw - 260px),calc((100vh - 230px)*.77),460px);min-width:300px}#rd #rPrev{grid-area:2/4}#rd .rbot{grid-area:3/2/4/5;padding:14px 16px 18px}#rd .rs i{font-size:44px}#rX{width:38px;height:38px;padding:0!important;border-radius:50%!important;margin-right:-52px;background:var(--card)!important}}
-.bgw{display:block!important}.bg{display:block;max-width:100%;touch-action:manipulation}.bg .eg,.bg .nd{cursor:pointer;outline:none}.bg .ht{stroke:transparent;stroke-width:16;fill:none}.bg .ln{stroke:var(--sub);opacity:.5;fill:none}.bg .ah{fill:var(--sub);opacity:.65}.bg .eg:hover .ln,.bg .eg:focus-visible .ln,.bg .eg.on .ln{stroke:var(--acc);opacity:1}.bg .eg:hover .ah,.bg .eg:focus-visible .ah,.bg .eg.on .ah{fill:var(--acc);opacity:1}.bg .dim{opacity:.13}.bg text{text-anchor:middle;pointer-events:none;font-family:inherit}.bg .ch{fill:#fff;dominant-baseline:central;font-weight:700}.bg .nm{fill:var(--ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3.5px}.bg .rg{fill:none;stroke:var(--card);stroke-width:2}.bg .nd:hover .rg,.bg .nd:focus-visible .rg,.bg .nd.on .rg{stroke:var(--acc);stroke-width:4}
+.bgw{display:block!important}.bgx{position:relative;max-width:100%}.bg{display:block;max-width:100%;height:auto;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bg .eg,.bg .tl2{cursor:pointer;outline:none}.bg .nd{cursor:grab;outline:none;touch-action:none}.bg.gr,.bg.gr .nd{cursor:grabbing}.bg .etc{cursor:pointer}
+.bg .ht{stroke:transparent;stroke-width:16;fill:none}.bg .ln{stroke:var(--sub);opacity:.32;fill:none}.bg .ah{fill:var(--sub);opacity:.42}.bg .eg:hover .ln,.bg .eg:focus-visible .ln{opacity:.8}.bg .eg:hover .ah,.bg .eg:focus-visible .ah{opacity:.9}.bg .eg.on .ln{stroke:var(--acc);opacity:1}.bg .eg.on .ah{fill:var(--acc);opacity:1}
+.bg .L1 .nd,.bg .nm,.bg .eg{transition:opacity .15s}.bg .eg.dim{opacity:.22}.bg .nd.dim,.bg .nm.dim{opacity:.2}@media (prefers-reduced-motion:reduce){.bg .L1 .nd,.bg .nm,.bg .eg{transition:none}}
+.bg text{text-anchor:middle;pointer-events:none;font-family:inherit}.bg .ch{fill:#fff;dominant-baseline:central;font-weight:700}.bg .nm{fill:var(--ink);font-size:12px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3.5px}.bg .nm.s:not(.hot){font-size:10.5px;font-weight:400;fill:var(--sub)}.bg .rg{fill:none;stroke:var(--card);stroke-width:2;vector-effect:non-scaling-stroke}.bg .nd:hover .rg{stroke:var(--sub)}.bg .nd:focus-visible .rg,.bg .nd.on .rg{stroke:var(--acc);stroke-width:4}.bg .dot:not(.hot) .ch,.bg .dot:not(.hot) .im{display:none}
+.bg .tl2 rect{fill:var(--card);stroke:var(--acc);stroke-width:1}.bg .tl2 text{font-size:11.5px;fill:var(--ink);dominant-baseline:central}.bg .tl2:hover rect,.bg .tl2:focus-visible rect{fill:var(--acc)}.bg .tl2:hover text,.bg .tl2:focus-visible text{fill:#fff}
+.bgft{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:44px;padding:4px 0;background:var(--bg)}.bgpop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bgpop button{font:inherit;font-size:13px;padding:6px 11px;border:none;border-radius:8px;background:var(--acc);color:#fff;cursor:pointer}#bgR{white-space:nowrap;font-size:13px}.bgk summary{cursor:pointer}
 .bgp{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;margin-bottom:10px}.bgp h5{margin:0 0 8px;font-size:14px;font-weight:400;color:var(--sub)}.bgp h5 .lk{font-size:16px;font-weight:700}.bgp .chip{font:inherit;font-size:13px;margin:0 5px 5px 0}.bgk{margin-top:8px}
 #zCats select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}#aKao img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;vertical-align:middle;margin-right:10px}
 .zh{grid-column:1/-1;flex:1 0 100%;font-size:13px;font-weight:600;color:var(--sub);padding:8px 2px 2px}
@@ -242,7 +247,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.22</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.23</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="setBtn" style="background:none;font:inherit;font-size:13px;margin-left:auto">⚙ 見た目</button>
   <div id="edBar" hidden><b>🔧 修正中</b><button id="exBtn"></button><button id="edDl">修正りすとを保存</button><label>りすとを読みこむ<input type="file" id="edIn" accept=".json" hidden></label><label>JSONを読む<input type="file" id="fileIn" accept=".json" multiple hidden></label><span id="edMsg"></span><button id="edEnd">おわる</button></div>
@@ -38218,7 +38223,7 @@ function selectZukan(k) {
 /* ---------- 文豪、文豪を語る ---------- */
 const canonA = n => n === '芥川竜之介' ? '芥川龍之介' : n;
 const OLDP = new Set('松尾芭蕉 与謝蕪村 小林一茶 其角 向井去来 井原西鶴 近松門左衛門 曲亭馬琴 上田秋成 式亭三馬 山東京伝 十返舎一九 紫式部 清少納言 和泉式部 小野小町 在原業平 紀貫之 柿本人麻呂 山上憶良 藤原定家 西行 源実朝 兼好法師 鴨長明 良寛 河竹黙阿弥'.split(' '));
-const BG = { v: 'graph', who: null, old: false, by: 'a', sel: null };
+const BG = { v: 'one', min: 1, more: false, hist: [], who: null, old: false, by: 'a', sel: null };
 function bungoData() {
   const au = new Set(Object.values(D.authors).map(canonA)), pk = Object.keys(D.zukan).filter(k => k.startsWith('h:') && (D.zukan[k].cat === '文' || au.has(D.zukan[k].name)) && (BG.old || !OLDP.has(D.zukan[k].name)));
   const pairs = new Map(), node = new Map(), ps = new Set(pk);
@@ -38232,12 +38237,13 @@ function bungoData() {
   return { pairs, node };
 }
 const bungoRows = (l) => { const m = new Map(); l.forEach(p => p.ws.forEach((r, id) => { const o = m.get(id); if (o) { r.words.forEach(x => o.words.add(x)); r.keys.forEach(x => o.keys.add(x)); o.n += r.n; } else m.set(id, { ...r, words: new Set(r.words), keys: new Set(r.keys) }); })); return m; };
-function bungoPanel(G) {
-  const el = $('panelZukan'), s = BG.sel; if (!s) { el.innerHTML = '<div class="hint">線を押すと、だれがだれを書いた作品か出ます。<br>丸を押すと、その人の線だけになります。</div>'; return; }
+function bungoPanel(G, scroll) {
+  const el = $('panelZukan'); let s = BG.sel; if (BG.v === 'one') { if (!s) s = [BG.who]; else if (!s[1] && s[0] !== BG.who) s = [BG.who, s[0]]; }
+  if (!s || !s[0]) { el.innerHTML = '<div class="hint">顔か線を押すと、だれがだれを書いた作品か出ます。</div>'; return; }
   const sec = (t, m) => m.size ? `<div class="sec">${t}　${m.size} 作品</div>` + workList(m, '') : '';
   if (s[1]) { const p = G.pairs.get(s[0] + '>' + s[1]), q = G.pairs.get(s[1] + '>' + s[0]); el.innerHTML = `<h3>${esc(s[0])} ${p && q ? '⇄' : p ? '→' : '←'} ${esc(s[1])}</h3>` + sec(`${esc(s[0])} → ${esc(s[1])}`, p ? p.ws : new Map()) + sec(`${esc(s[1])} → ${esc(s[0])}`, q ? q.ws : new Map()); }
   else { const P = [...G.pairs.values()], o = bungoRows(P.filter(p => p.a === s[0])), i = bungoRows(P.filter(p => p.b === s[0])); el.innerHTML = `<h3>${esc(s[0])}</h3>` + sec(`${esc(s[0])} が書いた`, o) + sec(`${esc(s[0])} を書いた`, i) + (o.size + i.size ? '' : '<div class="hint">今の条件では見つかりませんでした。</div>'); }
-  bindWk(el); if (innerWidth <= 820) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  bindWk(el); if (scroll && innerWidth <= 820) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 /* 顔写真：kao/名前.jpg（なければ作家の色に一文字）。出どころは kao/shutten.txt */
 let KAO = null;
@@ -38245,61 +38251,116 @@ const kaoFiles = n => { const a = n === '芥川龍之介' ? [n, '芥川竜之介
 const KAOOK = new Map();
 function kaoTry(n) { if (!KAOOK.has(n)) KAOOK.set(n, new Promise(ok => { const f = kaoFiles(n); let i = 0; const go = () => { if (i >= f.length) return ok(null); const u = f[i++], im = new Image(); im.onload = () => ok(u); im.onerror = go; im.src = u; }; go(); })); return KAOOK.get(n); }
 async function kaoCredit() { if (KAO) return KAO; KAO = []; try { const r = await fetch('kao/shutten.txt'); if (r.ok) KAO = (await r.text()).replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('<') && !l.startsWith('#')).map(l => l.replace(/\.(jpe?g|png|webp)/i, '')); } catch (e) { } return KAO; }
+/* ---- 相関図：ひとりを真ん中に／全体。顔はつかんで動かせる ---- */
+const BGPOS = (() => { try { return JSON.parse(localStorage.getItem('bungaku.soukan') || '{}') || {}; } catch (e) { return {}; } })();
+const bgSave = () => { try { localStorage.setItem('bungaku.soukan', JSON.stringify(BGPOS)); } catch (e) { } };
+let BGLAST = new Map(), BGRAF = 0;
+const bgCalm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 function bungoLayout(ns, es, W, H, c) {
   const n = ns.length, by = new Map(ns.map(o => [o.n, o])); let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const fit = o => { o.x = Math.max(Math.max(o.r, 34) + 4, Math.min(W - Math.max(o.r, 34) - 4, o.x)); o.y = Math.max(o.r + 5, Math.min(H - o.r - 20, o.y)); };
-  if (c) { // まんなかの人のまわりに、輪にならべる
-    const l = ns.filter(o => o.n !== c), m = by.get(c), two = l.length > (W < 500 ? 8 : 12); m.x = W / 2; m.y = H / 2 - 8;
-    l.forEach((o, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / l.length, k = two && i % 2 ? .62 : 1; o.x = m.x + Math.cos(a) * Math.min(W / 2 - 42, 300) * k; o.y = m.y + Math.sin(a) * (H / 2 - 48) * k; fit(o); }); return by; }
+  const fit = o => { o.x = Math.max(Math.max(o.r, o.nw / 2) + 4, Math.min(W - Math.max(o.r, o.nw / 2) - 4, o.x)); o.y = Math.max(o.r + 5, Math.min(H - o.r - 20, o.y)); };
+  if (c) { // 真ん中の人のまわりに、輪にならべる
+    const l = ns.filter(o => o.n !== c), m = by.get(c); m.x = W / 2; m.y = H / 2 - 6; const rx = Math.min(W / 2 - 40, 330), ry = H / 2 - 46;
+    // 楕円のまわりを、同じ長さずつに分ける
+    const P = [], N = 720; let len = 0; for (let i = 0; i <= N; i++) { const a = -Math.PI / 2 + i / N * 2 * Math.PI, x = Math.cos(a) * rx, y = Math.sin(a) * ry; if (i) len += Math.hypot(x - P[i - 1][0], y - P[i - 1][1]); P.push([x, y, len]); }
+    l.forEach((o, i) => { const q = P.find(p => p[2] >= len * i / l.length) || P[0]; o.x = m.x + q[0]; o.y = m.y + q[1]; fit(o); }); return by; }
   ns.forEach((o, i) => { const a = i * 2.39996, d = Math.sqrt((i + .5) / n); o.x = W / 2 + Math.cos(a) * d * W * .44; o.y = H / 2 + Math.sin(a) * d * H * .44; });
   const k = Math.sqrt(W * H / n) * .92, ax = W / H;
   // 名札の分だけ、よこに広くあける
-  const apart = (a, b, s) => { const w = Math.max(a.r + b.r + 8, 72), h = a.r + b.r + 24, x = b.x - a.x || rnd() - .5, y = b.y - a.y || rnd() - .5, q = Math.hypot(x / w, y / h); if (q >= 1) return; const m = (1 - q) / (q || .01) * .5 * s; a.x -= x * m; a.y -= y * m; b.x += x * m; b.y += y * m; };
+  const apart = (a, b, s) => { const w = Math.max(a.r + b.r + 8, (a.nw + b.nw) / 2 + 6), h = a.r + b.r + 24, x = b.x - a.x || rnd() - .5, y = b.y - a.y || rnd() - .5, q = Math.hypot(x / w, y / h); if (q >= 1) return; const m = (1 - q) / (q || .01) * .5 * s; a.x -= x * m; a.y -= y * m; b.x += x * m; b.y += y * m; };
   for (let t = 0; t < 500; t++) { const T = Math.max(.4, 18 * (1 - t / 430)); ns.forEach(o => { o.dx = (W / 2 - o.x) * .03; o.dy = (H / 2 - o.y) * .03 * ax; });
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = ns[i], b = ns[j], x = a.x - b.x, y = a.y - b.y, d = Math.hypot(x, y) || .1; if (d > k * 2) continue; const f = (k * k / d / d - .25) * .16; a.dx += x * f; a.dy += y * f; b.dx -= x * f; b.dy -= y * f; }
     es.forEach(e => { const a = by.get(e.a), b = by.get(e.b), x = a.x - b.x, y = a.y - b.y, d = Math.hypot(x, y) || .1, f = Math.max(0, d - k * .7) / d * .035; a.dx -= x * f; a.dy -= y * f; b.dx += x * f; b.dy += y * f; });
     ns.forEach(o => { const d = Math.hypot(o.dx, o.dy) || .1, s = Math.min(d, T) / d; o.x += o.dx * s; o.y += o.dy * s; });
     if (t > 200) for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) apart(ns[i], ns[j], .6); ns.forEach(fit); }
-  // できた図を、画面いっぱいに広げてから、重なりをとる
   const X = ns.map(o => o.x), Y = ns.map(o => o.y), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); ns.forEach(o => { o.x = 44 + (o.x - x0) / (x1 - x0 || 1) * (W - 88); o.y = 38 + (o.y - y0) / (y1 - y0 || 1) * (H - 96); });
   for (let t = 0; t < 400; t++) { for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) apart(ns[i], ns[j], .8); ns.forEach(fit); }
   return by;
 }
+const bgWho = (n, back) => { if (!back && BG.v === 'one' && BG.who && BG.who !== n) BG.hist = [...(BG.hist || []), BG.who].slice(-20); BG.v = 'one'; BG.who = n; BG.sel = null; BG.more = false; renderBungo(); };
+const bgAid = n => Object.keys(D.authors).find(a => canonA(D.authors[a]) === n && BYA.has(a));
 function renderBungo() {
-  const G = bungoData(), small = innerWidth <= 820; if (BG.who === null) BG.who = '';
-  const all = [...G.node.values()].sort((a, b) => b.o + b.i - a.o - a.i); if (small && !BG.who && BG.v === 'graph' && all[0]) BG.who = all[0].n; if (BG.who && !G.node.has(BG.who)) BG.who = '';
-  const total = bungoRows([...G.pairs.values()]).size;
-  $('zCats').innerHTML = `<div class="prow"><span class="seg"><button data-bv="graph" class="${BG.v === 'graph' ? 'on' : ''}">🔗 相関図</button><button data-bv="list" class="${BG.v === 'list' ? 'on' : ''}">📚 だれが→だれを</button></span>
-    ${BG.v === 'graph' ? `<label class="lab">まんなかの人 <select id="bgW">${small ? '' : '<option value="">ぜんぶ</option>'}${all.map(o => `<option value="${esc(o.n)}"${BG.who === o.n ? ' selected' : ''}>${esc(o.n)}</option>`).join('')}</select></label>` : `<span class="seg"><button data-bb="a" class="${BG.by === 'a' ? 'on' : ''}">書いた人で</button><button data-bb="b" class="${BG.by === 'b' ? 'on' : ''}">書かれた人で</button></span>`}
+  cancelAnimationFrame(BGRAF);
+  const G = bungoData(), small = innerWidth <= 820, all = [...G.node.values()].sort((a, b) => b.o + b.i - a.o - a.i);
+  if (BG.v === 'graph') BG.v = 'one'; if (!BG.who || !G.node.has(BG.who)) { const d = new Map(); G.pairs.forEach(p => [p.a, p.b].forEach(x => d.set(x, (d.get(x) || 0) + 1))); BG.who = all.reduce((m, o) => !m || d.get(o.n) > d.get(m) ? o.n : m, ''); }
+  const one = BG.v === 'one', total = bungoRows([...G.pairs.values()]).size, bk = one && BG.hist && BG.hist.length ? BG.hist[BG.hist.length - 1] : null;
+  $('zCats').innerHTML = `<div class="prow"><span class="seg">${[['one', small ? '🎯 ひとり' : '🎯 ひとりを真ん中に'], ['all', small ? '🕸 全体' : '🕸 全体を見る'], ['list', small ? '📚 りすと' : '📚 だれが→だれを']].map(([v, t]) => `<button data-bv="${v}" class="${BG.v === v ? 'on' : ''}">${t}</button>`).join('')}</span>
+    ${one ? `<label class="lab">真ん中の人 <select id="bgW">${all.map(o => `<option value="${esc(o.n)}"${BG.who === o.n ? ' selected' : ''}>${esc(o.n)}</option>`).join('')}</select></label>${bk ? `<button class="lk" id="bgBk">← ${esc(bk)}にもどる</button>` : ''}` : BG.v === 'all' ? `<label class="lab">つながり <select id="bgM">${[[1, 'ぜんぶ'], [2, '2作品以上'], [3, '3作品以上']].map(([v, t]) => `<option value="${v}"${(BG.min || 1) === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>` : `<span class="seg"><button data-bb="a" class="${BG.by === 'a' ? 'on' : ''}">書いた人で</button><button data-bb="b" class="${BG.by === 'b' ? 'on' : ''}">書かれた人で</button></span>`}
     <label class="lab"><input type="checkbox" id="bgO"${BG.old ? ' checked' : ''}> 江戸より昔の人も</label></div>
     <div class="lab">${total} 作品。題名に名前があるか、人物として5回以上出てくるものです。仲のよい・わるいは、わかりません。</div>`;
-  $('zCats').querySelectorAll('[data-bv]').forEach(b => b.onclick = () => { BG.v = b.dataset.bv; renderBungo(); }); $('zCats').querySelectorAll('[data-bb]').forEach(b => b.onclick = () => { BG.by = b.dataset.bb; renderBungo(); });
-  if ($('bgW')) $('bgW').onchange = () => { BG.who = $('bgW').value; BG.sel = BG.who ? [BG.who] : null; renderBungo(); }; $('bgO').onchange = () => { BG.old = $('bgO').checked; renderBungo(); };
+  $('zCats').querySelectorAll('[data-bv]').forEach(b => b.onclick = () => { BG.v = b.dataset.bv; BG.sel = null; renderBungo(); }); $('zCats').querySelectorAll('[data-bb]').forEach(b => b.onclick = () => { BG.by = b.dataset.bb; renderBungo(); });
+  if ($('bgW')) $('bgW').onchange = () => bgWho($('bgW').value); if ($('bgM')) $('bgM').onchange = () => { BG.min = +$('bgM').value; BG.sel = null; renderBungo(); }; $('bgO').onchange = () => { BG.old = $('bgO').checked; BG.sel = null; renderBungo(); };
+  if ($('bgBk')) $('bgBk').onclick = () => bgWho(BG.hist.pop(), true);
   if (BG.v === 'list') {
     const g = new Map(), o = BG.by === 'a'; G.pairs.forEach(p => { const k = o ? p.a : p.b; if (!g.has(k)) g.set(k, []); g.get(k).push(p); });
     const sum = l => l.reduce((n, p) => n + p.ws.size, 0);
     $('zGrid').innerHTML = [...g].sort((a, b) => sum(b[1]) - sum(a[1])).map(([k, l]) => `<div class="bgp"><h5><button class="lk" data-p="${esc(k)}">${esc(k)}</button>${o ? ' → だれを書いた？' : ' ← だれが書いた？'}</h5>${l.sort((a, b) => b.ws.size - a.ws.size).map(p => `<button class="chip ${BG.sel && BG.sel[1] && BG.sel[0] === p.a && BG.sel[1] === p.b ? 'on' : ''}" data-a="${esc(p.a)}" data-b="${esc(p.b)}">${esc(o ? p.b : p.a)} ${p.ws.size}</button>`).join('')}</div>`).join('') || '<div class="hint">今の条件では見つかりませんでした。</div>';
-    $('zGrid').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { BG.sel = [b.dataset.a, b.dataset.b]; $('zGrid').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); bungoPanel(G); }); $('zGrid').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { BG.sel = [b.dataset.p]; bungoPanel(G); });
+    $('zGrid').querySelectorAll('[data-a]').forEach(b => b.onclick = () => { BG.sel = [b.dataset.a, b.dataset.b]; $('zGrid').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); bungoPanel(G, true); }); $('zGrid').querySelectorAll('[data-p]').forEach(b => b.onclick = () => { BG.sel = [b.dataset.p]; bungoPanel(G, true); });
     bungoPanel(G); return;
   }
-  // 相関図
-  const em = new Map(); G.pairs.forEach(p => { if (BG.who && p.a !== BG.who && p.b !== BG.who) return; const rv = p.b + '>' + p.a, o = em.get(rv); if (o) { o.r = p.ws.size; } else em.set(p.a + '>' + p.b, { a: p.a, b: p.b, f: p.ws.size, r: 0 }); });
-  const es = [...em.values()], on = new Set(es.flatMap(e => [e.a, e.b])), W = Math.max(300, $('zGrid').clientWidth - 4), ns = all.filter(o => on.has(o.n)).map(o => ({ ...o, r: Math.round((small ? 17 : 18) + Math.min(14, Math.sqrt(o.o + o.i) * 2.4)) }));
-  if (!ns.length) { $('zGrid').innerHTML = '<div class="hint">今の条件では見つかりませんでした。</div>'; bungoPanel(G); return; }
-  const H = Math.round(BG.who ? Math.max(small ? 380 : 440, Math.min(620, small ? 330 + ns.length * 14 : innerHeight - 330)) : Math.max(560, innerHeight - 330, ns.length * 15500 / W)), by = bungoLayout(ns, es, W, H, BG.who);
-  const line = e => { const a = by.get(e.a), b = by.get(e.b), d = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, w = Math.min(6, 1.2 + Math.sqrt(e.f + e.r)), p = 5 + w * 1.4, x1 = a.x + ux * (a.r + (e.r ? p : 1)), y1 = a.y + uy * (a.r + (e.r ? p : 1)), x2 = b.x - ux * (b.r + p), y2 = b.y - uy * (b.r + p);
-    const hd = (x, y, s) => { const h = 4 + w * 1.1; return `M${(x + s * ux * p).toFixed(1)} ${(y + s * uy * p).toFixed(1)}L${(x - uy * h).toFixed(1)} ${(y + ux * h).toFixed(1)}L${(x + uy * h).toFixed(1)} ${(y - ux * h).toFixed(1)}Z`; };
-    const t = `${e.a} ${e.r ? '⇄' : '→'} ${e.b}　${e.f + e.r} 作品`;
-    return `<g class="eg" data-a="${esc(e.a)}" data-b="${esc(e.b)}" tabindex="0" role="button" aria-label="${esc(t)}"><title>${esc(t)}</title><path class="ht" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}"/><path class="ln" stroke-width="${w.toFixed(1)}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}"/><path class="ah" d="${hd(x2, y2, 1)}${e.r ? hd(x1, y1, -1) : ''}"/></g>`; };
-  $('zGrid').innerHTML = `<svg class="bg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="文豪の相関図"><defs>${ns.map((o, i) => `<clipPath id="kc${i}"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${o.r}"/></clipPath>`).join('')}</defs>${es.map(line).join('')}${ns.map((o, i) => `<g class="nd" data-n="${esc(o.n)}" tabindex="0" role="button" aria-label="${esc(o.n)}"><title>${esc(o.n)}　書いた ${o.o}・書かれた ${o.i}</title><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${o.r}" fill="${o.o ? col(o.n === '芥川龍之介' ? '芥川竜之介' : o.n) : 'var(--sub)'}"/><text class="ch" x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" font-size="${Math.round(o.r * .95)}">${esc(o.n[0])}</text><g class="im" data-i="${i}"></g><circle class="rg" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${o.r}"/><text class="nm" x="${o.x.toFixed(1)}" y="${(o.y + o.r + 13).toFixed(1)}">${esc(o.n)}</text></g>`).join('')}</svg><div class="lab bgk"></div>`;
-  const sv = $('zGrid').querySelector('svg');
-  const paint = () => { const s = BG.sel, hot = s && s[1] ? new Set(s) : null, one = s && !s[1] ? s[0] : null, near = one ? new Set([one, ...es.filter(e => e.a === one || e.b === one).flatMap(e => [e.a, e.b])]) : hot;
-    sv.querySelectorAll('.eg').forEach(g => { const on = !s || (one ? g.dataset.a === one || g.dataset.b === one : hot.has(g.dataset.a) && hot.has(g.dataset.b)); g.classList.toggle('dim', !on); g.classList.toggle('on', !!s && on); }); sv.querySelectorAll('.nd').forEach(g => { g.classList.toggle('dim', !!near && !near.has(g.dataset.n)); g.classList.toggle('on', !!s && s.includes(g.dataset.n)); }); };
-  const pick = t => { const e = t.closest('.eg'), n = t.closest('.nd'); if (e) BG.sel = [e.dataset.a, e.dataset.b]; else if (n) BG.sel = BG.sel && !BG.sel[1] && BG.sel[0] === n.dataset.n && !BG.who ? null : [n.dataset.n]; else BG.sel = null; paint(); bungoPanel(G); };
-  sv.onclick = e => pick(e.target); sv.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target); } };
-  paint(); bungoPanel(G);
-  if (/^(https?|file):/.test(location.protocol)) ns.forEach((o, i) => kaoTry(o.n).then(u => { if (!u || !sv.isConnected) return; const g = sv.querySelector(`.im[data-i="${i}"]`); g.innerHTML = `<image href="${u}" x="${o.x - o.r}" y="${o.y - o.r}" width="${o.r * 2}" height="${o.r * 2}" preserveAspectRatio="xMidYMin slice" clip-path="url(#kc${i})"/>`; }));
-  kaoCredit().then(l => { const k = $('zGrid').querySelector('.bgk'); if (k && l.length) k.innerHTML = '顔写真の出どころ：' + l.map(esc).join('／'); });
+  // 線をあつめる（行きと帰りは1本に）
+  const em = new Map(); G.pairs.forEach(p => { if (one && p.a !== BG.who && p.b !== BG.who) return; const o = em.get(p.b + '>' + p.a); if (o) { o.r = p.ws.size; o.ws.push(...p.ws.values()); } else em.set(p.a + '>' + p.b, { a: p.a, b: p.b, f: p.ws.size, r: 0, ws: [...p.ws.values()] }); });
+  let es = [...em.values()], rest = 0; const cnt = e => e.f + e.r;
+  if (one) { const lim = small ? 8 : 12; es.sort((a, b) => cnt(b) - cnt(a)); if (!BG.more && es.length > lim + 1) { rest = es.length - lim; es = es.slice(0, lim); } const kind = e => e.r ? 0 : e.a === BG.who ? 1 : 2; es.sort((a, b) => kind(a) - kind(b)); }
+  else es = es.filter(e => cnt(e) >= (BG.min || 1));
+  const deg = new Map(); es.forEach(e => { [e.a, e.b].forEach(x => deg.set(x, (deg.get(x) || 0) + 1)); });
+  const names = one ? [BG.who, ...es.map(e => e.a === BG.who ? e.b : e.a)] : all.filter(o => deg.has(o.n)).map(o => o.n), W = Math.max(300, $('zGrid').clientWidth - 4);
+  if (!es.length) { $('zGrid').innerHTML = '<div class="hint">今の条件では見つかりませんでした。</div>'; bungoPanel(G); return; }
+  const ns = names.map(n => { const o = G.node.get(n), au = !!bgAid(n), dot = !one && deg.get(n) < 2; const r = one ? (n === BG.who ? (small ? 38 : 46) : (small ? 22 : 27)) : dot ? (au ? 15 : 8) : Math.round((small ? 17 : 19) + Math.min(14, Math.sqrt(o.o + o.i) * 2.4)); return { ...o, r, r0: r, dot: dot && !au, mini: dot, nw: n.length * (dot ? 10.5 : 12) + 4 }; });
+  if (rest) ns.push({ n: `ほか${rest}人`, etc: true, r: small ? 20 : 24, r0: small ? 20 : 24, nw: 50, o: 0, i: 0 });
+  const H = Math.round(one ? Math.max(small ? 400 : 460, Math.min(620, small ? 330 + ns.length * 14 : innerHeight - 330)) : Math.max(small ? 520 : 500, Math.min(innerHeight - 300, 720), ns.reduce((s, o) => s + (Math.max(o.nw, o.r * 2) + 16) * (o.r * 2 + 34), 0) * (small ? 1.75 : 2.05) / W));
+  const by = bungoLayout(ns, es, W, H, one ? BG.who : null), pk = (one ? 'one:' + BG.who : 'all') + (small ? ':s' : ''), sv0 = BGPOS[pk] || {};
+  const keep = o => { o.x = Math.max(o.r0 + 3, Math.min(W - o.r0 - 3, o.x)); o.y = Math.max(o.r0 + 3, Math.min(H - o.r0 - 18, o.y)); };
+  ns.forEach(o => { const p = sv0[o.n]; if (p) { o.x = p[0] * W; o.y = p[1] * H; keep(o); } });
+  const tEd = e => `${e.a} ${e.r ? '⇄' : '→'} ${e.b}　${cnt(e)} 作品`;
+  // 線に出す題名は、題名に相手の名前が入っているものを先に
+  es.forEach(e => { const f = r => { const ti = normalizeOld(r.w.t + (r.w.st || '')), o = canonA(r.w.an) === e.a ? e.b : e.a; return (ti.includes(normalizeOld(o)) || ti.includes(normalizeOld(o.slice(0, 2))) ? 1e4 : 0) + r.n; }; const l = e.ws.slice().sort((a, b) => f(b) - f(a)); e.top = l[0].w; const t = e.top.t; e.lb = (t.length > 12 ? t.slice(0, 11) + '…' : t) + (l.length > 1 ? ` ほか${l.length - 1}` : ''); e.ls = t.length > 6 ? t.slice(0, 5) + '…' : t; });
+  const lw = t => [...t].reduce((s, c) => s + (/[ -~]/.test(c) ? 6.4 : 11.5), 0) + 14;
+  $('zGrid').innerHTML = `<div class="bgx"><svg class="bg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="文豪の相関図"><defs><clipPath id="kcp"><circle r="32"/></clipPath></defs>
+    <g class="L0">${es.map((e, i) => `<g class="eg" data-e="${i}" data-a="${esc(e.a)}" data-b="${esc(e.b)}" tabindex="0" role="button" aria-label="${esc(tEd(e))}"><title>${esc(tEd(e))}</title><path class="ht"/><path class="ln" stroke-width="${Math.min(5, .9 + Math.sqrt(cnt(e)) * .8).toFixed(1)}"/><path class="ah"/></g>`).join('')}</g>
+    <g class="L1">${ns.map((o, i) => `<g class="nd${o.dot ? ' dot' : ''}${o.etc ? ' etc' : ''}" data-i="${i}" data-n="${esc(o.n)}" tabindex="0" role="button" aria-label="${esc(o.n)}"><title>${esc(o.n)}${o.etc ? '' : `　書いた ${o.o}・書かれた ${o.i}`}</title><g class="fc"><circle r="32" fill="${o.o ? col(o.n === '芥川龍之介' ? '芥川竜之介' : o.n) : 'var(--sub)'}"/><text class="ch" font-size="30">${o.etc ? '＋' : esc(o.n[0])}</text><g class="im"></g><circle class="rg" r="32"/></g></g>`).join('')}</g>
+    <g class="L2"></g><g class="L3">${ns.map(o => `<text class="nm${o.mini ? ' s' : ''}">${esc(o.n)}</text>`).join('')}</g><g class="L4"></g></svg></div>
+    <div class="bgft"><span class="bgpop"></span><button class="lk" id="bgR"${Object.keys(sv0).length ? '' : ' hidden'}>↺ ${small ? 'もどす' : '元のならびにもどす'}</button></div><div class="lab bgk"></div>`;
+  const HINT = '<span class="lab">顔をつかむと動かせます。押すと、その人の線が前に出ます。2回つづけて押すと、真ん中に来ます。矢印は「書いた人 → 書かれた人」。</span>';
+  const sv = $('zGrid').querySelector('svg'), pop = $('zGrid').querySelector('.bgpop'), L = [0, 1, 2, 3, 4].map(i => sv.querySelector('.L' + i)), EG = [...L[0].children], ND = [...L[1].children], NM = [...L[3].children], F = v => v.toFixed(1);
+  let act = null, drag = null, lastT = ['', 0];   // act = 前に出している人（ひとり、またはふたり）
+  const actE = e => act && (act[1] ? act.includes(e.a) && act.includes(e.b) : e.a === act[0] || e.b === act[0]);
+  const drawE = (e, i) => { const a = by.get(e.a), b = by.get(e.b), on = actE(e), d = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, w = Math.min(5, .9 + Math.sqrt(cnt(e)) * .8), p = 5 + w * 1.4, dn = v => 16 * Math.max(0, Math.min(1, (v - .35) / .3)), ra = a.r + dn(uy), rb = b.r + dn(-uy), g = EG[i], sh = d < ra + rb + p * 2;
+    const x1 = a.x + ux * (ra + (e.r ? p : 1)), y1 = a.y + uy * (ra + (e.r ? p : 1)), x2 = b.x - ux * (rb + p), y2 = b.y - uy * (rb + p), h = 4 + w, hd = (x, y, s) => `M${F(x + s * ux * p)} ${F(y + s * uy * p)}L${F(x - uy * h)} ${F(y + ux * h)}L${F(x + uy * h)} ${F(y - ux * h)}Z`;
+    g.children[1].setAttribute('d', sh ? '' : `M${F(x1)} ${F(y1)}L${F(x2)} ${F(y2)}`); g.children[2].setAttribute('d', sh ? '' : `M${F(x1)} ${F(y1)}L${F(x2)} ${F(y2)}`); g.children[3].setAttribute('d', sh ? '' : hd(x2, y2, 1) + (e.r ? hd(x1, y1, -1) : '')); };
+  const drawN = i => { const o = ns[i], g = ND[i]; g.setAttribute('transform', `translate(${F(o.x)} ${F(o.y)})`); g.firstElementChild.nextElementSibling.setAttribute('transform', `scale(${(o.r / 32).toFixed(3)})`); NM[i].setAttribute('x', F(o.x)); NM[i].setAttribute('y', F(o.y + o.r + (o.mini && o.r === o.r0 ? 11 : 13))); };
+  // 題名の札：線の上で、ほかの札や顔とぶつからない所をさがす。なければ出さない
+  const drawT = () => { if (!act) { L[4].replaceChildren(); return; } const bx = ns.filter(o => act.includes(o.n) || es.some(e => actE(e) && (e.a === o.n || e.b === o.n))).map(o => [o.x - Math.max(o.r, o.nw / 2), o.y - o.r, o.x + Math.max(o.r, o.nw / 2), o.y + o.r + 16]);
+    L[4].innerHTML = es.map((e, i) => { if (!actE(e)) return ''; const a = by.get(e.a), b = by.get(e.b), c = act[1] || e.a === act[0] ? a : b, z = c === a ? b : a; for (const lb of [e.lb, e.ls]) for (const t of [.55, .45, .65, .37, .73, .3, .8]) { const w = lw(lb), x = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, c.x + (z.x - c.x) * t)), y = c.y + (z.y - c.y) * t, q = [x - w / 2, y - 10, x + w / 2, y + 10]; if (bx.some(k => q[0] < k[2] && q[2] > k[0] && q[1] < k[3] && q[3] > k[1])) continue; bx.push(q); return `<g class="tl2" data-e="${i}" tabindex="0" role="button" aria-label="${esc(e.top.t)}をひらく"><title>${esc(e.top.an)}「${esc(e.top.t)}」をひらく</title><rect x="${F(q[0])}" y="${F(q[1])}" width="${F(w)}" height="20" rx="10"/><text x="${F(x)}" y="${F(y)}">${esc(lb)}</text></g>`; } return ''; }).join(''); };
+  const setAct = v => { act = v; const near = new Set(v || []); es.forEach((e, i) => { const on = !!actE(e), g = EG[i], to = on ? L[2] : L[0]; if (on && !v[1]) { near.add(e.a); near.add(e.b); } g.classList.toggle('on', on); g.classList.toggle('dim', !!v && !on); if (g.parentNode !== to) to.appendChild(g); });
+    ns.forEach((o, i) => { const hot = near.has(o.n); o.r = v && hot && o.mini ? 21 : o.r0; ND[i].classList.toggle('dim', !!v && !hot); ND[i].classList.toggle('hot', !!v && hot); ND[i].classList.toggle('on', !!v && v.includes(o.n)); NM[i].classList.toggle('dim', !!v && !hot); NM[i].classList.toggle('hot', !!v && hot); }); draw(); };
+  const draw = () => { es.forEach(drawE); ns.forEach((o, i) => drawN(i)); drawT(); };
+  // 図の下の帯：押した人のぼたん（図の上には、かぶせない）
+  const showPop = () => { const v = BG.sel, o = v && !v[1] && by.get(v[0]); if (!o) { pop.innerHTML = v ? `<b>${esc(v[0])} と ${esc(v[1])}</b>` : HINT; return; } const aid = bgAid(o.n), n = es.filter(e => (e.a === o.n || e.b === o.n)).reduce((k, e) => k + cnt(e), 0);
+    pop.innerHTML = `<b>${esc(o.n)}</b>` + (one && o.n === BG.who ? '' : '<button data-k="mid">真ん中にする</button>') + (aid ? '<button data-k="au">くわしく</button>' : '') + (small ? `<button data-k="wk">作品 ${n} ↓</button>` : '');
+    pop.onclick = ev => { const b = ev.target.dataset.k; if (b === 'mid') bgWho(o.n); else if (b === 'au') openSakka(aid); else if (b === 'wk') $('panelZukan').scrollIntoView({ behavior: bgCalm() ? 'auto' : 'smooth', block: 'start' }); }; };
+  const settle = sc => { setAct(BG.sel); showPop(); bungoPanel(G, sc); };
+  const tapN = o => { if (o.etc) { BG.more = true; renderBungo(); return; } const t = Date.now(), two = lastT[0] === o.n && t - lastT[1] < 380; lastT = [o.n, t]; if (two && !(one && o.n === BG.who)) { bgWho(o.n); return; } BG.sel = BG.sel && !BG.sel[1] && BG.sel[0] === o.n ? null : [o.n]; settle(); };
+  const tapE = e => { BG.sel = [e.a, e.b]; settle(true); };
+  const at = ev => { const r = sv.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
+  sv.addEventListener('touchstart', ev => { if (ev.target.closest('.nd')) ev.preventDefault(); }, { passive: false });
+  sv.onpointerdown = ev => { const g = ev.target.closest('.nd'); if (!g || ev.button || drag) return; stop(); const o = ns[+g.dataset.i], [x, y] = at(ev); drag = { o, id: ev.pointerId, dx: o.x - x, dy: o.y - y, x: ev.clientX, y: ev.clientY, mv: false }; try { sv.setPointerCapture(ev.pointerId); } catch (e) { } sv.classList.add('gr'); L[1].appendChild(g); if (!o.etc) setAct([o.n]); };
+  sv.onpointermove = ev => { if (!drag || ev.pointerId !== drag.id) return; if (!drag.mv && Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 5) return; drag.mv = true; const [x, y] = at(ev), o = drag.o; o.x = x + drag.dx; o.y = y + drag.dy; keep(o); if (!drag.q) { const d = drag; d.q = requestAnimationFrame(() => { d.q = 0; draw(); }); } };
+  const up = ev => { if (!drag || ev.pointerId !== drag.id) return; const d = drag; drag = null; sv.classList.remove('gr'); if (d.mv) { (BGPOS[pk] = BGPOS[pk] || {})[d.o.n] = [+(d.o.x / W).toFixed(4), +(d.o.y / H).toFixed(4)]; bgSave(); $('bgR').hidden = false; draw(); setAct(BG.sel); showPop(); } else if (ev.type === 'pointerup') tapN(d.o); else settle(); d.done = true; skip = Date.now(); };
+  let skip = 0; sv.onpointerup = up; sv.onpointercancel = up;
+  sv.onclick = ev => { if (Date.now() - skip < 60) return; const t = ev.target.closest('.tl2'), e = ev.target.closest('.eg'); if (t) openWork(es[+t.dataset.e].top.id); else if (e) tapE(es[+e.dataset.e]); else if (BG.sel) { BG.sel = null; settle(); } };
+  sv.onkeydown = ev => { const t = ev.target.closest('.tl2'), e = ev.target.closest('.eg'), n = ev.target.closest('.nd'); if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (t) openWork(es[+t.dataset.e].top.id); else if (e) { tapE(es[+e.dataset.e]); EG[+e.dataset.e].focus(); } else if (n) tapN(ns[+n.dataset.i]); }
+    const m = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[ev.key]; if (m && n) { ev.preventDefault(); const o = ns[+n.dataset.i]; o.x += m[0]; o.y += m[1]; keep(o); (BGPOS[pk] = BGPOS[pk] || {})[o.n] = [+(o.x / W).toFixed(4), +(o.y / H).toFixed(4)]; bgSave(); $('bgR').hidden = false; draw(); showPop(); } };
+  $('bgR').onclick = () => { delete BGPOS[pk]; bgSave(); renderBungo(); };
+  // 前の図にいた人は、前の場所から、すっと動いてくる
+  const goal = ns.map(o => [o.x, o.y]), from = ns.map(o => { const p = BGLAST.get(o.n); return p ? [p[0] * W, p[1] * H] : [W / 2, H / 2]; });
+  const stop = () => { cancelAnimationFrame(BGRAF); ns.forEach((o, i) => { if (goal[i]) { [o.x, o.y] = goal[i]; goal[i] = null; } }); draw(); };
+  const mv = BGLAST.size && !bgCalm() && ns.some((o, i) => Math.hypot(from[i][0] - goal[i][0], from[i][1] - goal[i][1]) > 2);
+  BGLAST = new Map(ns.map(o => [o.n, [o.x / W, o.y / H]])); setAct(BG.sel);
+  if (mv) { const t0 = performance.now(), go = t => { const k = Math.min(1, Math.max(0, (t - t0) / 380)), e = 1 - (1 - k) ** 3; if (k >= 1 || !sv.isConnected) { stop(); showPop(); return; } ns.forEach((o, i) => { o.x = from[i][0] + (goal[i][0] - from[i][0]) * e; o.y = from[i][1] + (goal[i][1] - from[i][1]) * e; }); draw(); BGRAF = requestAnimationFrame(go); }; go(t0); } else { goal.fill(null); showPop(); }
+  bungoPanel(G);
+  if (/^(https?|file):/.test(location.protocol)) ns.forEach((o, i) => { if (!o.etc) kaoTry(o.n).then(u => { if (u && sv.isConnected) ND[i].querySelector('.im').innerHTML = `<image href="${u}" x="-32" y="-32" width="64" height="64" preserveAspectRatio="xMidYMin slice" clip-path="url(#kcp)"/>`; }); });
+  kaoCredit().then(l => { const k = $('zGrid').querySelector('.bgk'); if (k && l.length) k.innerHTML = `<details><summary>顔写真の出どころ</summary>${l.map(esc).join('<br>')}</details>`; });
 }
 
 /* ---------- 一覧表 ---------- */
@@ -38384,7 +38445,7 @@ function renderSakka() {
     <div class="row"><span class="seg" id="aView"><button data-v="list">リスト</button><button data-v="back">裏表紙</button></span><span class="seg" id="aBl" role="group" aria-label="裏表紙にのせる文">${BLS}</span><span class="seg" id="aSort"><button data-v="kana">50音順</button><button data-v="year">年代順</button><button data-v="short">短い順</button><button data-v="long">長い順</button></span><input type="search" id="aQ" placeholder="題名・よみでさがす" value="${esc(SK.q)}"></div>
     <div class="jmp" id="aJump"></div></div><div id="aBody"></div>`;
   $('aBack').onclick = () => { SK.a = null; renderSakka(); };
-  $('aBg').onclick = () => { zBig = '文豪'; zCat = ''; selZ = null; BG.v = 'graph'; BG.who = canonA(A.name); BG.sel = [BG.who]; showView('zukan'); renderZukan(); };
+  $('aBg').onclick = () => { zBig = '文豪'; zCat = ''; selZ = null; BG.v = 'one'; BG.who = canonA(A.name); BG.sel = null; BG.more = false; BG.hist = []; showView('zukan'); renderZukan(); };
   kaoTry(canonA(A.name)).then(u => { if (u && $('aKao') && SK.a === A.id) $('aKao').innerHTML = `<img src="${u}" alt="">`; });
   $('aView').onclick = e => { const v = e.target.dataset.v; if (v) { SK.view = v; saveSK(); sakkaBody(); box.scrollTop = 0; } };
   $('aBl').onclick = e => { const v = e.target.dataset.v; if (v && v !== SK.bl) { SK.bl = v; saveSK(); const y = box.scrollTop; sakkaBody(); box.scrollTop = y; } };
