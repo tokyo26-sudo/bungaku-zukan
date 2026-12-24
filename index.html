@@ -59,7 +59,8 @@ nav{display:flex;gap:2px;padding:0 16px;background:var(--card);border-bottom:1px
 nav button{font:inherit;background:none;border:none;border-bottom:3px solid transparent;padding:8px 14px;color:var(--sub);cursor:pointer;white-space:nowrap}
 nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
 .view{display:none}.view.on{display:grid}
-.split{grid-template-columns:minmax(0,1fr) 360px;height:calc(100vh - var(--hd,150px));min-height:480px}
+.spl{position:relative;cursor:col-resize;touch-action:none;background:var(--line);z-index:5}.spl::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:44px;margin:-22px 0 0 -1.5px;border-radius:3px;background:var(--sub)}.spl::before{content:"";position:absolute;inset:0 -5px}.spl:hover,.spl.on,.spl:focus-visible{background:var(--acc);outline:0}.spl:hover::after,.spl.on::after,.spl:focus-visible::after{background:#fff}.spld{cursor:col-resize;user-select:none}.spld .leaflet-container{pointer-events:none}#v-zukan.wide .spl{display:none}.pfd{border-top:1px dashed var(--line);margin-top:16px}.pfd summary{cursor:pointer;padding:12px 2px;font-size:14px}.pfd summary small{color:var(--sub);font-size:12px}
+.split{grid-template-columns:minmax(0,1fr) 9px var(--pw,420px);height:calc(100vh - var(--hd,150px));min-height:480px}
 .mapbox{position:relative;min-height:300px}
 .map{position:absolute;inset:0}
 #mapWorld{background:var(--sea)}
@@ -84,7 +85,7 @@ nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
 .shelf{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.shelf .chip{font-size:13px;padding:3px 12px}
 .zchips .big{font-weight:600;color:var(--ink);margin-right:4px}
 .risk{color:var(--warn);font-size:11px;margin-left:3px}
-#v-zukan.on{grid-template-columns:minmax(0,1fr) 360px;height:calc(100vh - var(--hd,150px))}
+#v-zukan.on{grid-template-columns:minmax(0,1fr) 9px var(--pw,420px);height:calc(100vh - var(--hd,150px))}
 .zkwrap{overflow:auto;padding:12px 16px}
 .zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
 .zc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;text-align:center}
@@ -168,7 +169,7 @@ a{color:var(--acc)}
 .ruler{background:var(--acc2);border-radius:8px;padding:7px 12px;margin:8px 0;font-size:13.5px}.ruler .lk{margin-left:10px}.pnote{font-size:13px;margin:6px 0}.pnote summary{cursor:pointer;color:var(--acc)}.pnote p{margin:6px 0;line-height:1.75;max-width:46em}
 .ara{color:var(--sub)}.rl{font:inherit;font-size:12px;border:none;background:none;cursor:pointer;opacity:.55;padding:2px 3px;margin-left:2px}.rl:hover,.rl:focus-visible{opacity:1}tr.rul{background:var(--acc2)}
 #v-zukan.wide{grid-template-columns:minmax(0,1fr)}#v-zukan.wide .panel{display:none}
-.nen{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}.nen table{min-width:max-content;width:100%;table-layout:fixed}.nen th{position:static;cursor:default;text-align:center;white-space:normal;font-size:13px;color:var(--ink);background:var(--card)}.nen thead th{width:150px;border-left:1px solid var(--line)}.nen thead th:first-child,.nen tbody th{width:66px;position:sticky;left:0;z-index:1;border-left:none;font-size:12px;color:var(--sub)}.nen th small{display:block;font-weight:400;color:var(--sub);font-size:11px}
+.nen{border:1px solid var(--line);border-radius:10px;background:var(--card)}.nen table{width:100%;table-layout:fixed}.nen th{position:static;cursor:default;text-align:center;white-space:normal;font-size:13px;color:var(--ink);background:var(--card)}.nen thead th{border-left:1px solid var(--line);position:sticky;top:-12px;z-index:2;box-shadow:0 1px 0 var(--line)}.nen thead th:first-child,.nen tbody th{width:92px;position:sticky;left:0;z-index:1;border-left:none}.nen thead th:first-child{z-index:3}.nen tbody th{box-shadow:1px 0 0 var(--line)}.nen th small{display:block;font-weight:400;color:var(--sub);font-size:11px}
 .nen td{border-left:1px solid var(--line);padding:8px 6px;text-align:center;cursor:default;line-height:1.5}.nen tbody tr{cursor:default}.nen tbody tr:hover{background:none}.nen td button{font-family:inherit;border:none;background:none;color:var(--ink);cursor:pointer;padding:0 5px;border-radius:5px;line-height:1.45}.nen td button:hover{background:var(--acc2)}.nen td button.on{background:var(--acc);color:#fff}
 table.kane td{cursor:default}table.kane th{position:static;cursor:default}table.kane .ctx{color:var(--sub);font-size:12px}
 #zGrid.pt{display:block}#zGrid.pt tr{cursor:pointer}
@@ -254,7 +255,7 @@ a.ctx,table.kane a.ctx{display:block;color:var(--sub);font-size:12px;text-decora
   #v-sakka.on{grid-template-columns:minmax(0,1fr);height:auto}#aList{border-right:none}#aMain{overflow:visible;padding:0 14px 40px}
   #v-sakka.pick #aList{display:none}#v-sakka:not(.pick) #aMain{display:none}.abk{display:inline-block;margin-right:10px}
   .ahead{position:static}.aw{grid-template-columns:minmax(0,1fr) auto 72px 30px;gap:0 6px}.aw>.num:not(.ch){display:none}
-  .split,#v-zukan.on{grid-template-columns:1fr;height:auto}
+  .split,#v-zukan.on{grid-template-columns:1fr;height:auto}.spl{display:none}
   .mapbox{height:58vh}
   .panel{border-left:none;border-top:1px solid var(--line);max-height:none}
   th{top:0}
@@ -262,7 +263,7 @@ a.ctx,table.kane a.ctx{display:block;color:var(--sub);font-size:12px;text-decora
   #filters{position:fixed;left:0;top:0;height:100vh;height:100dvh;width:min(330px,90vw);z-index:2600;box-shadow:0 0 40px #0006;padding-bottom:0}
   body.drw #dBack{display:block;position:fixed;inset:0;z-index:2550;background:#0006}
   #dDone{display:block;position:sticky;bottom:0;width:calc(100% + 28px);margin:12px -14px 0;font:inherit;font-size:16px;font-weight:600;border:none;background:var(--acc);color:#fff;padding:14px;cursor:pointer}
-  #fQ,#filters select,.prow input[type=search]{font-size:16px}#v-zukan.wide{height:auto}#zGrid .kane th:nth-last-child(2),#zGrid .kane td:nth-last-child(2){display:none}#zGrid .kane{font-size:12.5px}#zGrid .kane td.num{white-space:normal}table.kane td,table.kane th{padding:6px 4px}.nen thead th{width:128px}.cr{min-height:36px}#dBtn{max-width:46vw}
+  #fQ,#filters select,.prow input[type=search]{font-size:16px}#v-zukan.wide{height:auto}#zGrid .kane th:nth-last-child(2),#zGrid .kane td:nth-last-child(2){display:none}#zGrid .kane{font-size:12.5px}#zGrid .kane td.num{white-space:normal}table.kane td,table.kane th{padding:6px 4px}.nen{overflow-x:auto}.nen thead th{width:150px}.nen thead th:first-child,.nen tbody th{width:64px;font-size:12px}.cr{min-height:36px}#dBtn{max-width:46vw}
 }
 .tl{display:inline-flex;gap:2px;white-space:nowrap}.wk .tl{float:right;clear:right;margin-left:6px}.tl button,#rF .fs{font:inherit;font-size:15px;line-height:1;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer;padding:4px 5px;min-width:30px;min-height:28px}.tl button:hover{background:var(--acc2)}
 .fs{filter:grayscale(.35);opacity:.85}.tl .fs:not([class*="c-"]){border-color:var(--line);background:var(--card)}.fs[class*="c-"]{filter:none;opacity:1}.fs.c-ki,.fsc.c-ki.on,.dot.c-ki{background:#ffe27a!important}.fs.c-momo,.fsc.c-momo.on,.dot.c-momo{background:#ffb3c7!important}.fs.c-ao,.fsc.c-ao.on,.dot.c-ao{background:#a9d6f5!important}
@@ -307,7 +308,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.46</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.51</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="rndBtn" hidden title="裏表紙が、ランダムに次々出てきます">🎲 ランダム裏表紙</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px">❓ 使いかた</button>
@@ -335,11 +336,11 @@ body:not(.naosu) .ed{display:none}
 <nav id="tabs" style="display:none">
   <button id="dBtn" aria-expanded="false" aria-controls="filters">🔍 <span>さがす・しぼる</span></button>
   <button data-v="jp" class="on">🗾 日本地図</button>
-  <button data-v="fusen">📚 本棚 <i id="fsN"></i></button>
   <button data-v="world">🌏 世界地図</button>
   <button data-v="zukan">📖 図鑑</button>
-  <button data-v="list">📋 作品さがし</button>
   <button data-v="sakka">✍️ 作家</button>
+  <button data-v="list">📋 作品さがし</button>
+  <button data-v="fusen">📚 本棚 <i id="fsN"></i></button>
 </nav>
 <div id="app"><div id="dBack"></div>
 <aside id="filters" aria-label="さがす・しぼりこむ" style="display:none">
@@ -374,10 +375,12 @@ body:not(.naosu) .ed{display:none}
     <div class="ctrl" id="jpMode"><button data-m="city" class="on">市区町村</button><button data-m="pref">都道府県</button></div>
     <div class="legend" id="legJp"></div>
   </div>
+  <div class="spl" role="separator" aria-orientation="vertical" tabindex="0" aria-label="作品の柱の幅を変える" title="つかんで左右に動かすと、幅が変わります（2回つづけて押すと、もとの幅）"></div>
   <aside class="panel" id="panelJp"><div class="hint">地図の市区町村をクリックすると、その土地が出てくる作品が並びます。</div></aside>
 </div>
 <div class="view split" id="v-world">
   <div class="mapbox"><div class="map" id="mapWorld"></div><div class="legend" id="legWorld"></div></div>
+  <div class="spl" role="separator" aria-orientation="vertical" tabindex="0" aria-label="作品の柱の幅を変える" title="つかんで左右に動かすと、幅が変わります（2回つづけて押すと、もとの幅）"></div>
   <aside class="panel" id="panelWorld"><div class="hint">国か、丸い点（都市）をクリックすると、出てくる作品が並びます。</div></aside>
 </div>
 <div class="view" id="v-zukan">
@@ -388,6 +391,7 @@ body:not(.naosu) .ed{display:none}
     <div class="row" style="margin-top:6px"><span class="lab zsl">並べ方</span> <select id="zSort"><option value="n">作品数の多い順</option><option value="name">名前順</option><option value="season">季節順</option><option value="yr" hidden disabled>起きた年の順</option></select> <input type="search" id="zQ" placeholder="札をさがす（家康、関ヶ原…）" aria-label="札をさがす"></div>
     <div class="zgrid" id="zGrid"></div>
   </div>
+  <div class="spl" role="separator" aria-orientation="vertical" tabindex="0" aria-label="作品の柱の幅を変える" title="つかんで左右に動かすと、幅が変わります（2回つづけて押すと、もとの幅）"></div>
   <aside class="panel" id="panelZukan"><div class="hint">札をクリックすると、出てくる作品が並びます。</div></aside>
 </div>
 <div class="view" id="v-list">
@@ -47461,8 +47465,8 @@ Vailima 島	Vailima|しま
 <details><summary>🌏 世界地図と📖 図鑑</summary><ul><li>世界地図は、国か丸い点（都市）を押します。</li><li>図鑑は、動物・植物・妖怪・有名人などの札です。札を押すと、それが出てくる作品が並びます。</li><li>図鑑の上の段には「物の値段」「時代でくらべる」「文豪、文豪を語る」もあります。</li></ul></details>
 <details><summary>🎲 ランダム裏表紙</summary><ul><li>しばらくすると、自動でつぎの本に変わります。「⏸ とめる」で止まります。</li><li>自分でめくるときは、左の「つぎ」、矢印キー、スマホなら指で横になぞります。</li><li>「どんな話？」と「ひと場面」で、のせる文を変えられます。</li></ul></details>
 <details id="yomikata"><summary>📖 縦書きで読む画面</summary><ul><li>「設定」で、巻物とページ、文字の大きさ、行間、書体、配色、ふりがなを変えられます。</li><li>上の欄にことばを入れると、本文の中をさがせます。</li><li>「この作品について」で、あらすじや出てくる地名が見られます。地名を押すと、その場所へ飛びます。</li></ul></details>
-<details><summary>🏷️ 文章にふせんを貼る</summary><ul><li>縦書きの画面で、文章をなぞって選びます。スマホは長押しで選びます。</li><li>「ふせん１・２・３」を押すと貼れます。メモも書けます。名前は自由に変えられます。</li><li>貼った本は、自動で本棚に入ります。</li><li>裏表紙の上から出ている色紙が、貼ったふせんです。右が話のはじめ、左が終わりのほうです。大きい裏表紙で押すと、そのページがひらきます。</li></ul></details>
-<details><summary>📚 本棚と、ふせんメモ</summary><ul><li>背表紙を押すと、裏表紙を見るか、縦書きで読むかを選べます。</li><li>「自分の順」のときは、本をつかんで動かせます。スマホは長く押してから動かします。長い作品ほど、背が太くなります。</li><li>「ふせんメモ」には、貼った文章がまとまります。「テキストで保存」「ぜんぶコピー」で取り出せます。</li></ul></details>
+<details><summary>🏷️ 文章にふせんを貼る</summary><ul><li>縦書きの画面で、文章をなぞって選びます。スマホは長押しで選びます。</li><li>「ふせん１・２・３」を押すと貼れます。メモも書けます。名前は自由に変えられます。</li><li>縦書きの画面の「設定」で、マーカーか、赤・青・緑の鉛筆の傍線かを選べます。</li><li>貼った本は、自動で本棚に入ります。</li><li>裏表紙の上から出ている色紙が、貼ったふせんです。右が話のはじめ、左が終わりのほうです。大きい裏表紙で押すと、そのページがひらきます。</li></ul></details>
+<details><summary>📚 本棚と、ふせんメモ</summary><ul><li>背表紙を押すと、裏表紙を見るか、縦書きで読むかを選べます。</li><li>「自分の順」のときは、本をつかんで動かせます。スマホは長く押してから動かします。長い作品ほど、背が太くなります。</li><li>「ふせんメモ」には、貼った文章がまとまります。「テキストで保存」「ぜんぶコピー」で取り出せます。</li><li>「出典つきコピー」を押すと、“文章”のあとに作家名『題名』よりが付きます。「出典とURL」なら、その箇所を縦書きの画面でひらくURLも付きます。縦書きの画面でも、文章を選ぶと出ます。</li></ul></details>
 <details><summary>⚙ 見た目を変える</summary><ul><li>右上の「見た目」で、配色・書体・地図の下地を選べます。縦書きの画面の設定とは別です。</li></ul></details>
 <h4>知っておいてほしいこと</h4>
 <ul><li>本棚とふせんは、<b>いま使っているブラウザの中だけ</b>に残ります。ブラウザのデータを消すと、なくなります。ときどき、本棚の下の「<b>控えを保存</b>」を押しておくと安心です。別の機械へは「控えを読みこむ」で移せます。</li><li>あらすじ・人物・地名・値段などは、AIが全文を読んでつけたものです。まちがいもあります。</li><li>本文は青空文庫のものです。昔の作品なので、今とはちがう言葉づかいも、そのままのせています。</li></ul>
@@ -48488,31 +48492,37 @@ const sbInfo = w => { return `<b>${esc(w.t)}</b> ${stH(w)}　${esc(w.an)}<br>約
 const segFV = () => `<span class="seg">${[['se', '背表紙'], ['back', '裏表紙'], ['list', 'リスト'], ['memo', 'ふせんメモ']].map(([v, n]) => `<button data-fv="${v}" class="${FV.view === v ? 'on' : ''}">${n}</button>`).join('')}</span>`;
 function bindFV() { $('v-fusen').querySelectorAll('[data-fv]').forEach(b => b.onclick = () => { FV.view = b.dataset.fv; try { localStorage.setItem('bungaku.fusenView', FV.view); } catch (e) { } renderFusen(); }); bindOut(); }
 /* ---------- ふせんメモ：貼ったふせんを集めたもの ---------- */
-const MV = { c: '', sort: 'n', one: false, ed: '' }; try { const o = JSON.parse(localStorage.getItem('bungaku.memoView') || '{}'); if (['n', 'o', 'b'].includes(o.sort)) MV.sort = o.sort; MV.one = !!o.one; } catch (e) { }
-const saveMV = () => { try { localStorage.setItem('bungaku.memoView', JSON.stringify({ sort: MV.sort, one: MV.one })); } catch (e) { } };
+const MV = { c: '', sort: 'n', one: false, ed: '' }; try { const o = JSON.parse(localStorage.getItem('bungaku.memoView') || '{}'); if (['n', 'o', 'b'].includes(o.sort)) MV.sort = o.sort; MV.one = !!o.one; MV.src = !!o.src; MV.url = !!o.url; } catch (e) { }
+const saveMV = () => { try { localStorage.setItem('bungaku.memoView', JSON.stringify({ sort: MV.sort, one: MV.one, src: MV.src, url: MV.url })); } catch (e) { } };
 const stamp = t => { const d = new Date(t), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
 function memoAll() {
   const by = new Map(D.works.map(w => [fid(w), w])), nm = (w, n) => { const a = w ? w.an : n.au || '', t = w ? w.t : n.ti || '', s = serNo(w ? w.st : n.st || '')[1]; return `${a}『${t}${s ? '　' + s : ''}』`; }, o = [];
   NT.forEach(n => { const w = by.get(String(n.id)); o.push({ key: 'n' + n.k, id: String(n.id), w, n, c: n.c, m: n.m || '', t: n.t || 0, q: n.q, name: nm(w, n), p: n.i0 * 1e6 + n.a0 }); }); return o;
 }
 const memoLs = () => { const S = { n: (a, b) => b.t - a.t, o: (a, b) => a.t - b.t, b: (a, b) => a.name.localeCompare(b.name, 'ja') || a.id - b.id || a.p - b.p }; return memoAll().filter(x => !MV.c || x.c === MV.c).sort(S[MV.sort]); };
+/* 出典：作家『題名』より。翻訳は、原作者『題名』（訳者訳）より */
+const citeOf=(au,ti,st,ry,tr)=>{const s=serNo(st||'')[1],T=`『${ti}${s?'　'+s:''}』`,g=a=>(ry||[]).filter(x=>x[0]===a).map(x=>x[1]).join('・'),o=g('原作'),y=g('訳');return tr?(o?`${o}${T}（${au}訳）`:`${au}訳${T}`)+'より':`${au}${T}${y?`（${y}訳）`:''}より`};
+const qH=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return(h%1679616).toString(36)};
+const atURL=(id,s,q)=>(/^https?:$/.test(location.protocol)?new URL('yomu.html',location.href).href:'https://tokyo26-sudo.github.io/bungaku-zukan/yomu.html')+`?id=${+id||id}&at=${s[0]}.${s[1]}-${s[2]}.${s[3]}-${qH(q)}`;
+const memoCiteU = x => memoCite(x) + atURL(x.id, [x.n.i0, x.n.a0, x.n.i1, x.n.a1], x.q);
+const memoCite = x => { const w = x.w, n = x.n || {}; return `“${x.q}”` + citeOf(w ? w.an : n.au || '', w ? w.t : n.ti || '', w ? w.st : n.st || '', w && w.ry, w && w.role === '翻訳者'); };
 /* 日付時刻／“文章”／作家名『題名』／※メモ */
-function memoTx(x, one) { const f = s => one ? s.replace(/\s*\n\s*/g, ' ') : s; return [stamp(x.t), x.q && `“${f(x.q)}”`, x.name, x.m && `※${f(x.m)}`].filter(Boolean).join(one ? '／' : '\n'); }
+function memoTx(x, one) { if (MV.src && x.q) { const t = (MV.url ? memoCiteU : memoCite)(x); return one ? t.replace(/\s*\n\s*/g, ' ') : t; } const f = s => one ? s.replace(/\s*\n\s*/g, ' ') : s; return [stamp(x.t), x.q && `“${f(x.q)}”`, x.name, x.m && `※${f(x.m)}`].filter(Boolean).join(one ? '／' : '\n'); }
 const memoOut = () => memoLs().map(x => memoTx(x, MV.one)).join(MV.one ? '\n' : '\n\n') + '\n';
 function memoURL(x) { if (x.w) return yomuURL(x.w) + (x.n ? '&k=' + encodeURIComponent(x.n.k) : ''); const u = new URLSearchParams({ id: x.id, p: x.n.p || '', t: x.n.ti || '', a: x.n.au || '', k: x.n.k }); return 'yomu.html?' + u; }
 function setMemo(x, o) { if (x.n) { const a = NT.map(n => n.k === x.n.k ? { ...n, ...o } : n); saveNT(a); } else { loadFS(); if (FS[x.id]) { Object.assign(FS[x.id], o); saveFS(); } } }
 function renderMemo() {
   const all = memoAll(), cnt = {}; all.forEach(x => cnt[x.c] = (cnt[x.c] || 0) + 1); if (MV.c && !cnt[MV.c]) MV.c = ''; const ls = memoLs();
   $('v-fusen').innerHTML = `<div class="ahead"><h3>📚 わたしの本棚</h3> <span class="lab">ふせん ${ls.length}まい</span><div class="row"><span class="fcs"><button class="chip ${MV.c ? '' : 'on'}" data-mc="">ぜんぶ ${all.length}</button>${FC.filter(c => cnt[c[0]]).map(([c, n]) => `<button class="chip ${MV.c === c ? 'on' : ''}" data-mc="${c}"><i class="dot c-${c}"></i>${esc(n)}　${cnt[c]}まい</button>`).join('')}</span>${segFV()}<label class="lab">ならべ方 <select id="mmS">${[['n', '新しい順'], ['o', '古い順'], ['b', '本ごと']].map(([v, n]) => `<option value="${v}"${MV.sort === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div></div>
-    <div class="mmb"><button id="mmD" class="pri"${ls.length ? '' : ' disabled'}>📄 テキストで保存</button><button id="mmC"${ls.length ? '' : ' disabled'}>📋 ぜんぶコピー</button><label><input type="checkbox" id="mmO"${MV.one ? ' checked' : ''}> 1まいを1行にまとめる</label><details class="mmn"><summary>ふせんの名前を変える</summary>${FC.map(([c, n]) => `<label><i class="dot c-${c}"></i><input type="text" data-nm maxlength="12" value="${esc(n)}" aria-label="ふせんの名前"></label>`).join('')}</details></div>
-    <div id="fsBody">${ls.length ? ls.map(x => `<article class="mm c-${x.c}" data-mk="${esc(x.key)}"><div class="mmt">${stamp(x.t)}</div>${x.q ? `<blockquote>“${esc(x.q)}”</blockquote>` : ''}<div class="mmw">${esc(x.name)}</div>${MV.ed === x.key ? `<div class="mme"><div>${FC.map(([c, n]) => `<button data-c="${c}" class="fsc c-${c} ${x.c === c ? 'on' : ''}">${esc(n)}</button>`).join('')}</div><textarea aria-label="自分のメモ" placeholder="自分のメモ（なくてもいい）">${esc(x.m)}</textarea><button class="lk" data-do="ok">できた</button></div>` : x.m ? `<div class="mmm">※${esc(x.m)}</div>` : ''}<div class="mmk"><a class="yomu" target="yomu" href="${esc(memoURL(x))}">📖 ${x.n ? 'このページをひらく' : '縦書きで読む'}</a>${MV.ed === x.key ? '' : '<button class="lk" data-do="ed">メモを書く・直す</button>'}<button class="lk" data-do="cp">コピー</button><button class="lk" data-do="rm">はがす</button></div></article>`).join('') : '<div class="hint" style="padding:30px 4px;text-align:left;line-height:2">まだ、ふせんがありません。<br>縦書きの画面で文章をなぞると（スマホは長く押してなぞる）、ふせんを貼るボタンが出ます。<br>貼ったふせんは、ここに集まります。</div>'}</div>
+    <div class="mmb"><button id="mmD" class="pri"${ls.length ? '' : ' disabled'}>📄 テキストで保存</button><button id="mmC"${ls.length ? '' : ' disabled'}>📋 ぜんぶコピー</button><label><input type="checkbox" id="mmO"${MV.one ? ' checked' : ''}> 1まいを1行にまとめる</label><label><input type="checkbox" id="mmR"${MV.src ? ' checked' : ''}> 文章と出典だけにする</label><label${MV.src ? '' : ' hidden'}><input type="checkbox" id="mmU"${MV.url ? ' checked' : ''}> URLもつける</label><details class="mmn"><summary>ふせんの名前を変える</summary>${FC.map(([c, n]) => `<label><i class="dot c-${c}"></i><input type="text" data-nm maxlength="12" value="${esc(n)}" aria-label="ふせんの名前"></label>`).join('')}</details></div>
+    <div id="fsBody">${ls.length ? ls.map(x => `<article class="mm c-${x.c}" data-mk="${esc(x.key)}"><div class="mmt">${stamp(x.t)}</div>${x.q ? `<blockquote>“${esc(x.q)}”</blockquote>` : ''}<div class="mmw">${esc(x.name)}</div>${MV.ed === x.key ? `<div class="mme"><div>${FC.map(([c, n]) => `<button data-c="${c}" class="fsc c-${c} ${x.c === c ? 'on' : ''}">${esc(n)}</button>`).join('')}</div><textarea aria-label="自分のメモ" placeholder="自分のメモ（なくてもいい）">${esc(x.m)}</textarea><button class="lk" data-do="ok">とじる</button></div>` : x.m ? `<div class="mmm">※${esc(x.m)}</div>` : ''}<div class="mmk"><a class="yomu" target="yomu" href="${esc(memoURL(x))}">📖 ${x.n ? 'このページをひらく' : '縦書きで読む'}</a>${MV.ed === x.key ? '' : '<button class="lk" data-do="ed">メモを書く・直す</button>'}<button class="lk" data-do="ci">出典つきコピー</button><button class="lk" data-do="cu">出典とURL</button><button class="lk" data-do="cp">メモごとコピー</button><button class="lk" data-do="rm">はがす</button></div></article>`).join('') : '<div class="hint" style="padding:30px 4px;text-align:left;line-height:2">まだ、ふせんがありません。<br>縦書きの画面で文章をなぞると（スマホは長く押してなぞる）、ふせんを貼るボタンが出ます。<br>貼ったふせんは、ここに集まります。</div>'}</div>
     ${fsFoot()}`;
-  const V = $('v-fusen'); V.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { MV.c = b.dataset.mc; renderMemo(); }); bindFV(); $('mmS').onchange = () => { MV.sort = $('mmS').value; saveMV(); renderMemo(); }; $('mmO').onchange = () => { MV.one = $('mmO').checked; saveMV(); };
+  const V = $('v-fusen'); V.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { MV.c = b.dataset.mc; renderMemo(); }); bindFV(); $('mmS').onchange = () => { MV.sort = $('mmS').value; saveMV(); renderMemo(); }; $('mmR').onchange = () => { MV.src = $('mmR').checked; $('mmU').parentElement.hidden = !MV.src; saveMV(); }; $('mmU').onchange = () => { MV.url = $('mmU').checked; saveMV(); }; $('mmO').onchange = () => { MV.one = $('mmO').checked; saveMV(); };
   $('mmD').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + memoOut()], { type: 'text/plain;charset=utf-8' })); a.download = `bungaku_fusen_${stamp(Date.now()).slice(0, 10).replace(/-/g, '')}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
   const cp = async t => { try { await navigator.clipboard.writeText(t); toast('コピーしました'); } catch (e) { toast('コピーできませんでした。「テキストで保存」を使ってください'); } }; $('mmC').onclick = () => cp(memoOut());
   V.querySelectorAll('[data-nm]').forEach(i => i.oninput = () => { try { localStorage.setItem(NMK, JSON.stringify([...V.querySelectorAll('[data-nm]')].map(x => x.value.trim()))); } catch (e) { } loadNM(); V.querySelectorAll('[data-mc]').forEach(b => { const c = FC.find(z => z[0] === b.dataset.mc); if (c) b.lastChild.textContent = `${c[1]}　${cnt[c[0]]}まい`; }); });
   $('fsBody').onclick = e => { const a = e.target.closest('.mm'), b = e.target.closest('button'); if (!a || !b) return; const x = ls.find(z => z.key === a.dataset.mk), d = b.dataset.do;
-    if (b.dataset.c) { const tx = a.querySelector('textarea').value.trim(); setMemo(x, { c: b.dataset.c, m: tx }); if (MV.c) MV.c = ''; renderMemo(); } else if (d === 'ed') { MV.ed = x.key; renderMemo(); const t = $('fsBody').querySelector('textarea'); if (t) t.focus(); } else if (d === 'ok') { MV.ed = ''; renderMemo(); } else if (d === 'cp') cp(memoTx(x, MV.one) + '\n');
+    if (b.dataset.c) { const tx = a.querySelector('textarea').value.trim(); setMemo(x, { c: b.dataset.c, m: tx }); if (MV.c) MV.c = ''; renderMemo(); } else if (d === 'ed') { MV.ed = x.key; renderMemo(); const t = $('fsBody').querySelector('textarea'); if (t) t.focus(); } else if (d === 'ok') { MV.ed = ''; renderMemo(); } else if (d === 'ci') cp(memoCite(x)); else if (d === 'cu') cp(memoCiteU(x)); else if (d === 'cp') cp(memoTx(x, MV.one) + '\n');
     else if (d === 'rm') { MV.ed = ''; if (x.n) { saveNT(NT.filter(n => n.k !== x.n.k)); toast('ふせんをはがしました', 'もどす', () => { saveNT([...NT, x.n]); if (curView === 'fusen') renderFusen(); }); } else { loadFS(); const o = FS[x.id]; delete FS[x.id]; saveFS(); toast('ふせんをはがしました', 'もどす', () => { loadFS(); FS[x.id] = o; saveFS(); if (curView === 'fusen') renderFusen(); }); } renderMemo(); } };
   $('fsBody').oninput = e => { if (!e.target.matches('textarea')) return; const x = ls.find(z => z.key === e.target.closest('.mm').dataset.mk); setMemo(x, { m: e.target.value.trim() }); x.m = e.target.value.trim(); };
   $('fsBody').onmouseover = $('fsBody').onfocusin = null;
@@ -48540,18 +48550,20 @@ function bindOut() {
   $('fsOut').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ format: 'bungaku-fusen', version: 1, fusen: FS, order: FORD, notes: NT, names: FC.map(c => c[1]) }, null, 1)], { type: 'application/json' })); a.download = 'bungaku-fusen.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
   $('fsIn').onchange = async () => { let msg; try { const o = JSON.parse(await $('fsIn').files[0].text()); if (o.format !== 'bungaku-fusen' || typeof o.fusen !== 'object') throw 0; let n = 0; loadFS(); for (const [i, f] of Object.entries(o.fusen)) if (/^\d+$/.test(i) && f && FC.some(c => c[0] === f.c)) { FS[i] = { c: f.c, m: String(f.m || '').slice(0, 500), t: +f.t || Date.now() }; n++; } saveFS(); if (Array.isArray(o.notes)) { const ok = o.notes.filter(x => x && /^[a-z0-9]{4,30}$/.test(x.k) && /^\d+$/.test(x.id) && typeof x.q === 'string' && x.q && FC.some(c => c[0] === x.c)).map(x => ({ k: x.k, id: x.id, i0: +x.i0 || 0, a0: +x.a0 || 0, i1: +x.i1 || 0, a1: +x.a1 || 0, q: x.q.slice(0, 20000), c: x.c, m: String(x.m || '').slice(0, 5000), t: +x.t || Date.now(), ti: String(x.ti || ''), st: String(x.st || ''), au: String(x.au || ''), p: String(x.p || '') })), s = new Set(ok.map(x => x.k)); saveNT([...NT.filter(x => !s.has(x.k)), ...ok]); n += ok.length; } if (Array.isArray(o.names)) { try { localStorage.setItem(NMK, JSON.stringify(o.names.slice(0, 3).map(x => String(x || '').slice(0, 12)))); } catch (x) { } loadNM(); } if (Array.isArray(o.order) && o.order.length) { const a = o.order.map(String).filter(x => /^\d+$/.test(x)), s = new Set(a); FORD = a.concat(FORD.filter(x => !s.has(x))); try { localStorage.setItem(FOK, JSON.stringify(FORD)); } catch (x) { } } msg = n + ' まい読みこみました'; } catch (x) { msg = 'このファイルは、ふせんの控えではないみたいです'; } renderFusen(); $('fsMsg').textContent = msg; };
 }
+let PFM = null, PFO = '';   // たたんである「県のほかの作品」
 function selectJp(kind, key) {
   selJp = [kind, key];
   let h;
   if (kind === 'city') {
-    const c = CODE[key] || {}, m = AGG.city.get(key), po = AGG.prefOnly.get(key.slice(0, 2));
+    const c = CODE[key] || {}, m = AGG.city.get(key), po = new Map([...(AGG.pref.get(key.slice(0, 2)) || [])].filter(([id]) => !(m && m.has(id))));
     h = backH() + `<h3>${esc(c.name)}</h3><div class="meta">${esc(c.pref)}・${m ? m.size : 0} 作品</div>` + workList(m, noneMsg('この市区町村'));
-    if (po && po.size) h += `<div class="sec">${esc(c.pref)}全体（県名・旧国名などで出てくる作品） ${po.size}</div>` + workList(po, '');
+    if (po.size) { PFM = po; h += `<details class="pfd"${PFO === key.slice(0, 2) ? ' open' : ''}><summary><b>${esc(c.pref)}の、ほかの作品</b>　${po.size.toLocaleString()}<br><small>県内のほかの土地や、県名・旧国名が出てくる作品</small></summary><div data-pf="${key.slice(0, 2)}">${PFO === key.slice(0, 2) ? workList(po, '') : ''}</div></details>`; }
   } else {
     const m = AGG.pref.get(key);
     h = backH() + `<h3>${esc(PREFNAME[key])}</h3><div class="meta">${m ? m.size : 0} 作品（県内の市区町村・県名・旧国名をまとめて）</div>` + workList(m, '今の条件では見つかりませんでした。');
   }
   $('panelJp').innerHTML = h; bindWk($('panelJp')); bindBack('panelJp', false);
+  const pf = $('panelJp').querySelector('.pfd'); if (pf) pf.ontoggle = () => { const b = pf.lastElementChild; PFO = pf.open ? b.dataset.pf : ''; if (pf.open && !b.firstChild) { b.innerHTML = workList(PFM, ''); bindWk(b); } };
 }
 
 /* ---------- 世界地図 ---------- */
@@ -48722,7 +48734,9 @@ function renderNenpyo() {
   const cell = (k, c) => {
     const n = W[k].length, l = Object.entries(C[k]).filter(([z]) => D.zukan[z].cat === c).map(([z, m]) => { const p = (m + .3) / (n + 1), q = (tot[z] - m + .3) / (N - n + 1); return [z, m, m / n, NZ.sort === 'n' ? m : m * Math.log2(p / q)]; }).filter(x => x[3] > 0 && (x[1] > 1 || n < 60)).sort((a, b) => b[3] - a[3]).slice(0, c === '衣' || cats.length < 3 ? 14 : 9);
     return l.map(([z, m, r]) => `<button data-z="${esc(z)}" data-e="${esc(k)}" class="${selZ === z && selE === k ? 'on' : ''}" style="font-size:${(12.5 + Math.min(13, Math.sqrt(r) * 26)).toFixed(1)}px" title="${esc(k)}の話 ${n} 作品のうち ${m} 作品">${esc(D.zukan[z].name)}</button>`).join('') || '<span class="lab">—</span>'; };
-  $('zGrid').innerHTML = es.length ? `<div class="nen"><table><thead><tr><th></th>${es.map(k => `<th>${esc(k.replace('（戦前・戦中）', '<br>戦前・戦中').replace('（戦後）', '<br>戦後')).replace('&lt;br&gt;', '<br>')}<small>${W[k].length} 作品</small></th>`).join('')}</tr></thead><tbody>${cats.map(c => `<tr><th>${CAT_I[c]}<br>${CAT_LABEL[c]}</th>${es.map(k => `<td>${cell(k, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<div class="hint">この条件では、くらべられるほど作品がありません。${NZ.same ? '「その時代に書かれた作品だけ」を外してみてください。' : ''}</div>`;
+  // 中身の多い柱を広くする
+  const cw = c => Math.max(1, Math.min(2.4, Math.max(...es.map(k => Object.keys(C[k]).filter(z => D.zukan[z].cat === c).length ? cell(k, c).split('<button').length - 1 : 0)) / 5.5)), cs = cats.reduce((n, c) => n + cw(c), 0), big = innerWidth > 820, wid = c => big ? Math.round(cw(c) / cs * 88) + '%' : Math.round(cw(c) * 105) + 'px';
+  $('zGrid').innerHTML = es.length ? `<div class="nen"><table style="min-width:${(innerWidth > 820 ? 92 + cats.length * 138 : Math.round(64 + cs * 105))}px"><thead><tr><th></th>${cats.map(c => `<th style="width:${wid(c)}">${CAT_I[c]} ${CAT_LABEL[c]}</th>`).join('')}</tr></thead><tbody>${es.map(k => `<tr><th>${esc(k.replace('（戦前・戦中）', '<br>戦前・戦中').replace('（戦後）', '<br>戦後')).replace('&lt;br&gt;', '<br>')}<small>${W[k].length} 作品</small></th>${cats.map(c => `<td>${cell(k, c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<div class="hint">この条件では、くらべられるほど作品がありません。${NZ.same ? '「その時代に書かれた作品だけ」を外してみてください。' : ''}</div>`;
   $('zGrid').querySelectorAll('[data-z]').forEach(b => b.onclick = () => { selE = b.dataset.e; $('v-zukan').classList.remove('wide'); selectZukan(b.dataset.z); $('zGrid').querySelectorAll('[data-z]').forEach(x => x.classList.toggle('on', x === b)); if (innerWidth <= 820) $('panelZukan').scrollIntoView({ behavior: 'smooth' }); });
 }
 function selectZukan(k) {
@@ -49301,6 +49315,19 @@ document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (
 
 /* ---------- タブ ---------- */
 let curView = 'jp';
+/* ---------- 地図（図鑑）と作品の柱のあいだのバー ---------- */
+{ const PW = 'bungaku.pw', R = document.documentElement; let pw = 0, dr = null, q = 0; try { pw = +localStorage.getItem(PW) || 0; } catch (e) { }
+  const auto = () => Math.round(Math.max(360, Math.min(620, innerWidth * .36))), fit = v => Math.round(Math.max(280, Math.min($('mainv').clientWidth - 240, v)));
+  const set = v => { R.style.setProperty('--pw', fit(v || auto()) + 'px'); cancelAnimationFrame(q); q = requestAnimationFrame(() => { if (mapJp && curView === 'jp') mapJp.invalidateSize({ pan: false }); if (curView === 'world' && mapW) mapW.invalidateSize({ pan: false }); }); };
+  const done = () => { try { pw ? localStorage.setItem(PW, pw) : localStorage.removeItem(PW); } catch (e) { } if (curView === 'zukan' && zBig === '文豪') renderBungo(); };
+  document.querySelectorAll('.spl').forEach(s => {
+    s.onpointerdown = e => { if (e.button) return; e.preventDefault(); s.setPointerCapture(e.pointerId); const p = s.nextElementSibling; dr = { x: e.clientX, w: p.offsetWidth, m: 0 }; s.classList.add('on'); document.body.classList.add('spld'); };
+    s.onpointermove = e => { if (!dr) return; if (Math.abs(e.clientX - dr.x) > 2) dr.m = 1; if (dr.m) { pw = fit(dr.w + dr.x - e.clientX); set(pw); } };
+    s.onpointerup = s.onpointercancel = () => { if (!dr) return; const m = dr.m; dr = null; s.classList.remove('on'); document.body.classList.remove('spld'); if (m) done(); };
+    s.ondblclick = () => { pw = 0; set(0); done(); };
+    s.onkeydown = e => { const d = { ArrowLeft: 30, ArrowRight: -30 }[e.key]; if (!d) return; e.preventDefault(); pw = fit(s.nextElementSibling.offsetWidth + d); set(pw); done(); };
+  });
+  set(pw); addEventListener('resize', () => set(pw)); new ResizeObserver(() => { if (!dr) set(pw); }).observe($('mainv')); }
 function fitH() { const h = document.querySelector('header').offsetHeight + $('tabs').offsetHeight; if (h) document.documentElement.style.setProperty('--hd', h + 'px'); if (mapJp && curView === 'jp') mapJp.invalidateSize(); if (mapW && curView === 'world') mapW.invalidateSize(); }
 addEventListener('resize', fitH); { let t, w0 = innerWidth; addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(t); t = setTimeout(() => { if (D && curView === 'zukan' && zBig === '文豪') renderBungo(); }, 300); }); }
 function showView(v) {
