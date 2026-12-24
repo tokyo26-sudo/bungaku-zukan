@@ -92,6 +92,13 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.flash{animation:none}}
 .msg{direction:ltr;margin:auto;color:var(--sub);font-size:16px;text-align:center;line-height:1.8;padding:20px}
 .msg b{color:var(--ink)}
+#bmn{display:contents}#bMenu,#bHx,#bmk,.wl{display:none}#bBack{order:-3}#bWorks{order:-2}#hT{order:-1}
+@media (max-width:820px),(max-height:520px){.bar.bar{position:relative;z-index:9;flex-wrap:nowrap;overflow:visible;gap:8px;padding:5px 8px;touch-action:none}.bar.bar h1{flex:1;max-width:none;font-size:15px;margin:0}.bar h1 small{font-size:11px;margin-left:6px}.bar .stat{display:none}.bar.bar>button{min-height:36px;padding:3px 9px;font-size:13px;flex:none}#bMenu{display:inline-flex;order:5;gap:5px}.wl{display:inline}#bMenu i{font-style:normal;font-size:18px;line-height:1}
+#bmk{position:fixed;inset:0;z-index:8;background:#0006}.mo~#bmk{display:block}
+.bar.bar #bmn{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 60px);max-height:calc(100dvh - 60px);overflow:auto;display:grid;gap:12px;padding:12px 12px 16px;background:var(--bar);border-top:1px solid color-mix(in srgb,var(--barink) 25%,transparent);border-radius:0 0 14px 14px;box-shadow:0 12px 26px #0007;transition:translate .2s ease-out,visibility .2s,opacity .2s;translate:0 -14px;visibility:hidden;opacity:0}.bar.mo #bmn{translate:0 0;visibility:visible;opacity:1}
+.bar.bar #bmn .grp{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bar.bar #bmn .gq{display:flex;order:-1;flex-wrap:nowrap}.bar.bar #bmn #q{flex:1!important;width:auto!important;min-height:44px;font-size:16px}.bar.bar #bmn :is(button,a.b){min-height:46px;font-size:15px;padding:6px 12px;border-radius:9px}.bar.bar #bmn .gq button{min-width:46px;justify-content:center}.bar.bar #bmn #aCard .cx{display:inline}
+.bar:not(.mo):has(#hitN:not(:empty)) #bmn{position:fixed;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;right:auto;width:max-content;translate:-50% 0;visibility:visible;opacity:1;padding:6px 8px;border:0;border-radius:99px;overflow:visible}.bar:not(.mo):has(#hitN:not(:empty)) #bmn>*:not(.gq),.bar:not(.mo) #bmn #q{display:none!important}.bar:not(.mo) #bmn #bHx{display:inline-flex}.bar:not(.mo) #bmn .gq button{border-radius:99px!important}}
+@media (max-width:820px) and (prefers-reduced-motion:reduce){.bar.bar #bmn{transition:none}}
 #prog{height:3px;background:var(--rule)}#prog i{display:block;height:100%;background:var(--shu);width:0;margin-left:auto}
 #meas{position:fixed;left:-30000px;top:0;visibility:hidden}
 .side{position:fixed;top:0;left:0;bottom:0;width:min(400px,100vw);background:var(--paper);color:var(--ink);border-right:2px solid var(--ink);box-shadow:6px 0 24px rgba(0,0,0,.25);transform:translateX(-105%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
@@ -176,15 +183,17 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 </style>
 </head>
 <body>
-<header class="bar">
+<header class="bar" id="bar">
   <button id="bBack" title="文学ずかんの、もとの画面にもどる">← 文学ずかんへ</button>
-  <button id="bWorks" title="ほかの作品をえらぶ">📋 作品</button>
   <h1 id="hT">よむ<small>文学ずかん 縦書きビューワー</small></h1>
-  <div class="grp">
+  <div id="bmn">
+  <button id="bWorks" title="ほかの作品をえらぶ">📋 作品<span class="wl">をえらぶ</span></button>
+  <div class="grp gq">
     <input type="search" id="q" placeholder="🔍 本文の語をさがす" aria-label="本文の語をさがす" enterkeyhint="search">
     <button id="bPrev" title="前の箇所" disabled>前</button>
     <span class="n" id="hitN"></span>
     <button id="bNext" title="次の箇所" disabled>次</button>
+    <button id="bHx" aria-label="さがすのをやめる">✕</button>
   </div>
   <div class="grp">
     <button id="bPlaces" title="あらすじ・地名・物の値段" disabled>👀 この作品について</button>
@@ -194,8 +203,11 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
     <button id="bSet" title="表示・文字・色">⚙️ 設定</button>
     <a class="b" id="aCard" href="#" target="_blank" rel="noopener"  title="青空文庫の図書カード" hidden>📇<span class="cx"> 図書カード</span></a>
   </div>
+  </div>
   <span class="stat" id="stat"></span>
+  <button id="bMenu" aria-expanded="false" aria-controls="bmn" aria-label="メニュー"><i>☰</i>メニュー</button>
 </header>
+<div id="bmk"></div>
 <div id="prog"><i></i></div>
 <div id="wrap"><main id="book" class="scroll" tabindex="0" aria-label="本文"><div class="msg">読みこみ中…</div></main><div id="busy" hidden></div></div>
 <div id="meas"></div>
@@ -335,6 +347,13 @@ $('#bSet').onclick=()=>openP('pSet');
 $('#bPlaces').onclick=()=>{renderPlaces();openP('pPlaces')};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
 /* 文学ずかんへ帰る。もとのタブがあれば、そのタブを前に出して、このタブは閉じる。なければ、さいごに見ていた画面をひらく */
+/* スマホ：上のボタンは ☰ の引き出しに。押すか、上の帯を下へ引くと出る */
+const mOpen=o=>{const b=$('#bar');b.classList.toggle('mo',o);$('#bMenu').setAttribute('aria-expanded',o);$('#bMenu').innerHTML=o?'<i>✕</i>とじる':'<i>☰</i>メニュー'};
+$('#bMenu').onclick=()=>mOpen(!$('#bar').classList.contains('mo'));$('#bmk').onclick=()=>mOpen(false);
+$('#bmn').addEventListener('click',e=>{if(e.target.closest('button,a')&&!e.target.closest('#bFs'))mOpen(false)});
+$('#bHx').onclick=()=>{$('#q').value='';if(W&&W.doc)search('',0)};$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){mOpen(false);$('#q').blur()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bar').classList.contains('mo')){mOpen(false);$('#bMenu').focus()}});
+{let y=null;const b=$('#bar');b.addEventListener('touchstart',e=>{y=e.target.closest('#bmn')?null:e.touches[0].clientY},{passive:true});b.addEventListener('touchmove',e=>{if(y===null)return;const d=e.touches[0].clientY-y;if(d>22){mOpen(true);y=null}else if(d<-22){mOpen(false);y=null}},{passive:true})}
 $('#bBack').onclick=()=>{
   const home=()=>{location.href='index.html#tsuzuki'};
   let op=null,ok=0;try{op=window.opener&&!window.opener.closed?window.opener:null}catch(e){}
@@ -547,7 +566,7 @@ async function load(id,q,n,info){
   info=info||{};
   let it=IDX[id];
   const path=info.p||(P.get('p')&&String(+P.get('id'))===id?P.get('p').replace(/^\/+|\.\./g,''):'')||(it&&it[2]);
-  if(!path){book.innerHTML='<div class="msg">この作品の本文の場所がわかりません。<br>左上の「作品」からえらんでください。</div>';$('#stat').textContent='';return}
+  if(!path){book.innerHTML='<div class="msg">この作品の本文の場所がわかりません。<br>上の「作品をえらぶ」からえらんでください。<br>（スマホでは ☰ メニューの中）</div>';$('#stat').textContent='';return}
   W={id,title:info.t||P.get('t')||(it&&it[0])||'',sub:info.st||(it&&it[3])||'',author:info.a||P.get('a')||(it&&it[1])||'',path,doc:null};
   $('#hT').innerHTML=`${esc(W.title)}${W.sub?'<small>'+stH(W.sub)+'</small>':''}<small class="au">${esc(W.author)}</small>`;
   document.title=`${W.title}${W.sub?' '+stT(W.sub):''}（${W.author}）― よむ`;
