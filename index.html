@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <title>文学ずかん</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f8f'/%3E%3Cg transform='translate(6 6.5) scale(1.3)'%3E%3Cpath d='M3 9Q12 5 20 11Q28 5 37 9V33Q28 29 20 35Q12 29 3 33Z' fill='%23fff'/%3E%3Cpath d='M20 12V33' stroke='%232f6f8f' stroke-width='2'/%3E%3Cpath d='M28.5 12.2a5 5 0 0 1 5 5c0 3.6-5 8.6-5 8.6s-5-5-5-8.6a5 5 0 0 1 5-5z' fill='%23d2553a'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png">
@@ -69,11 +69,12 @@ nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
 .panel .meta{color:var(--sub);font-size:12px;margin-bottom:8px}
 .panel .hint{color:var(--sub);font-size:13px;padding:20px 4px}
 .wk{padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer}
-.wk:hover{background:var(--acc2)}
+@media (hover:hover){.wk:hover{background:var(--acc2)}}
 .wk b{font-weight:600}
 .wk .au{color:var(--sub);font-size:12px;margin-left:6px}
 .wk .cnt{float:right;color:var(--acc);font-variant-numeric:tabular-nums;font-size:12px}
-.wk .words{font-size:12px;color:var(--sub)}
+.tfds{margin:5px 0 3px;line-height:2.15;cursor:default}.tfd{font:inherit;font-size:13px;line-height:1.35;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:99px;padding:3px 10px;margin:0 6px 0 0;cursor:pointer;max-width:100%;vertical-align:middle}.tfd i{font-style:normal;font-size:11px;opacity:.75;margin-left:5px}.tfd.on{background:var(--acc);color:var(--card);font-weight:600}.tfd.po{border-color:var(--line);color:var(--sub)}@media (hover:hover){.tfd:not(.on):hover{background:var(--acc2)}.wk:has(.tfds:hover,.kw:hover){background:none}}@media (max-width:820px){.tfd{font-size:14px;padding:5px 12px;margin-right:7px}.tfds{line-height:2.55}}
+.wk .kw{margin:6px 0 8px;padding:8px 12px;clear:both;border-left:0;border-radius:9px;cursor:default}.wk .kw .kwhead{font-size:13px}.wk .kw a.kl{font-size:14px;line-height:1.65;padding:8px 6px}.wk .kw b{font-weight:600;color:var(--ink)}
 .sec{margin-top:14px;font-size:12px;color:var(--sub);font-weight:600;border-top:1px dashed var(--line);padding-top:8px}
 .ctrl{position:absolute;top:10px;right:10px;z-index:500;display:flex;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .ctrl button{font:inherit;font-size:12px;border:none;background:none;color:var(--ink);padding:5px 10px;cursor:pointer}
@@ -233,7 +234,7 @@ a.ctx,table.kane a.ctx{display:block;color:var(--sub);font-size:12px;text-decora
 #rd.short>.shT{position:absolute;top:env(safe-area-inset-top);left:0;right:0;justify-content:space-between;align-items:center;padding:6px 6px 0 16px;color:#fff;font-size:14px;text-shadow:0 1px 3px #0008;pointer-events:none}#rd.short .shT button{pointer-events:auto;color:#fff;border:0;font-size:22px;width:48px;height:48px;padding:0}
 #rd.short>.shK{position:absolute;left:0;right:0;bottom:0;height:calc(5px + env(safe-area-inset-bottom));background:#ffffff3b;pointer-events:none}#rd.short>.shK[hidden]{display:none}#shB{display:block;width:100%;height:5px;background:#fff;transform-origin:0 50%;transform:scaleX(0)}#rd.wait #shB,#rd.hold #shB,body:has(#modal.on) #shB{animation-play-state:paused!important}
 .shh{position:absolute;left:0;right:0;bottom:calc(11px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#ffffffc9;pointer-events:none}#shF{position:absolute;left:50%;top:42%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;background:#000a;color:#fff;font-size:34px;place-items:center;opacity:0;pointer-events:none}
-.hrt{position:fixed;z-index:3400;width:0;height:0;pointer-events:none}.hrt svg{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;overflow:visible;fill:#ff3f64;filter:drop-shadow(0 2px 5px #0005)}#rd.short .shi h3 :is(i,b,em,.no,.sn){background:#ffffff33!important;border-color:transparent!important}@media (min-width:821px),(max-height:520px){#rd.short .shs{--cw:min(500px,60vh);background:radial-gradient(90% 90% at 50% 45%,color-mix(in srgb,var(--c) 50%,#000),color-mix(in srgb,var(--c) 20%,#050507))}.shs::before{content:"";position:absolute;top:10px;bottom:16px;left:calc(50% - var(--cw)/2);width:var(--cw);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 42%,#000));box-shadow:0 12px 50px #0009}
+.hrt{position:fixed;z-index:3400;width:0;height:0;pointer-events:none}.hrt svg{position:absolute;left:-60px;top:-60px;width:120px;height:120px;transform-origin:50% 50%;fill:#ff3f64;will-change:transform,opacity}#rd.short .shi h3 :is(i,b,em,.no,.sn){background:#ffffff33!important;border-color:transparent!important}@media (min-width:821px),(max-height:520px){#rd.short .shs{--cw:min(500px,60vh);background:radial-gradient(90% 90% at 50% 45%,color-mix(in srgb,var(--c) 50%,#000),color-mix(in srgb,var(--c) 20%,#050507))}.shs::before{content:"";position:absolute;top:10px;bottom:16px;left:calc(50% - var(--cw)/2);width:var(--cw);border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 42%,#000));box-shadow:0 12px 50px #0009}
 #rd.short .shs .rb{top:30px;width:min(calc(var(--cw) - 36px),calc((100vh - 270px)*.84))}.shi{left:calc(50% - var(--cw)/2 + 24px);right:auto;width:calc(var(--cw) - 48px);bottom:42px}.shr{right:auto;left:calc(50% + var(--cw)/2 + 18px);bottom:34px;gap:14px}#rd.short .shr button{width:74px;font-size:12px;cursor:pointer}.shr i{width:54px;height:54px;font-size:24px;background:#ffffff26}#rd.short .shr button:hover i{background:#ffffff45}#rd.short .shr .hav i{background:#fff}.shh{bottom:21px}
 #rd.short>.shT{padding:10px 14px 0 20px}#rd.short .shT button:hover{background:#fff2;border-radius:50%}#rd.short>.shV{position:absolute;right:28px;top:50%;transform:translateY(-50%);flex-direction:column;gap:14px}#rd.short .shV button{width:54px;height:54px;border-radius:50%;border:0;background:#ffffff26;color:#fff;font-size:22px;line-height:1;padding:0}#rd.short .shV button:hover{background:#ffffff45}#rd.short .shV button:disabled{opacity:.3}
 #rd.short :is(.shi a,.shr button,.shV button,.shT button):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}}@media (min-width:821px) and (max-width:900px) and (min-height:521px){#rd.short .shs{--cw:min(460px,56vh)}}
@@ -241,7 +242,7 @@ a.ctx,table.kane a.ctx{display:block;color:var(--sub);font-size:12px;text-decora
 @media (min-width:1160px) and (min-height:521px){#rd.short .shs{--w:min(470px,calc((100vh - 84px)*.84),calc(100vw - 640px));--ch:calc(var(--w)*.5955 + 26px);--cw:calc(var(--w) + 40px)}#rd.short .shs .rb{width:var(--w);top:calc(50% - var(--w)*.5955 - 27px)}.shi{left:auto;right:calc(50% + var(--cw)/2 + 30px);width:min(330px,calc(50vw - var(--cw)/2 - 58px));bottom:calc(50% - var(--ch) + 14px)}.shs::before{top:calc(50% - var(--ch) - 3px);bottom:calc(50% - var(--ch) + 3px)}.shr{bottom:calc(50% - var(--ch) + 8px)}.shi h3{font-size:27px;-webkit-line-clamp:5}.shi p{font-size:15px;margin-bottom:12px}.shm{margin-bottom:18px}.shh{left:20px;right:auto;bottom:auto;top:46px;text-align:left}}
 @media (max-height:520px){#rd.short .shs{--cw:min(94vw,720px)}#rd.short .shs .rb{top:24px;left:calc(50% - var(--cw)/2 + 18px);transform:none;width:calc((100vh - 62px)*.84);width:calc((100dvh - 62px)*.84)}.shi{left:calc(50% - var(--cw)/2 + 40px + (100vh - 62px)*.84);width:auto;right:calc(50% - var(--cw)/2 + 84px);bottom:32px}.shr{left:auto;right:calc(50% - var(--cw)/2 + 10px);bottom:26px;gap:8px}#rd.short .shr button{width:60px;font-size:0}.shr i{width:46px;height:46px;margin:0}.shm{display:none}.shh{display:none}#rd.short>.shV{display:none}}
 @media (max-width:820px) and (min-height:521px){#rd.short>.shV{display:none}}
-#rd.short>#shF{display:grid}#shF svg{width:46px;height:46px;fill:#fff;display:block}.shr i svg{width:24px;height:24px;fill:#fff;display:block}@media (min-width:821px){.shr i svg{width:28px;height:28px}}
+@media (max-width:820px) and (min-height:521px){#rd.short .shr button>span,#rd.short .shr button{text-shadow:none}.shr .lb{display:inline-block;background:#000000a8;border-radius:99px;padding:1px 6px;white-space:nowrap}}@media (max-width:820px) and (max-height:740px){.shr .lb{display:none}}#rd.short>#shF{display:grid}#shF svg{width:46px;height:46px;fill:#fff;display:block}.shr i svg{width:24px;height:24px;fill:#fff;display:block}@media (min-width:821px){.shr i svg{width:28px;height:28px}}
 #rd.au #shB{animation-play-state:paused!important}.kf{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--c);border:2px solid #ffffffd9;box-sizing:border-box;color:#fff;font:700 16px/1 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif}.kf img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .shi p{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}#rd.short .sha{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#fff;padding:5px 4px 5px 0;font-size:16px;text-align:left;border-radius:99px}.sha b{font-weight:700}.sha em{font:400 24px/1 system-ui;margin-top:-3px;opacity:.85}@media (hover:hover){#rd.short .sha:hover b{text-decoration:underline;text-underline-offset:4px}}
 #rd.short .shT #shN{flex:1}#rd.short .shT #shO{font-size:13px;width:auto;height:auto;padding:7px 13px;border-radius:99px;background:#ffffff2e;margin-right:4px}#rd.short .shT #shO[hidden]{display:none}
@@ -343,7 +344,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.62</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.64</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎲 ショートあらすじ</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px">❓ 使いかた</button>
@@ -47497,7 +47498,7 @@ Vailima 島	Vailima|しま
 <h4>読むまでの流れ</h4>
 <ol><li>作品の名前を押すと、あらすじや登場人物が出ます。結末は、押すまで出ません。</li><li>「<b>縦書きで読む</b>」を押すと、本文が別のタブでひらきます。</li><li>気に入ったら「<b>📚 本棚へ</b>」を押します。もう一度押すと、本棚から出します。</li></ol>
 <h4>くわしく</h4>
-<details><summary>🔍 さがす・しぼる</summary><ul><li>左上の「さがす・しぼる」で、作家・時代・季節・方言・長さなどを組み合わせられます。</li><li>しぼった結果は、地図・図鑑・作品さがし・ショートあらすじのどれにも効きます。</li><li>作品が少ないと感じたら、「ぜんぶ もとにもどす」を押してください。</li></ul></details>
+<details><summary>🔍 さがす・しぼる</summary><ul><li>左上の「さがす・しぼる」で、作家・時代・季節・方言・長さなどを組み合わせられます。</li><li>しぼった結果は、地図・図鑑・作品さがし・ショートあらすじのどれにも効きます。</li><li>作品が少ないと感じたら、「ぜんぶ もとにもどす」を押してください。</li><li>作品の下にならぶ地名の札を押すと、その前後の文が出ます。文を押すと、縦書きのその場所がひらきます。</li></ul></details>
 <details><summary>🌏 世界地図と📖 図鑑</summary><ul><li>世界地図は、国か丸い点（都市）を押します。</li><li>図鑑は、動物・植物・妖怪・有名人などの札です。札を押すと、それが出てくる作品が並びます。</li><li>札を押すと、言海などの昔の辞書にある言葉なら、辞書へ行くボタンが出ます。</li><li>図鑑の上の段には「物の値段」「時代でくらべる」「文豪、文豪を語る」もあります。「文豪、文豪を語る」は、時代で分けたり、ひとりの年表で見たりできます。</li></ul></details>
 <details><summary>🎲 ショートあらすじ</summary><ul><li>文庫本の裏表紙のように、あらすじだけを次々に読めます。15秒たつと、自動でつぎの本に変わります。</li><li>スマホは、上にすべらせるとつぎの本、下でまえの本。パソコンは、マウスのホイール、↑↓キー、右の矢印でめくれます。</li><li>1回押すと止まり、もう1回でつづきます。2回つづけて押すと、本棚に入ります。</li><li>「どんな話？」と「ひと場面」で、のせる文を変えられます。</li><li>作者の名前を押すと、その人の裏表紙がならびます。1冊押すと、そこからはその人の作品だけが流れます。</li><li>裏表紙の下の赤い線は、どこまで見たかのしるしです。最後まで見た本は、灰色になって「見た」と出ます。</li><li><button id="tkMi">見た印をぜんぶ消す</button></li></ul></details>
 <details id="yomikata"><summary>📖 縦書きで読む画面</summary><ul><li>「設定」で、巻物とページ、文字の大きさ、行間、書体、配色、ふりがなを変えられます。</li><li>上の欄にことばを入れると、本文の中をさがせます。</li><li>「この作品について」で、あらすじや出てくる地名が見られます。地名を押すと、その場所へ飛びます。</li></ul></details>
@@ -48451,9 +48452,20 @@ const WLS = { v: 'n' }; try { WLS.v = localStorage.getItem('bungaku.narabi') || 
 const WLO = [['n', 'よく出る順'], ['s', '短い順'], ['l', '長い順'], ['y', '古い順'], ['k', '50音順']];
 const wlCmp = v => ({ n: (a, b) => b.n - a.n || byYomi(a.w, b.w), s: (a, b) => a.w.ch - b.w.ch, l: (a, b) => b.w.ch - a.w.ch, y: (a, b) => byYear(a.w, b.w), k: (a, b) => byYomi(a.w, b.w) }[v] || ((a, b) => b.n - a.n));
 let WLM = [];
+/* 地名（図鑑の言葉）の札：3回以上を多い順に5つまで。1〜2回と、広すぎる名前は「ほか」にたたむ */
+const PCW = /^(東京|江戸|日本|東京市|東京府)$/;
+/* 「話に出ただけ」の地名も、同じ市区町村で3回以上出るものは札に入れる */
+const pcK = r => { const K = [...r.keys], c = new Set(K.map(k => D.places[k]).filter(p => p && p.kind === 'jp' && p.codes.length === 1).map(p => p.codes[0])); return c.size ? K.concat(Object.keys(r.w.p).filter(k => { const p = D.places[k]; return r.w.p[k] > 2 && !K.includes(k) && r.w.pr && r.w.pr[k] === 3 && p.kind === 'jp' && p.codes.length === 1 && c.has(p.codes[0]) && !isEx(r.w, k); })) : K; };
+const pcL = r => pcK(r).map(k => { const p = D.places[k], n = p ? r.w.p[k] || 0 : (r.w.z || {})[k] || 0, t = p ? ((r.w.ps || {})[k] || [p.label]).slice(0, 2).join('・') : D.zukan[k] ? D.zukan[k].name : ''; return { k, n, t, w: !!p && p.kind === 'jp' && PCW.test(t) }; }).filter(x => x.t).sort((a, b) => a.w - b.w || b.n - a.n);
+const pcB = x => `<button class="tfd" data-k="${esc(x.k)}">${esc(x.t)}<i>${x.n}</i></button>`;
+function pcCut(l) { const a = l.filter(x => x.n > 2 && !x.w).slice(0, 5); return a.length ? a.length : Math.min(1, l.length); }
+function pcsH(r) { const l = pcL(r), c = pcCut(l); return l.length ? `<div class="tfds">${l.slice(0, c).map(pcB).join('')}${l.length > c ? `<button class="tfd po" aria-expanded="false">ほか${l.length - c} ﹀</button>` : ''}</div>` : ''; }
+function pcMore(b) { const x = b.closest('.wk'), w = WBYID.get(x.dataset.id), l = pcL({ w, keys: x.dataset.ks.split('\t') }), c = pcCut(l), on = b.getAttribute('aria-expanded') !== 'true';
+  if (on) b.insertAdjacentHTML('beforebegin', l.slice(c).map(pcB).join('')); else { const g = [...b.parentElement.querySelectorAll('.tfd:not(.po)')].slice(c); if (g.some(e => e.classList.contains('on'))) x.querySelectorAll('.kw').forEach(e => e.remove()); g.forEach(e => e.remove()); }
+  b.setAttribute('aria-expanded', on); b.textContent = on ? 'たたむ ︿' : `ほか${l.length - c} ﹀`; }
 function wlRows(m) {
   return [...m.values()].sort(wlCmp(WLS.v)).map(r =>
-    `<div class="wk" data-id="${esc(r.w.id)}" data-ks="${esc([...r.keys].join('\t'))}"><span class="cnt">${r.n} 回</span><b>${esc(r.w.t)}</b>${r.w.st ? `<span class="wst">${stH(r.w)}</span>` : ''}${roTag(r.ro)}${stags(r.w.se)}<span class="au">${esc(r.w.an)}・${chJ(r.w.ch)}・${minJ(r.w.min)}</span>${tools(r.w)}<div class="words">${esc([...r.words].join('、'))}</div>${r.w.ai ? `<div class="syn clamp">${esc(r.w.ai.s)}</div>` : ''}</div>`).join('');
+    `<div class="wk" data-id="${esc(r.w.id)}" data-ks="${esc([...r.keys].join('\t'))}"><span class="cnt">${r.n} 回</span><b>${esc(r.w.t)}</b>${r.w.st ? `<span class="wst">${stH(r.w)}</span>` : ''}${roTag(r.ro)}${stags(r.w.se)}<span class="au">${esc(r.w.an)}・${chJ(r.w.ch)}・${minJ(r.w.min)}</span>${tools(r.w)}${pcsH(r)}${r.w.ai ? `<div class="syn clamp">${esc(r.w.ai.s)}</div>` : ''}</div>`).join('');
 }
 function workList(m, emptyMsg) {
   if (!m || !m.size) return `<div class="hint">${emptyMsg}</div>`;
@@ -48464,7 +48476,7 @@ let WLN = 0;
 document.addEventListener('change', e => { if (!e.target.matches('[data-wls]')) return; WLS.v = e.target.value; try { localStorage.setItem('bungaku.narabi', WLS.v); } catch (x) { }
   document.querySelectorAll('[data-wls]').forEach(x => x.value = WLS.v); document.querySelectorAll('.wl').forEach(el => { const o = WLM.find(x => x[0] === el.dataset.wl); if (o) { el.innerHTML = wlRows(o[1]); bindWk(el); } }); });
 const minJ = n => n < 60 ? n + '分' : (n / 60).toFixed(1).replace('.0', '') + '時間';
-function bindWk(el) { el.querySelectorAll('.wk').forEach(x => x.onclick = e => { if (e.target.closest('.tl')) return; openWork(x.dataset.id, x.dataset.ks ? x.dataset.ks.split('\t') : []); }); }
+function bindWk(el) { el.querySelectorAll('.wk').forEach(x => x.onclick = e => { const pc = e.target.closest('.tfd'); if (pc) { pc.classList.contains('po') ? pcMore(pc) : toggleKwic(WBYID.get(x.dataset.id), pc); return; } if (e.target.closest('.tl,.kw,.tfds')) return; openWork(x.dataset.id, x.dataset.ks ? x.dataset.ks.split('\t') : []); }); }
 /* ---------- ふせん（このブラウザに覚えておく。縦書きの画面と共通） ---------- */
 const FKEY = 'bungaku.fusen', FC = [['ki', 'ふせん１'], ['momo', 'ふせん２'], ['ao', 'ふせん３']], NMK = 'bungaku.fusenNames', NKEY = 'bungaku.notes';
 function loadNM() { let a = []; try { a = JSON.parse(localStorage.getItem(NMK) || '[]') || []; } catch (e) { } FC.forEach((c, i) => c[1] = (typeof a[i] === 'string' && a[i].trim()) || 'ふせん' + '１２３'[i]); } loadNM();
@@ -49341,7 +49353,7 @@ const shSl = i => $('sh').children[i];
 function shCard(w, i) {
   const mo = (w.ai.mo || []).slice(0, 4).map(x => { const m = KIB.find(q => q[2].test(x)) || KIB.find(q => q[3].test(x)); return `<span>${m ? m[1] + ' ' : ''}${esc(x)}</span>`; }).join('');
   return `<div class="rb" style="--bw:${bwW(w)}">${tenOf(w, 1)}${jacket(w)}</div><div class="shi"><h3>${esc(w.t)}${w.st ? ' ' + stH(w) : ''}</h3><p><button class="sha" data-s="au" aria-label="${esc(w.an)}の裏表紙をならべる">${kfH(w.an)}<b>${esc(w.an)}</b><em>›</em></button><span>${w.y ? w.y + '年　' : ''}約${w.min < 60 ? w.min + '分' : (w.min / 60).toFixed(1) + '時間'}</span></p>${mo ? `<div class="shm">${mo}</div>` : ''}<a href="${esc(yomuURL(w))}" target="yomu">${yomuL(w)}</a></div>
-<div class="shr"><button data-s="f" data-shf="${esc(w.id)}"><i></i><span></span></button>${w.ai.f && w.ai.b ? `<button data-s="b"><i>📝</i>${SK.bl === 'b' ? 'どんな話？' : 'ひと場面'}</button>` : ''}<button data-s="i"><i>👀</i>くわしく</button>${RND ? '<button data-s="p"><i></i><span></span></button>' : ''}</div>${i === 0 && RL.length > 1 && !SHW ? '<div class="shh">' + (matchMedia('(hover:hover)').matches ? '﹀ ホイールか ↓ キーで、つぎの本' : '︿ 上にすべらせると、つぎの本') + '</div>' : ''}`;
+<div class="shr"><button data-s="f" data-shf="${esc(w.id)}"><i></i><span class="lb"></span></button>${w.ai.f && w.ai.b ? `<button data-s="b"><i>📝</i><span class="lb">${SK.bl === 'b' ? 'どんな話？' : 'ひと場面'}</span></button>` : ''}<button data-s="i"><i>👀</i><span class="lb">くわしく</span></button>${RND ? '<button data-s="p"><i></i><span class="lb"></span></button>' : ''}</div>${i === 0 && RL.length > 1 && !SHW ? '<div class="shh">' + (matchMedia('(hover:hover)').matches ? '﹀ ホイールか ↓ キーで、つぎの本' : '︿ 上にすべらせると、つぎの本') + '</div>' : ''}`;
 }
 /* 前後2冊だけ中身を入れる。のこりは空の台 */
 function shFill() {
@@ -49363,7 +49375,7 @@ function shPlay() { if (!RND) return; RND.auto = !RND.auto; const b = $('shB'); 
 const HRT = '<path d="M0 9C-14-1-11-13-4.6-13-1.8-13-.6-11.2 0-9.6.6-11.2 1.8-13 4.6-13 11-13 14-1 0 9Z"/>', HRC = ['#ff3f64', '#ff5c8a', '#ff86a8', '#ff2d55', '#ffa3bd'];
 function like(w, x, y, btn) {
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, h = document.createElement('div'), all = []; h.className = 'hrt'; h.style.left = x + 'px'; h.style.top = y + 'px'; document.body.append(h);
-  const one = (c, kf, o) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.innerHTML = HRT; s.style.fill = c; h.append(s); all.push(s.animate(kf, { fill: 'both', ...o }).finished); }, T = (a, b, k, r) => `translate(${a.toFixed(1)}px,${b.toFixed(1)}px) scale(${k.toFixed(2)}) rotate(${r.toFixed(0)}deg)`;
+  const one = (c, kf, o) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.innerHTML = HRT; s.setAttribute('viewBox', '-15 -15 30 30'); s.style.fill = c; h.append(s); all.push(s.animate(kf, { fill: 'both', ...o }).finished); }, T = (a, b, k, r) => `translate(${a.toFixed(1)}px,${b.toFixed(1)}px) scale(${(k / 4).toFixed(3)}) rotate(${r.toFixed(0)}deg)`;
   /* 3回の波で、中からふわっと生まれて、ひろがって、ゆれながら上へのぼって消える */
   if (!calm) for (let i = 0; i < 36; i++) { const wv = i % 3, an = i / 36 * 6.283 * 5 + Math.random() * .6, d = (70 + wv * 62) + Math.random() * 90, tx = Math.max(16 - x, Math.min(innerWidth - 16 - x, Math.cos(an) * d)), ty = Math.max(24 - y, Math.min(innerHeight - 20 - y, Math.sin(an) * d - 34)), k = .7 + Math.random() * 1.8, r = (Math.random() - .5) * 46, sw = (i % 2 ? 1 : -1) * (8 + Math.random() * 14), up = 70 + Math.random() * 90;
     one(HRC[i % HRC.length], [{ transform: T(0, 0, 0, r), opacity: 0, easing: 'cubic-bezier(.16,.7,.3,1)' }, { transform: T(tx * .55, ty * .55, k * .75, r * .6), opacity: .95, offset: .2, easing: 'cubic-bezier(.2,.6,.4,1)' }, { transform: T(tx, ty, k, -r * .3), opacity: 1, offset: .45, easing: 'ease-in-out' }, { transform: T(tx + sw, ty - up * .45, k * 1.04, r * .4), opacity: .8, offset: .72, easing: 'ease-in-out' }, { transform: T(tx - sw * .5, ty - up, k * .9, -r * .4), opacity: 0 }], { duration: 2500 + Math.random() * 900, delay: wv * 230 + Math.random() * 160 }); }
@@ -49471,11 +49483,11 @@ async function getBody(w) {
   TEXT_CACHE.set(w.id, body); return body;
 }
 async function toggleKwic(w, el) {
-  const k = el.dataset.k;
-  const open = $('mbox').querySelector('.kw');
+  const k = el.dataset.k, inL = el.closest('.wk'), root = inL || $('mbox'), LIM = inL ? 6 : 40; // 一覧の中では、まず6か所
+  const open = root.querySelector('.kw');
   const wasSame = open && open.dataset.k === k;
-  $('mbox').querySelectorAll('.kw').forEach(b => b.remove());
-  $('mbox').querySelectorAll('.k.on').forEach(x => x.classList.remove('on'));
+  root.querySelectorAll('.kw').forEach(b => b.remove());
+  root.querySelectorAll('.k.on,.tfd.on').forEach(x => x.classList.remove('on'));
   if (wasSame) return; // 同じ言葉をもう一度押したら閉じるだけ
   el.classList.add('on');
   const words = (w.ps && w.ps[k]) || (w.zs && w.zs[k]) || [];
@@ -49483,7 +49495,7 @@ async function toggleKwic(w, el) {
   const label = (D.places[k] && D.places[k].label) || (D.zukan[k] && D.zukan[k].name) || '';
   const head = `<div class="kwhead"><b>${esc(label)}</b> の前後<button class="kwx" title="閉じる">閉じる ×</button></div>`;
   box.innerHTML = head + '<div>本文を読み込み中…</div>';
-  if (el.tagName === 'SPAN') el.parentElement.after(box); else el.after(box);
+  if (inL) box.addEventListener('click', e => { if (!e.target.closest('a.yomu')) e.stopPropagation(); }); if (el.tagName === 'SPAN' || inL) el.parentElement.after(box); else el.after(box);
   const close = () => { box.remove(); el.classList.remove('on'); };
   const bindClose = () => { box.querySelector('.kwx').onclick = e => { e.stopPropagation(); close(); }; };
   bindClose();
@@ -49493,10 +49505,10 @@ async function toggleKwic(w, el) {
     let all = findHits(body, words, hitRule(w, k, words.map(normalizeOld))), hs = all.filter(x => x.ok); if (!hs.length) { all.forEach(x => x.ok = true); hs = all; }
     storeBad(w, body, all); const fl = t => esc(t.replace(/\s*\n\s*/g, ' ')), row = (h, i) => `<a class="yomu kl" href="${esc(hitURL(w, body, hs, h, i + 1))}" target="yomu" title="縦書きで、ここを開く"><span>${h.i > 28 ? '…' : ''}${fl(body.slice(Math.max(0, h.i - 28), h.i))}<mark>${esc(body.slice(h.i, h.e))}</mark>${fl(body.slice(h.e, h.e + 28))}${h.e + 28 < body.length ? '…' : ''}</span><i aria-hidden="true">📖</i></a>`;
     const ex = EXCL.has(w.id + '|' + k), exw = EXCLW.has(k), mk = exw ? '*|' + k : w.id + '|' + k;
-    box.innerHTML = head + (hs.length ? `<div class="lab kwh">押すと、縦書きでその場所を開きます</div>` + hs.slice(0, 40).map(row).join('') + (hs.length > 40 ? `<button class="kwmore">のこり ${hs.length - 40} か所も見る</button>` : '') : '<div>本文の中で見つかりませんでした</div>')
+    box.innerHTML = head + (hs.length ? `<div class="lab kwh">押すと、縦書きでその場所を開きます</div>` + hs.slice(0, LIM).map(row).join('') + (hs.length > LIM ? `<button class="kwmore">のこり ${hs.length - LIM} か所も見る</button>` : '') : '<div>本文の中で見つかりませんでした</div>')
       + `<div class="kwbar"><span class="lab">${hs.length} か所</span><button class="kwx2">閉じる</button></div>`
       + `<div class="ed kwed"><b>🔧</b><button class="kwex">${ex ? '「この作品だけ、はずす」を取り消す' : 'この作品だけ、はずす'}</button><button class="kwexw">${exw ? '「全作品で、はずす」を取り消す' : '全作品で、はずす'}</button><input class="kwm" placeholder="メモ（これは千葉の銚子、など）" aria-label="修正のメモ" value="${esc(MEMO[mk] || '')}"></div>`;
-    if (box.querySelector('.kwmore')) box.querySelector('.kwmore').onclick = e => { e.target.outerHTML = hs.slice(40, 400).map((h, i) => row(h, i + 40)).join('') + (hs.length > 400 ? '<div class="lab">ここまで。つづきは縦書きの「次」で見られます</div>' : ''); };
+    if (box.querySelector('.kwmore')) box.querySelector('.kwmore').onclick = e => { e.target.outerHTML = hs.slice(LIM, 400).map((h, i) => row(h, i + LIM)).join('') + (hs.length > 400 ? '<div class="lab">ここまで。つづきは縦書きの「次」で見られます</div>' : ''); };
     box.querySelector('.kwexw').onclick = () => { EXCLW.has(k) ? EXCLW.delete(k) : EXCLW.add(k); saveExcl(); el.classList.toggle('ex', isEx(w, k)); close(); refresh(); };
     box.querySelector('.kwm').oninput = e => { const v = e.target.value.trim(); if (v) MEMO[mk] = v; else delete MEMO[mk]; saveExcl(); };
     bindClose();
