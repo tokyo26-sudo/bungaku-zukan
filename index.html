@@ -308,7 +308,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.53</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.54</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="rndBtn" hidden title="裏表紙が、ランダムに次々出てきます">🎲 ランダム裏表紙</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px">❓ 使いかた</button>
@@ -48082,7 +48082,7 @@ function setData(d) {
   $('filters').style.display = ''; $('tabs').style.display = ''; $('rndBtn').hidden = false; drawer(innerWidth >= 1000 && DRW !== '0', true);
   showView(curView);
   updateExBtn();
-  refresh();
+  refresh(); if (location.hash === '#tsuzuki') setTimeout(imaBack, 0);
 }
 
 /* ---------- どんな話？（気分・種類・読む時間） ----------
@@ -49315,14 +49315,32 @@ function yomuURL(w, words) {
   return 'yomu.html?' + u.toString();
 }
 function closeModal() { $('modal').classList.remove('on'); if (curView === 'fusen') renderFusen(); }
-// 縦書きの「← 地図へ」に返事をする（このタブがまだ文学図鑑だと知らせる）
+// 縦書きの「← 文学ずかんへ」に返事をする（このタブがまだ文学図鑑だと知らせる）
 addEventListener('message', e => { if (e.data === 'bungaku-doko' && e.source) e.source.postMessage('bungaku-koko', '*'); if (e.data && e.data.bungaku === 'sakuhin' && e.source && D) { const w = D.works.find(x => String(parseInt(x.id, 10)) === String(e.data.id)); if (w) e.source.postMessage({ bungaku: 'data', id: String(e.data.id), info: workInfo(w) }, '*'); } });
 function workInfo(w) {
   const pn = k => { const e = D.places[k]; return e.kind === 'jp' ? nowLabel(e.codes) : e.kind === 'pref' ? e.prefs.map(p => PREFNAME[p]).join('・') : e.city ? e.city.name : e.iso.map(i => ISONAME[i] || i).join('・'); };
   return { ai: w.ai ? { ...w.ai, e: undefined } : null, pl: Object.entries(w.p).filter(([k, n]) => w.pr || placeOk(k, n, w)).sort((a, b) => b[1] - a[1]).map(([k, n]) => [(w.ps[k] || []).join('・'), w.pr ? w.pr[k] : -1, pn(k), w.ps[k] || [], inZ(w.pg, k) ? 1 : 0, n]) };
 }
-// 縦書きは「yomu」という名前のタブで開く（地図のタブは残る。縦書きの「← 地図へ」でここに戻れる）
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.yomu'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); const w = window.open(a.href, 'yomu'); if (w) try { w.focus(); } catch (er) { } });
+/* ---------- 縦書きから帰ってくるところ ----------
+   タブごとに名前をつける。縦書きは、この名前をたよりに、もとのタブへ帰る。もとのタブがなくなっていたら、さいごに見ていた画面をひらきなおす */
+const TID = (() => { let t = ''; const y = /^yomu/.test(window.name);   // 縦書きのタブがそのまま文学ずかんになったときは、新しい名前にする
+  try { t = (!y && sessionStorage.getItem('bungaku.tab')) || ''; if (!t) { t = Math.random().toString(36).slice(2, 8); sessionStorage.setItem('bungaku.tab', t); } } catch (e) { t = 't' + Date.now().toString(36); } return t; })();
+if (!window.name || /^yomu/.test(window.name)) window.name = 'zukan' + TID;
+const IMA = 'bungaku.ima', imaBox = () => ({ jp: $('panelJp'), world: $('panelWorld'), zukan: $('panelZukan'), sakka: $('aMain') }[curView]);
+function imaSave() { if (!D) return; const m = curView === 'jp' ? mapJp : curView === 'world' ? mapW : null, c = m && m.getCenter(), b = imaBox(), z = document.querySelector('.zkwrap');
+  try { localStorage.setItem(IMA, JSON.stringify({ v: curView, jm: jpMode, j: selJp, w: selW, m: c ? [c.lat, c.lng, m.getZoom()] : null, zb: zBig, zc: zCat, za: zAll, z: selZ, e: selE, g: NZ.g, bg: [BG.v, BG.who], a: SK.a, av: SK.view, s: b ? b.scrollTop : 0, zs: z ? z.scrollTop : 0, y: scrollY })); } catch (e) { } }
+function imaBack() {
+  let o; try { o = JSON.parse(localStorage.getItem(IMA) || 'null'); } catch (e) { } history.replaceState(null, '', location.pathname + location.search); if (!o || !['jp', 'world', 'zukan', 'list', 'fusen', 'sakka'].includes(o.v)) return;
+  try {
+    if (o.v === 'zukan') { zBig = o.zb || ''; zCat = o.zc || ''; zAll = !!o.za; if (NG[o.g]) NZ.g = o.g; if (o.bg) { BG.v = o.bg[0]; BG.who = o.bg[1]; } showView('zukan'); renderZukan(); if (o.e && zBig === '年表') selE = o.e; if (o.z && D.zukan[o.z] && zBig !== '文豪') selectZukan(o.z); }
+    else if (o.v === 'sakka' && o.a && D.authors[o.a]) { SK.view = o.av || 'prof'; openSakka(o.a); } else showView(o.v);
+    if (o.v === 'jp') { if (o.jm === 'pref') $('jpMode').querySelector('[data-m=pref]').click(); if (o.j) selectJp(...o.j); } if (o.v === 'world' && o.w) selectWorld(...o.w);
+    setTimeout(() => { const m = o.v === 'jp' ? mapJp : o.v === 'world' ? mapW : null; if (m && o.m) { needFit = false; m.invalidateSize(); m.setView([o.m[0], o.m[1]], o.m[2], { animate: false }); } const b = imaBox(), z = document.querySelector('.zkwrap'); if (b) b.scrollTop = o.s || 0; if (z) z.scrollTop = o.zs || 0; scrollTo(0, o.y || 0); }, 250);
+  } catch (e) { console.warn(e); }
+}
+addEventListener('pagehide', imaSave); document.addEventListener('visibilitychange', () => { if (document.hidden) imaSave(); });
+// 縦書きは、このタブ専用の「yomu…」という名前のタブで開く（縦書きの「← 文学ずかんへ」でここに戻る）
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.yomu'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); imaSave(); const w = window.open(a.href, 'yomu' + TID); if (w) try { w.focus(); } catch (er) { } });
 $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (innerWidth <= 820 && document.body.classList.contains('drw')) { drawer(false); return; } const kw = $('mbox').querySelector('.kw'); if (kw) { kw.remove(); $('mbox').querySelectorAll('.k.on').forEach(x => x.classList.remove('on')); } else closeModal(); });
 
