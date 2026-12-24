@@ -345,7 +345,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.69</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.70</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎲 ショートあらすじ</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px">❓ 使いかた</button>
@@ -49406,7 +49406,7 @@ function like(w, x, y, btn) {
 }
 { let last = 0, tm = 0; $('sh').addEventListener('click', e => {
   const w = WBYID.get(RL[RI]), b = e.target.closest('[data-s]'), sh = shSl(RI) && shSl(RI).querySelector('[data-s=f]'); if (e.target.closest('a')) return;
-  if (b) { const k = b.dataset.s; if (k === 'au') { clearTimeout(tm); auOpen(w.a); } else if (k === 'p') shPlay(); else if (k === 'i') $('rI').click(); else if (k === 'b') { SK.bl = SK.bl === 'b' ? 'f' : 'b'; saveSK(); BLCH = true; [...$('sh').children].forEach(d => { d.innerHTML = ''; }); shFill(); if (!RND || RND.auto) autoR(); } else if (onSh(w)) { const o = FS[fid(w)]; setFS(w, null); saidFS(w, o); } else { const r = b.firstChild.getBoundingClientRect(); like(w, r.left + r.width / 2, r.top + r.height / 2, b); } return; }
+  if (b) { const k = b.dataset.s; if (k === 'au') { clearTimeout(tm); auOpen(w.a); } else if (k === 'p') shPlay(); else if (k === 'i') $('rI').click(); else if (k === 'b') { SK.bl = SK.bl === 'b' ? 'f' : 'b'; saveSK(); BLCH = true; [...$('sh').children].forEach(d => { d.innerHTML = ''; }); shFill(); /* バーはそのまま進める */ } else if (onSh(w)) { const o = FS[fid(w)]; setFS(w, null); saidFS(w, o); } else { const r = b.firstChild.getBoundingClientRect(); like(w, r.left + r.width / 2, r.top + r.height / 2, b); } return; }
   const n = e.timeStamp; if (n - last < 320) { clearTimeout(tm); last = 0; like(w, e.clientX, e.clientY, sh); } else { last = n; clearTimeout(tm); tm = setTimeout(shPlay, 330); } }); }
 $('shX').onclick = () => closeReader(); $('rB').ondblclick = e => { const w = WBYID.get(RL[RI]); getSelection().removeAllRanges(); like(w, e.clientX, e.clientY, $('rF').querySelector('.fs')); };
 /* マウスのホイールとトラックパッド：ひと回しで1冊 */
