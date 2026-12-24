@@ -227,7 +227,7 @@ a.ctx,table.kane a.ctx{display:block;color:var(--sub);font-size:12px;text-decora
 #rd[hidden]{display:none!important}#sh,.shp{display:none}#rd.short{display:block;background:#111;touch-action:auto}#rd.short>*{display:none}#rd.short>#sh{display:block;position:absolute;inset:0;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}#sh::-webkit-scrollbar{display:none}#rd.short>.shp{display:flex}
 .shs{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 92%,#fff) 0,var(--c) 45%,color-mix(in srgb,var(--c) 42%,#000) 100%);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #rd.short .shs .rb{position:absolute;top:calc(60px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(94vw,470px,calc((100vh - 292px)*.84));width:min(94vw,470px,calc((100dvh - 292px)*.84))}.shs .rb .jk{box-shadow:0 0 0 1px #ffffff38,0 3px 6px #0005,0 18px 40px #0007}
-.shi{position:absolute;left:18px;right:86px;bottom:calc(34px + env(safe-area-inset-bottom))}.shi h3{font-size:22px;line-height:1.35;margin:0 0 3px;color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.shi h3 *{color:#ffffffcc!important;font-size:14px;font-weight:400}.shi p{margin:0 0 9px;font-size:14px;color:#ffffffde}.shm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}.shm span{font-size:13px;background:#ffffff2b;border-radius:99px;padding:4px 11px}
+.shi{position:absolute;left:18px;right:86px;bottom:calc(34px + env(safe-area-inset-bottom))}.shi h3{font-size:22px;line-height:1.35;margin:0 0 3px;color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.shi h3 *{color:#ffffffcc!important;font-size:14px;font-weight:400}.shi p{margin:0 0 9px;font-size:14px;color:#ffffffde}.shm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:13px}#rd.short .shm :is(span,button){font:inherit;font-size:13px;line-height:1.5;color:#fff;background:#ffffff1f;border:1px solid #0000;border-radius:99px;padding:3px 11px;min-width:0;min-height:0;width:auto;height:auto}#rd.short .shm button{position:relative;cursor:pointer;background:#ffffff2b;border-color:#ffffff80}#rd.short .shm button::after{content:'';position:absolute;inset:-6px -2px}#rd.short .shm button.on{background:#fff;color:#222;font-weight:700}#rd.short .shm button:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (max-width:820px) and (min-height:521px) and (max-height:700px){#rd.short .shm{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 0;margin:-6px 0 7px}#rd.short .shm>*{flex:none}}.mzt{display:inline-block;margin-left:8px;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:0 8px;opacity:.8}
 #rd.short .shi a{display:inline-block;background:#fff;color:#1b1b1f;border:0;font-weight:700;font-size:16px;border-radius:99px;padding:12px 24px;text-decoration:none}
 .shr{position:absolute;right:8px;bottom:calc(26px + env(safe-area-inset-bottom));display:grid;gap:9px;justify-items:center}#rd.short .shr button{border:0;background:none;color:#fff;padding:0;font-size:11px;line-height:1.3;width:62px;text-shadow:0 1px 3px #0009}.shr i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#00000057;font-style:normal;font-size:21px;margin:0 auto 3px}.shr .hav i{background:#fff}
 @media (max-height:740px){#rd.short .shr button{font-size:0}.shr i{margin:0 auto}.shi h3{font-size:19px;-webkit-line-clamp:2}}
@@ -345,7 +345,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <h1>文学ずかん</h1><small class="lab">v0.70</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
+  <h1>文学ずかん</h1><small class="lab">v0.71</small><span class="lab">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt">データを読み込み中…</span>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎲 ショートあらすじ</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px">❓ 使いかた</button>
@@ -47499,9 +47499,9 @@ Vailima 島	Vailima|しま
 <h4>読むまでの流れ</h4>
 <ol><li>作品の名前を押すと、あらすじや登場人物が出ます。結末は、押すまで出ません。</li><li>「<b>縦書きで読む</b>」を押すと、本文が別のタブでひらきます。</li><li>気に入ったら「<b>📚 本棚へ</b>」を押します。もう一度押すと、本棚から出します。</li></ol>
 <h4>くわしく</h4>
-<details><summary>🔍 さがす・しぼる</summary><ul><li>左上の「さがす・しぼる」で、作家・時代・季節・方言・長さなどを組み合わせられます。</li><li>しぼった結果は、地図・図鑑・作品さがし・ショートあらすじのどれにも効きます。</li><li>作品が少ないと感じたら、「ぜんぶ もとにもどす」を押してください。</li><li>作品の下にならぶ地名の札を押すと、その前後の文が出ます。文を押すと、縦書きのその場所がひらきます。</li></ul></details>
+<details><summary>🔍 さがす・しぼる</summary><ul><li>左上の「さがす・しぼる」で、作家・時代・季節・方言・長さなどを組み合わせられます。</li><li>しぼった結果は、地図・図鑑・作品さがしに効きます。ショートあらすじは、しぼりこみに関係なく、全作品から出ます。</li><li>気分の「🏷 めずらしタグ」は、1つの作品にしかついていない言葉です。「ほろ酔い」「ぐうたら」などがあります。</li><li>作品が少ないと感じたら、「ぜんぶ もとにもどす」を押してください。</li><li>作品の下にならぶ地名の札を押すと、その前後の文が出ます。文を押すと、縦書きのその場所がひらきます。</li></ul></details>
 <details><summary>🌏 世界地図と📖 図鑑</summary><ul><li>世界地図は、国か丸い点（都市）を押します。</li><li>図鑑は、動物・植物・妖怪・有名人などの札です。札を押すと、それが出てくる作品が並びます。</li><li>札を押すと、言海などの昔の辞書にある言葉なら、辞書へ行くボタンが出ます。</li><li>図鑑の上の段には「物の値段」「時代でくらべる」「文豪、文豪を語る」もあります。「文豪、文豪を語る」は、時代で分けたり、ひとりの年表で見たりできます。</li></ul></details>
-<details><summary>🎲 ショートあらすじ</summary><ul><li>文庫本の裏表紙のように、あらすじだけを次々に読めます。15秒たつと、自動でつぎの本に変わります。</li><li>スマホは、上にすべらせるとつぎの本、下でまえの本。パソコンは、マウスのホイール、↑↓キー、右の矢印でめくれます。</li><li>1回押すと止まり、もう1回でつづきます。2回つづけて押すと、本棚に入ります。</li><li>「どんな話？」と「ひと場面」で、のせる文を変えられます。</li><li>作者の名前を押すと、その人の裏表紙がならびます。1冊押すと、そこからはその人の作品だけが流れます。</li><li>裏表紙の下の赤い線は、どこまで見たかのしるしです。最後まで見た本は、灰色になって「見た」と出ます。</li><li><button id="tkMi">見た印をぜんぶ消す</button></li></ul></details>
+<details><summary>🎲 ショートあらすじ</summary><ul><li>文庫本の裏表紙のように、あらすじだけを次々に読めます。15秒たつと、自動でつぎの本に変わります。</li><li>スマホは、上にすべらせるとつぎの本、下でまえの本。パソコンは、マウスのホイール、↑↓キー、右の矢印でめくれます。</li><li>1回押すと止まり、もう1回でつづきます。2回つづけて押すと、本棚に入ります。</li><li>「どんな話？」と「ひと場面」で、のせる文を変えられます。</li><li>作者の名前を押すと、その人の裏表紙がならびます。1冊押すと、そこからはその人の作品だけが流れます。</li><li>「皮肉」「静か」などの札を押すと、つぎの本から、その札の作品だけが流れます。🏷の札は、めずらしタグの作品だけになります。もう一度押すか、上の「ほかの本も」で、もとにもどります。</li><li>裏表紙の下の赤い線は、どこまで見たかのしるしです。最後まで見た本は、灰色になって「見た」と出ます。</li><li><button id="tkMi">見た印をぜんぶ消す</button></li></ul></details>
 <details id="yomikata"><summary>📖 縦書きで読む画面</summary><ul><li>「設定」で、巻物とページ、文字の大きさ、行間、書体、配色、ふりがなを変えられます。</li><li>上の欄にことばを入れると、本文の中をさがせます。</li><li>「この作品について」で、あらすじや出てくる地名が見られます。地名を押すと、その場所へ飛びます。</li></ul></details>
 <details><summary>🏷️ 文章にふせんを貼る</summary><ul><li>縦書きの画面で、文章をなぞって選びます。スマホは長押しで選びます。</li><li>「ふせん１・２・３」を押すと貼れます。メモも書けます。名前は自由に変えられます。</li><li>縦書きの画面の「設定」で、マーカーか、赤・青・緑の鉛筆の傍線かを選べます。</li><li>貼った本は、自動で本棚に入ります。</li><li>裏表紙の上から出ている色紙が、貼ったふせんです。右が話のはじめ、左が終わりのほうです。大きい裏表紙で押すと、そのページがひらきます。</li></ul></details>
 <details><summary>📚 本棚と、ふせんメモ</summary><ul><li>背表紙を押すと、裏表紙を見るか、縦書きで読むかを選べます。</li><li>「自分の順」のときは、本をつかんで動かせます。スマホは長く押してから動かします。長い作品ほど、背が太くなります。</li><li>「ふせんメモ」には、貼った文章がまとまります。「テキストで保存」「ぜんぶコピー」で取り出せます。</li><li>「出典つきコピー」を押すと、“文章”のあとに作家名『題名』よりが付きます。「出典とURL」なら、その箇所を縦書きの画面でひらくURLも付きます。縦書きの画面でも、文章を選ぶと出ます。</li></ul></details>
@@ -48113,7 +48113,7 @@ function jishoInto(k) { const el = $('jsho'); if (!el) return; jishoGet().then(j
 function setData(d) {
   if (!d || d.format !== 'aozora-map-data') throw new Error('このファイルは青空文庫マップのデータではありません');
   matome(d);
-  d.works.forEach(w => { if (w.t.includes('※［＃小書き片仮名ヲ］')) w.t = w.t.replace('※［＃小書き片仮名ヲ］', 'ヲ'); }); D = d; WBYID = new Map(d.works.map(w => [w.id, w]));
+  d.works.forEach(w => { if (w.t.includes('※［＃小書き片仮名ヲ］')) w.t = w.t.replace('※［＃小書き片仮名ヲ］', 'ヲ'); }); d.works.forEach(w => { if (w.ai && w.ai.mo) w.ai.mo = w.ai.mo.filter(x => x !== '不' && x !== 'không'); }); /* こわれた札 */ D = d; WBYID = new Map(d.works.map(w => [w.id, w]));
   F.authors = new Set(Object.keys(d.authors));
   const yo = id => kanaKey(((d.ainfo || {})[id] || {}).yomi || d.authors[id]);
   const nOf = {}; d.works.forEach(w => { nOf[w.a] = (nOf[w.a] || 0) + 1; });
@@ -48153,6 +48153,18 @@ const KIB = [
   ['皮肉・毒舌', '😏', /辛辣|毒|痛烈|辛口|風刺|諷刺/, /皮肉|自嘲|冷笑|シニカル|からかい/, /風刺|諷刺/],
   ['考えさせる', '🤔', /考えさせ|哲学|思索/, /理知|知的|内省|思弁|瞑想|示唆/, /哲学/],
   ['暗い・重い', '🌑', /重苦し|陰鬱|陰うつ|絶望|沈鬱|やりきれ|凄惨|陰惨/, /暗い|暗さ|息苦し|憂鬱|ゆううつ|悲壮|荒涼|虚無|退廃|頽廃|病的|殺伐|残酷|重い/, /$^/]];
+/* 気分の札：書きかたちがいを1つにまとめる（しずか→静か、不気味な→不気味）。1作品にしかない札が「めずらしタグ」 */
+const MZ = 'めずらしタグ', MOA = {}; '静か しずか|さびしい 寂しい 淋しい さみしい|ふしぎ 不思議|哀しい 悲しい かなしい|切ない せつない|物悲しい もの悲しい ものがなしい 物がなしい 物哀しい|ものさびしい 物寂しい もの寂しい 物さびしい|不気味 ぶきみ 無気味|なつかしい 懐かしい|落ちついた 落ち着いた 落ちついている 落ち着いている|まじめ 真面目|おだやか 穏やか|滑稽 こっけい|おかしみ 可笑しみ|ほろ苦い ほろにがい|あたたかい 温かい|けだるい 気だるい|やわらか やわらかい|きびしい 厳しい|怪しい あやしい|冷ややか ひややか|理屈っぽい 理くつっぽい|陰鬱 陰うつ|憂鬱 ゆううつ 憂うつ|皮肉っぽい ひにくっぽい|あわれ 哀れ|憂い うれい|怖い こわい|恐ろしい おそろしい|厳か おごそか|薄気味悪い うすきみ悪い|物思い もの思い ものおもい|物憂い もの憂い ものうい|ゆかい 愉快|さわやか 爽やか|すがすがしい 清々しい|騒がしい さわがしい|明るい あかるい|澄んだ すんだ|辛辣 しんらつ|張りつめた はりつめた|慌ただしい あわただしい|ほほえましい 微笑ましい|いきどおり 憤り|物静か ものしずか|勇ましい いさましい|涼しい すずしい|痛ましい いたましい|美しい うつくしい|蒸し暑い むし暑い|緊張感のある 緊張感がある|緊迫感のある 緊迫感がある|人情味のある 人情味がある|夢うつつ ゆめうつつ|決意に満ちた 決意にみちた|自信に満ちた 自信にみちた|謎めいた なぞめいた|なごやか 和やか|華やか はなやか|けなげ 健気|きまじめ 生真面目|いらだち いら立ち 苛立ち|虚しい むなしい|わびしい 侘しい|悲しみ かなしみ|理詰め 理づめ|なまなましい 生々しい|凄惨 悽惨|異国風 異国ふう|寓話風 寓話ふう|おおらか 大らか|はげまし 励まし|うらさびしい うら寂しい|かけひき 駆け引き|物珍しい 物めずらしい ものめずらしい|ふり返り ふりかえり|はらはら ハラハラ|どこか怖い どこかこわい|ひとりごとのような ひとりごとのよう|じわじわ怖い じわじわと怖い|義に厚い 義にあつい'.split('|').forEach(g => { const [c, ...r] = g.split(' '); r.forEach(x => { MOA[x] = c; }); });
+let MOK = null;
+function moIx() {
+  if (MOK && MOK.D === D) return MOK; const raw = new Set(), n = {}, ws = new Map(), c = {}; D.works.forEach(w => ((w.ai && w.ai.mo) || []).forEach(x => { raw.add(x); n[x] = (n[x] || 0) + 1; }));
+  raw.forEach(x => { let y = MOA[x] || x; const cut = [y.replace(/(としている|している|とした|とする|として|した|する|な|の|と)$/, ''), y.replace(/(のある|がある)$/, ''), y.replace(/さ$/, 'い'), y.replace(/さ$/, '')].find(z => z !== y && z.length > 1 && (raw.has(z) || MOA[z])); if (cut) y = MOA[cut] || cut; c[x] = y; });
+  D.works.forEach(w => new Set(((w.ai && w.ai.mo) || []).map(x => c[x])).forEach(k => { if (!ws.has(k)) ws.set(k, []); ws.get(k).push(w); }));
+  ws.set(MZ, D.works.filter(w => ((w.ai && w.ai.mo) || []).some(x => ws.get(c[x]).length === 1))); return MOK = { D, c, ws };
+}
+/* 札 → 押したときの行き先（めずらしタグ・まとめた名前・''＝押せない） */
+const moKey = x => { const m = moIx(), k = m.c[x], n = (m.ws.get(k) || []).length; return n === 1 ? MZ : n >= 5 ? k : ''; };
+const mzOf = w => ((w.ai && w.ai.mo) || []).filter(x => moKey(x) === MZ);
 const SYU = [['怪談', '👻', /怪談|怪奇|ホラー/], ['推理・捕物', '🔍', /推理|探偵|捕物|ミステリー|犯罪/], ['時代・歴史', '⚔️', /時代|歴史|剣豪|軍記|戦記|史伝/], ['童話・昔話', '🧒', /童話|昔話|むかし話|民話|寓話|児童|少年|童謡/], ['そのほかの小説', '📕', /小説|私小説|掌編|短編|ユーモア|物語/], ['随筆・評論', '✏️', /随筆|評論|エッセイ|批評|序文|講演/], ['紀行・日記', '🧭', /紀行|日記|旅行|書簡|手紙/], ['詩', '🪶', /^詩|散文詩|詩歌|短歌|俳句|童謡/], ['戯曲', '🎭', /戯曲|脚本|シナリオ/]];
 const TMS = [['5分で読める', '⏱️', 0, 5], ['30分くらい', '🍵', 6, 30], ['1〜2時間', '🌙', 31, 120], ['じっくり長編', '🏔️', 121, 1e9]];
 const TALE = /小説|童話|怪談|捕物|物語|寓話|戯曲|昔話|伝説|幻想/, KS = new WeakMap();
@@ -48173,7 +48185,7 @@ const kibScore = w => { const k = kibOf(w); let n = 0; F.kib.forEach(x => { n +=
 function paintKibun() {
   const cnt = f => FW.reduce((n, w) => n + (f(w) ? 1 : 0), 0), nowS = ['冬', '冬', '春', '春', '春', '夏', '夏', '夏', '秋', '秋', '秋', '冬'][new Date().getMonth()], SI = { 春: '🌸', 夏: '🌻', 秋: '🍁', 冬: '❄️' }[nowS];
   const chip = (k, v, i, t, on, n) => `<button class="chip ${on ? 'on' : ''}" aria-pressed="${on}" data-k="${k}" data-x="${esc(v)}" ${!on && n === 0 ? 'disabled' : ''}>${i} ${t}${on || n === null ? '' : ` <small>${n.toLocaleString()}</small>`}</button>`;
-  const h = `<div class="kr"><span>気分</span>${KIB.map(([n, i]) => chip('kib', n, i, n, F.kib.has(n), cnt(w => kibOf(w)[n]))).join('')}</div>
+  const h = `<div class="kr"><span>気分</span>${KIB.map(([n, i]) => chip('kib', n, i, n, F.kib.has(n), cnt(w => kibOf(w)[n]))).join('')}${chip('kib', MZ, '🏷', MZ, F.kib.has(MZ), cnt(w => mzOf(w).length))}</div>
     <div class="kr"><span>種類</span>${SYU.map(([n, i]) => chip('syu', n, i, n, F.syu === n, F.syu ? null : cnt(w => syuC(w).has(n)))).join('')}</div>
     <div class="kr"><span>読む時間</span>${TMS.map(([n, i, a, b]) => chip('tm', n, i, n, F.tm === n, F.tm ? null : cnt(w => w.min >= a && w.min <= b))).join('')}</div>`;
   document.querySelectorAll('.ks').forEach((el, j) => { const sl = [...el.querySelectorAll('.kr')].map(x => x.scrollLeft); el.innerHTML = h + (el.parentElement.id === 'lTop' ? `<div class="kr"><span>季節</span>${chip('season', nowS, SI, 'いまの季節（' + nowS + '）', F.season === nowS, F.season ? null : cnt(w => (w.se || '').includes(nowS)))}</div>` : ''); el.querySelectorAll('.kr').forEach((x, i) => { x.scrollLeft = sl[i] || 0; }); });
@@ -48289,7 +48301,7 @@ function qScore(w) { let n = 0; qAll().ts.forEach(o => { if (w.t === o.q) n += 1
 function passWork(w) { return F.authors.has(w.a) && passRest(w); }
 function passRest(w) {
   if (F.season === '-' ? w.se : (F.season && !(w.se || '').includes(F.season))) return false;
-  if (F.kib.size) { const k = kibOf(w); for (const x of F.kib) if (!k[x]) return false; }
+  if (F.kib.size) { const k = kibOf(w); for (const x of F.kib) if (x === MZ ? !mzOf(w).length : !k[x]) return false; }
   if (F.syu && !syuC(w).has(F.syu)) return false;
   if (F.tm && !tmHit(w)) return false;
   if (F.era.size && !(w.ai && (w.ai.ek || []).some(e => F.era.has(e)))) return false;
@@ -49117,11 +49129,11 @@ function renderList() {
   const ay = {}, yo = w => ay[w.a] ?? (ay[w.a] = kanaKey(((D.ainfo || {})[w.a] || {}).yomi || w.an));
   const rows = FW.slice().sort((a, b) => { if (k === 'kb') return kibScore(b) - kibScore(a) || byYomi(a, b); if (k === 't') return (a._h === 'その他') - (b._h === 'その他') || byYomi(a, b) * dir; if (k === 'an') return KCOL.compare(yo(a), yo(b)) * dir || byYomi(a, b);
     const x = a[k] ?? '', y = b[k] ?? ''; if ((x === '') !== (y === '')) return x === '' ? 1 : -1; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ja')) * dir || byYomi(a, b); });
-  $('lBody').innerHTML = rows.slice(0, lShown).map(w => `<tr data-id="${esc(w.id)}"><td><b>${esc(w.t)}</b>${w.st ? `<div class="lab">${stH(w)}</div>` : ''}${w.ai && w.ai.s ? `<div class="ara1">${esc(w.ai.s)}</div>` : ''}</td><td data-m="${w.min} 分${w.y ? '・' + w.y : ''}">${esc(w.an)}</td><td class="num">${w.ch.toLocaleString()}</td><td class="num">${w.min} 分</td><td>${esc(w.form)}${w.kids ? '（児童）' : ''}</td><td class="num">${w.y || ''}</td><td>${stags(w.se)}</td><td>${esc(topPlaces(w, 3).join('、'))}</td><td>${esc(((w.ai && w.ai.mo) || []).join('、'))}</td><td>${tools(w)}</td></tr>`).join('');
+  $('lBody').innerHTML = rows.slice(0, lShown).map(w => `<tr data-id="${esc(w.id)}"><td><b>${esc(w.t)}</b>${F.kib.has(MZ) ? mzOf(w).map(x => `<span class="mzt">🏷 ${esc(x)}</span>`).join('') : ''}${w.st ? `<div class="lab">${stH(w)}</div>` : ''}${w.ai && w.ai.s ? `<div class="ara1">${esc(w.ai.s)}</div>` : ''}</td><td data-m="${w.min} 分${w.y ? '・' + w.y : ''}">${esc(w.an)}</td><td class="num">${w.ch.toLocaleString()}</td><td class="num">${w.min} 分</td><td>${esc(w.form)}${w.kids ? '（児童）' : ''}</td><td class="num">${w.y || ''}</td><td>${stags(w.se)}</td><td>${esc(topPlaces(w, 3).join('、'))}</td><td>${esc(((w.ai && w.ai.mo) || []).join('、'))}</td><td>${tools(w)}</td></tr>`).join('');
   $('lBody').querySelectorAll('tr').forEach(tr => tr.onclick = e => { if (!e.target.closest('.tl')) openWork(tr.dataset.id); });
   $('lMore').style.display = rows.length > lShown ? '' : 'none';
   const seg = (v, t) => `<button data-s="${v}" class="${(k === 'kb' ? 'kb' : 't') === v ? 'on' : ''}">${t}</button>`;
-  $('lSub').innerHTML = `<b>${rows.length.toLocaleString()} 作品</b><button class="omk" ${rows.length ? '' : 'disabled'}>🎲 おまかせで1本</button>${conds().length ? '<button class="lk" id="lRs">ぜんぶ もとにもどす</button>' : ''}${F.kib.size ? `<span class="seg">${seg('kb', '気分に合う順')}${seg('t', '五十音順')}</span><span class="lab">気分は、AIが読んでつけた言葉で分けています</span>` : ''}`;
+  $('lSub').innerHTML = `<b>${rows.length.toLocaleString()} 作品</b><button class="omk" ${rows.length ? '' : 'disabled'}>🎲 おまかせで1本</button>${conds().length ? '<button class="lk" id="lRs">ぜんぶ もとにもどす</button>' : ''}${F.kib.size ? `<span class="seg">${seg('kb', '気分に合う順')}${seg('t', '五十音順')}</span><span class="lab">気分は、AIが読んでつけた言葉で分けています${F.kib.has(MZ) ? '。めずらしタグは、1つの作品にしかついていない言葉です' : ''}</span>` : ''}`;
   $('lSub').querySelector('.omk').onclick = () => openWork(rows[Math.floor(Math.random() * rows.length)].id); if ($('lRs')) $('lRs').onclick = () => $('fReset').onclick();
   $('lSub').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { lSort = [b.dataset.s, 1]; renderList(); });
   const ix = k === 't' && rows.length > 60; $('lIdx').hidden = !ix; $('v-list').classList.toggle('idx', ix);
@@ -49284,7 +49296,7 @@ function backCover(w) {
 
 /* 大きくして、次々読む（縦書きの本と同じで、左がつぎ） */
 let RTOP = false, RBOX = false, RL = [], RI = 0, RF = null, BLCH = false, RND = null, RKEEP = null;
-/* ランダム：今しぼっている作品から、終わりなく。ひとまわりするまで同じ本は出さず、同じ作家も続けない */
+/* ランダム：しぼりこみに関係なく全作品から、終わりなく。ひとまわりするまで同じ本は出さず、同じ作家も続けない */
 function shufB(ws, last) {
   const a = [...ws]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   for (let i = 0, p = last; i < a.length; p = a[i].a, i++) if (a[i].a === p) { const j = a.findIndex((w, k) => k > i && w.a !== p); if (j < 0) break; [a[i], a[j]] = [a[j], a[i]]; }
@@ -49299,7 +49311,7 @@ function seenSet(id, v) { loadSeen(); const k = String(parseInt(id, 10)); if ((S
 function seenPut() { if (!SCUR) return; const a = $('shB').getAnimations()[0]; if (a) seenSet(SCUR, Math.max(1, Math.min(99, Math.round((a.currentTime || 0) / SBAR * 100)))); }
 /* まだ出ていない本 → 途中の本 → 見た本 */
 function shufS(ws, last) { let r = []; [w => !seenP(w), w => seenP(w) > 0 && seenP(w) < 100, w => seenP(w) >= 100].forEach(f => { const g = ws.filter(f); if (g.length) r = r.concat(shufB(g, r.length ? WBYID.get(r[r.length - 1]).a : last)); }); return r; }
-function rndBase() { const f = FW.filter(covOK), few = f.length < 2, all = D.works.filter(covOK); return { ws: few ? all : f, some: !few && f.length < all.length, auto: true }; }
+function rndBase() { return { ws: D.works.filter(covOK), auto: true }; }
 function openRandom() { loadSeen(); const r = rndBase(), ids = shufS(r.ws); openReader(ids[0], ids, r); }
 /* 顔：写真があれば写真、なければ作家の色に一文字 */
 const kfH = a => `<span class="kf" data-kf="${esc(canonA(a))}" style="--c:${col(a)}">${esc([...a][0])}</span>`;
@@ -49322,12 +49334,19 @@ function auReset() {
   loadSeen(); SCUR = null; if (AUP.back) { Object.assign(SEEN, AUP.back); AUP.back = null; } else { AUP.back = {}; AUP.ws.forEach(w => { const k = fid(w); if (SEEN[k]) { AUP.back[k] = SEEN[k]; delete SEEN[k]; } }); } saveSeen(); auPaint();
 }
 function auPlay(id) {
-  const a = AUP.a, all = AUP.ws, me = WBYID.get(id), rest = all.filter(w => w.id !== id), un = rest.filter(w => seenP(w) < 100), lap = !un.length && seenP(me) >= 100 ? rest : un, r = RND ? { ws: RND.ws, some: RND.some } : rndBase();
-  let ws = r.ws.filter(w => w.a !== a), some = r.some; if (ws.length < 2) { ws = D.works.filter(w => w.a !== a && covOK(w)); some = false; } /* 終わったら、だまってほかの人へ */
-  SCUR = null; RND = { ws, some, auto: true, au: { n: me.an, all: all.length, N: lap.length + 1 } }; RL = [id, ...shufS(lap)]; RI = 0; RBOX = false; $('rd').classList.remove('one'); auClose(); showR(); $('rd').focus({ preventScroll: true });
+  const a = AUP.a, all = AUP.ws, me = WBYID.get(id), rest = all.filter(w => w.id !== id), un = rest.filter(w => seenP(w) < 100), lap = !un.length && seenP(me) >= 100 ? rest : un, ws = D.works.filter(w => w.a !== a && covOK(w)); /* 終わったら、だまってほかの人へ */
+  SCUR = null; RND = { ws, auto: true, au: { n: me.an, all: all.length, N: lap.length + 1, s: 0 } }; RL = [id, ...shufS(lap)]; RI = 0; RBOX = false; $('rd').classList.remove('one'); auClose(); showR(); $('rd').focus({ preventScroll: true });
 }
-const auIn = () => !!(RND && RND.au && RI < RND.au.N);
-function auOff() { const ids = shufS(RND.ws); RND = { ws: RND.ws, some: RND.some, auto: true }; RL = ids; RI = 0; showR(); $('rd').focus({ preventScroll: true }); }
+const auIn = () => !!(RND && RND.au && RI >= RND.au.s && RI < RND.au.s + RND.au.N);
+/* 気分の札：いまの本とバーはそのままで、つぎの本からその札の本だけにする。もう一度押すと、もとにもどる */
+const tgNow = () => auIn() && RND.au.tag || '';
+function tgCut(ids, was) { RL = RL.slice(0, RI + 1).concat(ids); RBOX = false; $('rd').classList.remove('one'); if (!was) { showR(); return; } while ($('sh').children.length > RI + 1) $('sh').lastChild.remove(); shFill(); shHead(); }
+function tgPlay(k) {
+  if (tgNow() === k) return tgOff(); seenPut(); loadSeen(); const me = WBYID.get(RL[RI]), all = moIx().ws.get(k).filter(covOK), rest = all.filter(w => w !== me), un = rest.filter(w => seenP(w) < 100), lap = !un.length && seenP(me) >= 100 ? rest : un, was = !!RND;
+  RND = { ws: D.works.filter(covOK), auto: was ? RND.auto : true, au: { n: k, tag: k, all: all.length, N: lap.length + 1, s: RI } }; tgCut(shufS(lap, me.a), was);
+}
+function tgOff() { const id = RL[RI], b = rndBase(); RND = { ws: b.ws, auto: RND.auto }; tgCut(shufS(b.ws.filter(w => w.id !== id), WBYID.get(id).a), true); }
+function auOff() { if (tgNow()) return tgOff(); const ids = shufS(RND.ws); RND = { ws: RND.ws, auto: true }; RL = ids; RI = 0; showR(); $('rd').focus({ preventScroll: true }); }
 $('shA').onclick = e => { const b = e.target.closest('[data-au]'), s = e.target.closest('[data-aw]'); if (s) auPlay(s.dataset.aw); else if (b && b.dataset.au === 'r') auReset(); else if (b) { auClose(); $('rd').focus({ preventScroll: true }); } };
 $('shO').onclick = () => auOff();
 { let sure = 0; $('tkMi').onclick = () => { const b = $('tkMi'); if (!sure) { sure = 1; b.textContent = 'ほんとうに消す（もう一度押す）'; setTimeout(() => { sure = 0; if (b.textContent[0] === 'ほ') b.textContent = '見た印をぜんぶ消す'; }, 5000); return; } sure = 0; SEEN = {}; saveSeen(); b.textContent = '消しました'; setTimeout(() => { b.textContent = '見た印をぜんぶ消す'; }, 2500); }; }
@@ -49342,7 +49361,7 @@ function showR() {
   const w = WBYID.get(RL[RI]); if (!w) return; if (isSh()) { shShow(); return; }
   $('rB').style.setProperty('--c', col(w.an)); $('rB').style.setProperty('--bw', bwW(w)); $('rB').innerHTML = tenOf(w, 1) + jacket(w); $('rB').classList.toggle('has', !!notesOf(w).length);
   $('rBl').hidden = !(w.ai.f && w.ai.b); if (!$('rBl').firstChild) $('rBl').innerHTML = BLS; blOn($('rBl'));
-  $('rN').textContent = RND ? `🎲 ${RND.some ? `しぼった${RND.ws.length.toLocaleString()}作品から　` : ''}${(RI + 1).toLocaleString()}冊め` : RL.length > 1 ? `${w.an}　${RI + 1}／${RL.length}` : w.an; $('rF').innerHTML = `<button class="fs ${fsK(fid(w))}" data-fs="${esc(w.id)}">📚</button>`; $('rT').innerHTML = `<b>${esc(w.t)}</b>${w.st ? ' ' + stH(w) : ''}${RND ? '　' + esc(w.an) : ''}<br>${w.y ? w.y + '年　' : ''}約${chJ(w.ch)}・読むのに約${w.min < 60 ? w.min + '分' : (w.min / 60).toFixed(1) + '時間'}`;
+  $('rN').textContent = RND ? `🎲 ${(RI + 1).toLocaleString()}冊め` : RL.length > 1 ? `${w.an}　${RI + 1}／${RL.length}` : w.an; $('rF').innerHTML = `<button class="fs ${fsK(fid(w))}" data-fs="${esc(w.id)}">📚</button>`; $('rT').innerHTML = `<b>${esc(w.t)}</b>${w.st ? ' ' + stH(w) : ''}${RND ? '　' + esc(w.an) : ''}<br>${w.y ? w.y + '年　' : ''}約${chJ(w.ch)}・読むのに約${w.min < 60 ? w.min + '分' : (w.min / 60).toFixed(1) + '時間'}`;
   $('rY').href = yomuURL(w); $('rY').textContent = yomuL(w).slice(3); $('rNext').disabled = !RND && RI >= RL.length - 1; $('rPrev').disabled = RI <= 0; autoR();
 }
 const stepR = d => { const n = RI + d; if (isSh()) { shGo(n); return; } if (RND && n >= RL.length) RL = RL.concat(shufB(RND.ws, WBYID.get(RL[RI]).a)); if (n >= 0 && n < RL.length) { RI = n; showR(); } };
@@ -49368,7 +49387,7 @@ const isSh = () => $('rd').classList.contains('short'); let SHI = -1, SHT = 0, S
 const ICP = '<svg viewBox="0 0 24 24"><rect x="6.2" y="5" width="4" height="14" rx="1"/><rect x="13.8" y="5" width="4" height="14" rx="1"/></svg>', ICT = '<svg viewBox="0 0 24 24"><path d="M8.2 5v14L19.6 12z"/></svg>';
 const shSl = i => $('sh').children[i];
 function shCard(w, i) {
-  const mo = (w.ai.mo || []).slice(0, 4).map(x => { const m = KIB.find(q => q[2].test(x)) || KIB.find(q => q[3].test(x)); return `<span>${m ? m[1] + ' ' : ''}${esc(x)}</span>`; }).join('');
+  const mo = (w.ai.mo || []).slice(0, 4).map(x => { const m = KIB.find(q => q[2].test(x)) || KIB.find(q => q[3].test(x)); const k = moKey(x), t = `${k === MZ ? '🏷 ' : m ? m[1] + ' ' : ''}${esc(x)}`; return k ? `<button data-s="m" data-mk="${esc(k)}" aria-pressed="false" title="${k === MZ ? 'めずらしタグの本だけを流す' : '「' + esc(k) + '」の本だけを流す'}">${t}</button>` : `<span>${t}</span>`; }).join('');
   return `<div class="rb" style="--bw:${bwW(w)}">${tenOf(w, 1)}${jacket(w)}</div><div class="shi"><h3>${esc(w.t)}${w.st ? ' ' + stH(w) : ''}</h3><p><button class="sha" data-s="au" aria-label="${esc(w.an)}の裏表紙をならべる">${kfH(w.an)}<b>${esc(w.an)}</b><em>›</em></button><span>${w.y ? w.y + '年　' : ''}約${w.min < 60 ? w.min + '分' : (w.min / 60).toFixed(1) + '時間'}</span></p>${mo ? `<div class="shm">${mo}</div>` : ''}<a href="${esc(yomuURL(w))}" target="yomu">${yomuL(w)}</a></div>
 <div class="shr"><button data-s="f" data-shf="${esc(w.id)}"><i></i><span class="lb"></span></button>${w.ai.f && w.ai.b ? `<button data-s="b"><i>📝</i><span class="lb">${SK.bl === 'b' ? 'どんな話？' : 'ひと場面'}</span></button>` : ''}<button data-s="i"><i>👀</i><span class="lb">くわしく</span></button>${RND ? '<button data-s="p"><i></i><span class="lb"></span></button>' : ''}</div>${i === 0 && RL.length > 1 && !SHW ? '<div class="shh">' + (matchMedia('(hover:hover)').matches ? '﹀ ホイールか ↓ キーで、つぎの本' : '︿ 上にすべらせると、つぎの本') + '</div>' : ''}`;
 }
@@ -49378,8 +49397,8 @@ function shFill() {
   const s = $('sh'), n = Math.min(RL.length, RI + 4); while (s.children.length < n) { const d = document.createElement('section'); d.className = 'shs'; d.style.setProperty('--c', col(WBYID.get(RL[s.children.length]).an)); s.append(d); }
   [...s.children].forEach((d, i) => { const near = Math.abs(i - RI) <= 2; if (near && !d.firstChild) d.innerHTML = shCard(WBYID.get(RL[i]), i); else if (!near && d.firstChild) d.innerHTML = ''; d.setAttribute('aria-hidden', i !== RI); kfGo(d); }); shPaint();
 }
-function shPaint() { document.querySelectorAll('[data-shf]').forEach(b => { const on = !!FS[String(parseInt(b.dataset.shf, 10))]; b.classList.toggle('hav', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? '❤️' : '📚'; b.lastChild.textContent = on ? '本棚にある' : '本棚へ'; }); document.querySelectorAll('[data-s=p]').forEach(b => { const a = RND && RND.auto; b.firstChild.innerHTML = a ? ICP : ICT; b.lastChild.textContent = a ? 'とめる' : 'つづける'; }); }
-function shHead() { const au = RND && RND.au, on = auIn(); $('shO').hidden = !on; $('shN').textContent = on ? `🎲 ${au.n}　${(au.all - au.N + RI + 1).toLocaleString()}／${au.all.toLocaleString()}` : RND ? `🎲 ${RND.some ? 'しぼった作品から　' : ''}${(RI + 1 - (au ? au.N : 0)).toLocaleString()}冊め` : RL.length > 1 ? `${RI + 1}／${RL.length}` : ''; $('shK').hidden = !RND; $('shU').disabled = RI <= 0; $('shD').disabled = !RND && RI >= RL.length - 1; }
+function shPaint() { const tg = tgNow(); $('sh').querySelectorAll('[data-mk]').forEach(b => { const on = b.dataset.mk === tg; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); document.querySelectorAll('[data-shf]').forEach(b => { const on = !!FS[String(parseInt(b.dataset.shf, 10))]; b.classList.toggle('hav', on); b.setAttribute('aria-pressed', on); b.firstChild.textContent = on ? '❤️' : '📚'; b.lastChild.textContent = on ? '本棚にある' : '本棚へ'; }); document.querySelectorAll('[data-s=p]').forEach(b => { const a = RND && RND.auto; b.firstChild.innerHTML = a ? ICP : ICT; b.lastChild.textContent = a ? 'とめる' : 'つづける'; }); }
+function shHead() { const au = RND && RND.au, on = auIn(); $('shO').hidden = !on; $('shO').textContent = on && au.tag ? 'ほかの本も' : 'ほかの作家も'; $('shN').textContent = on ? `🎲 ${au.n}　${(au.all - au.N + RI - au.s + 1).toLocaleString()}／${au.all.toLocaleString()}` : RND ? `🎲 ${(RI + 1 - (au && RI >= au.s + au.N ? au.N : 0)).toLocaleString()}冊め` : RL.length > 1 ? `${RI + 1}／${RL.length}` : ''; $('shK').hidden = !RND; $('shU').disabled = RI <= 0; $('shD').disabled = !RND && RI >= RL.length - 1; }
 function shShow() { $('sh').innerHTML = ''; SHI = RI; shFill(); $('sh').scrollTo({ top: shSl(RI).offsetTop, behavior: 'instant' }); shHead(); autoR(); }
 function shGo(i) { if (i < 0 || !shSl(i)) return; $('sh').scrollTo({ top: shSl(i).offsetTop, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); }
 $('sh').addEventListener('scroll', () => { if (!isSh()) return; const s = $('sh'), i = Math.round(s.scrollTop / s.clientHeight); if (i !== RI && shSl(i)) { RI = SHI = i; SHW = true; if (RND) RND.auto = true; /* 止めるのは、その1冊だけ */ shFill(); shHead(); autoR(); } }, { passive: true });
@@ -49406,7 +49425,7 @@ function like(w, x, y, btn) {
 }
 { let last = 0, tm = 0; $('sh').addEventListener('click', e => {
   const w = WBYID.get(RL[RI]), b = e.target.closest('[data-s]'), sh = shSl(RI) && shSl(RI).querySelector('[data-s=f]'); if (e.target.closest('a')) return;
-  if (b) { const k = b.dataset.s; if (k === 'au') { clearTimeout(tm); auOpen(w.a); } else if (k === 'p') shPlay(); else if (k === 'i') $('rI').click(); else if (k === 'b') { SK.bl = SK.bl === 'b' ? 'f' : 'b'; saveSK(); BLCH = true; [...$('sh').children].forEach(d => { d.innerHTML = ''; }); shFill(); /* バーはそのまま進める */ } else if (onSh(w)) { const o = FS[fid(w)]; setFS(w, null); saidFS(w, o); } else { const r = b.firstChild.getBoundingClientRect(); like(w, r.left + r.width / 2, r.top + r.height / 2, b); } return; }
+  if (b) { const k = b.dataset.s; if (k === 'au') { clearTimeout(tm); auOpen(w.a); } else if (k === 'm') { clearTimeout(tm); tgPlay(b.dataset.mk); } else if (k === 'p') shPlay(); else if (k === 'i') $('rI').click(); else if (k === 'b') { SK.bl = SK.bl === 'b' ? 'f' : 'b'; saveSK(); BLCH = true; [...$('sh').children].forEach(d => { d.innerHTML = ''; }); shFill(); /* バーはそのまま進める */ } else if (onSh(w)) { const o = FS[fid(w)]; setFS(w, null); saidFS(w, o); } else { const r = b.firstChild.getBoundingClientRect(); like(w, r.left + r.width / 2, r.top + r.height / 2, b); } return; }
   const n = e.timeStamp; if (n - last < 320) { clearTimeout(tm); last = 0; like(w, e.clientX, e.clientY, sh); } else { last = n; clearTimeout(tm); tm = setTimeout(shPlay, 330); } }); }
 $('shX').onclick = () => closeReader(); $('rB').ondblclick = e => { const w = WBYID.get(RL[RI]); getSelection().removeAllRanges(); like(w, e.clientX, e.clientY, $('rF').querySelector('.fs')); };
 /* マウスのホイールとトラックパッド：ひと回しで1冊 */
