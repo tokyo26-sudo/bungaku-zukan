@@ -825,7 +825,13 @@ const RYT={"5":[["原作","ツルゲーネフ"]],"58820":[["原作","プルス"]
 const qH=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return(h%1679616).toString(36)};
 const atURL=(id,s,q)=>(/^https?:$/.test(location.protocol)?new URL('yomu.html',location.href).href:'https://tokyo26-sudo.github.io/bungaku-zukan/yomu.html')+`?id=${+id||id}&at=${s[0]}.${s[1]}-${s[2]}.${s[3]}-${qH(q)}`;
 /* URLの at から場所を出す。字がずれていたら、同じ長さの同じ文をさがす */
-let ATS=null;function atSpan(){const m=/^(\d+)\.(\d+)-(\d+)\.(\d+)-([0-9a-z]+)$/.exec(P.get('at')||'');if(!m||+P.get('id')!==+W.id)return null;const s=m.slice(1,5).map(Number);if(PARAS[s[0]]&&PARAS[s[2]]&&qH(ntText(...s))===m[5])return s;const L=s[3]-s[1];if(s[0]===s[2]&&L>1&&L<3000){let b=null;PARAS.forEach((p,i)=>{for(let k=0;k+L<=p.len;k++)if(qH(p.plain.slice(k,k+L))===m[5]&&(!b||Math.abs(i-s[0])<Math.abs(b[0]-s[0])))b=[i,k,i,k+L]});return b}return null}
+/* f：文から場所をさがす。空白・句読点・かっこのちがいは見ない。字のちがいで見つからないときは、文の中のいちばん長く合うところ（6字以上）へ */
+const fSkip=/[\s　「」『』（）()〔〕［］\[\]、。，．・…―—‐\-！？!?“”"〝〟゛゜〓※]/;
+function fSpan(q){const t=[],m=[];PARAS.forEach((p,i)=>{const s=p.plain||'';for(let a=0;a<s.length;a++)if(!fSkip.test(s[a])){t.push(s[a]);m.push([i,a])}});
+  const T=t.join(''),n=[...Array(q.length).keys()].map(i=>q[i]).filter(c=>!fSkip.test(c)).join('');if(!n)return null;let k=T.indexOf(n),L=n.length;
+  if(k<0)for(L=n.length-1;L>=Math.min(6,n.length-1)&&L>2&&k<0;L--)for(let a=0;a+L<=n.length;a++){k=T.indexOf(n.substr(a,L));if(k>=0){L++;break}}
+  if(k<0)return null;const x=m[k],z=m[k+L-1];return[x[0],x[1],z[0],z[1]+1]}
+let ATS=null;function atSpan(){if(P.get('f')&&+P.get('id')===+W.id){const s=fSpan(P.get('f'));if(s)P.set('at',`${s[0]}.${s[1]}-${s[2]}.${s[3]}-${qH(ntText(...s))}`);P.delete('f');return s}const m=/^(\d+)\.(\d+)-(\d+)\.(\d+)-([0-9a-z]+)$/.exec(P.get('at')||'');if(!m||+P.get('id')!==+W.id)return null;const s=m.slice(1,5).map(Number);if(PARAS[s[0]]&&PARAS[s[2]]&&qH(ntText(...s))===m[5])return s;const L=s[3]-s[1];if(s[0]===s[2]&&L>1&&L<3000){let b=null;PARAS.forEach((p,i)=>{for(let k=0;k+L<=p.len;k++)if(qH(p.plain.slice(k,k+L))===m[5]&&(!b||Math.abs(i-s[0])<Math.abs(b[0]-s[0])))b=[i,k,i,k+L]});return b}return null}
 const ntCiteU=n=>ntCite(n)+atURL(n.id,ntSpan(n)||[n.i0,n.a0,n.i1,n.a1],n.q);
 const ntCite=n=>{const i=String(+n.id||n.id),x=IDX[i];return`“${n.q}”`+citeOf(n.au||W.author,n.ti||W.title,n.st!==undefined?n.st:W.sub,RYT[i],x&&x[7])};
 async function ntCopy(b,t){const o=b.dataset.o||(b.dataset.o=b.textContent);let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}b.textContent=ok?'コピーしました':'コピーできませんでした';clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent=o},1800)}
