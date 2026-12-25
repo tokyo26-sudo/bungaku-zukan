@@ -347,11 +347,11 @@ body:not(.naosu) .ed{display:none}
 #zCats select{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}#aKao img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;vertical-align:middle;margin-right:10px}
 .zh{grid-column:1/-1;flex:1 0 100%;font-size:13px;font-weight:600;color:var(--sub);padding:8px 2px 2px}
 #filters.sk .fa{display:none}
-</style>
+.kck{display:flex!important;align-items:center;gap:6px}.kck input{width:18px;height:18px;margin:0}</style>
 </head>
 <body>
 <header>
-  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v0.81</small></div><span class="lab hdT">青空文庫の作品を、地図と図鑑で</span>
+  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v0.82</small></div><span class="lab hdT">青空文庫の作品を、地図と図鑑で</span>
   <span id="dataSt"></span><span id="atoSt" role="status" hidden></span>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎞️ ショートあらすじ</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px" aria-label="使いかた">❓<span> 使いかた</span></button>
@@ -399,11 +399,12 @@ body:not(.naosu) .ed{display:none}
     <label>🌄 土地柄<select id="fLand"></select></label>
     <label>💬 方言<select id="fDia"></select></label>
     <label>🖊️ 書かれた時代<select id="fWro"></select></label>
+    <label class="kck"><input type="checkbox" id="fKot"> 📜 古典だけ</label>
     <label>📏 長さ<select id="fLen"><option value="">すべて</option><option value="0-2000">掌編（〜2千字・約4分）</option><option value="2001-20000">短編（〜2万字・約40分）</option><option value="20001-80000">中編（〜8万字）</option><option value="80001-200000">長編（〜20万字）</option><option value="200001-">大長編（20万字〜）</option></select></label>
     <label>📄 形式<select id="fForm"><option value="">すべて</option></select></label>
   </div>
   <details class="dg"><summary>⚙️ こまかい設定</summary><div class="fine">
-    <label title="AIが読んだ作品は、ふだん「舞台・出来事・回想」の土地だけを数えます"><input type="checkbox" id="fTalk"> 話に出ただけの土地も数える</label>
+    <label title="AIが読んだ作品は、ふだん「舞台・出来事・回想・題材」の土地だけを数えます"><input type="checkbox" id="fTalk"> 話に出ただけの土地も数える</label>
     <label><input type="checkbox" id="fRisk"> あいまいな語も数える</label>
     <label>地名は <select id="fMin"><option value="1">1回以上</option><option value="2">2回以上</option><option value="3">3回以上</option><option value="5">5回以上</option></select></label></div></details>
   <button id="dDone">作品を見る</button>
@@ -47498,15 +47499,15 @@ Vailima 島	Vailima|しま
 <p>青空文庫の作品を、土地や気分から見つけて、そのまま縦書きで読めるサイトです。登録もお金もいりません。</p><p class="lab" id="tkN"></p>
 <h4>まずは、このどれかから</h4>
 <div class="tkg">
-<button data-tk="jp"><b>🗾 土地からさがす</b><span>地図の市区町村を押すと、そこが出てくる作品が並びます。海か同じ土地をもう一度押すと、えらぶのをやめます。地図の上には、作品のカードが出ます。土地を押したあと、「つぎの5作品」のボタンを押すと、カードがつぎつぎに変わります。舞台の作品が少ない土地では、「回想」などの印をつけて、話に出てくる作品も出します。</span></button>
+<button data-tk="jp"><b>🗾 土地からさがす</b><span>地図の市区町村を押すと、そこが出てくる作品が並びます。海か同じ土地をもう一度押すと、えらぶのをやめます。地図の上には、作品のカードが出ます。土地を押したあと、「つぎの5作品」のボタンを押すと、カードがつぎつぎに変わります。舞台の作品が少ない土地では、「回想」などの印をつけて、話に出てくる作品も出します。「題材」は、だれかがそこへ行く話ではなく、その土地のことをくわしく書いた作品です。</span></button>
 <button data-tk="list"><b>😱 気分からさがす</b><span>「こわい」「笑える」「5分で読める」などを押して、しぼります。</span></button>
 <button data-tk="rnd"><b>🎞️ おまかせで出会う</b><span>裏表紙のあらすじが、次々に出てきます。</span></button>
-<button data-tk="sakka"><b>✍️ 作家からさがす</b><span>作家の作品と、年譜・こぼれ話が見られます。</span></button>
+<button data-tk="sakka"><b>✍️ 作家からさがす</b><span>作家の作品と、年譜・こぼれ話が見られます。いちばん上の「📜 古典の棚」には、古典が古い順に並びます。『源氏物語』のように訳した本は、もとの作者と、訳した人の、どちらからも行けます。</span></button>
 </div>
 <h4>読むまでの流れ</h4>
 <ol><li>作品の名前を押すと、あらすじや登場人物が出ます。結末は、押すまで出ません。</li><li>「<b>縦書きで読む</b>」を押すと、本文が別のタブでひらきます。</li><li>気に入ったら「<b>📚 本棚へ</b>」を押します。もう一度押すと、本棚から出します。</li></ol>
 <h4>くわしく</h4>
-<details><summary>🔍 さがす・しぼる</summary><ul><li>左上の「さがす・しぼる」で、作家・時代・季節・方言・長さなどを組み合わせられます。</li><li>しぼった結果は、地図・図鑑・作品さがしに効きます。ショートあらすじは、しぼりこみに関係なく、全作品から出ます。</li><li>気分の「🏷 めずらしタグ」は、1つの作品にしかついていない言葉です。「ほろ酔い」「ぐうたら」などがあります。</li><li>作品の窓にならぶタグ（ジャンル・主人公・時代・場所など）を押すと、同じタグの作品が並びます。</li><li>作品が少ないと感じたら、「ぜんぶ もとにもどす」を押してください。</li><li>作品の下にならぶ地名のボタンを押すと、その前後の文が出ます。文を押すと、縦書きのその場所がひらきます。</li><li>作品の窓の「AIの選んだ気になるフレーズ」と「方言・土地のことば」も、文を押すと、縦書きのその場所がひらきます。</li></ul></details>
+<details><summary>🔍 さがす・しぼる</summary><ul><li>左上の「さがす・しぼる」で、作家・時代・季節・方言・長さなどを組み合わせられます。</li><li>しぼった結果は、地図・図鑑・作品さがしに効きます。ショートあらすじは、しぼりこみに関係なく、全作品から出ます。</li><li>「📜 古典だけ」を押すと、『古事記』『源氏物語』『方丈記』などの古典だけになります。</li><li>気分の「🏷 めずらしタグ」は、1つの作品にしかついていない言葉です。「ほろ酔い」「ぐうたら」などがあります。</li><li>作品の窓にならぶタグ（ジャンル・主人公・時代・場所など）を押すと、同じタグの作品が並びます。</li><li>作品が少ないと感じたら、「ぜんぶ もとにもどす」を押してください。</li><li>作品の下にならぶ地名のボタンを押すと、その前後の文が出ます。文を押すと、縦書きのその場所がひらきます。</li><li>作品の窓の「AIの選んだ気になるフレーズ」と「方言・土地のことば」も、文を押すと、縦書きのその場所がひらきます。</li></ul></details>
 <details><summary>🗾 地図の動かしかた</summary><ul><li>2回つづけて押すと、大きくなります。パソコンはマウスのホイール、スマホは2本の指でも、大きさを変えられます。</li><li>スマホは片手でもできます。1回さわって離し、すぐまたさわったまま、下へ動かすと大きく、上へ動かすと小さくなります。</li><li>土地をえらんだあと、海を押すと、えらぶのをやめます。海ぞいでは、ねらいが外れることがあるので、陸のすぐそばを押しても何もおきません。</li><li>地図の色は、作品の数です。色の見かたは、右上の「⚙ 見た目」にあります。</li></ul></details>
 <details><summary>🌏 世界地図と📖 図鑑</summary><ul><li>世界地図は、国か丸い点（都市）を押します。日本地図と同じように、作品のカードも出ます。じゃまなときは「カードなし」を押します。上の「大陸」のボタンでは、「ヨーロッパ」「南米」のような大陸の名前が出てくる作品が並びます。</li><li>国は、今の国で分けています。昔の話も、その場所の今の国に入ります（ペルシャはイラン、清は中国など）。</li><li>土地の名前の横の旗は、今の市区町村・都道府県・国の旗です。昔の話でも、今の旗を出しています。政令市の区は、市の旗です。国旗の絵は <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a>（MIT License、© 2013 Panayiotis Lipiridis）、市区町村と都道府県の旗の絵は、ウィキペディアのパブリックドメインの素材を使っています。</li><li>図鑑は、動物・植物・妖怪・有名人などのカードです。カードを押すと、それが出てくる作品が並びます。</li><li>カードを押すと、言海などの昔の辞書にある言葉なら、辞書へ行くボタンが出ます。</li><li>図鑑の上の段の「タグずかん」では、AIがつけたタグを、気分・ジャンル・主人公・職業・時代・場所・実在の人に分けて見られます。「💼 職業」では、岡っ引き・女中・書生・代用教員・中尉など、そういう人が出てくる作品をさがせます（AIが書いた人物の紹介からひろったもので、もれや、まちがいもあります）。五十音順や、気分ごとにならべられます。実在の人は、「ロシアの作家」のように、国と職業でしぼれます（国と職業はAIが付けたもので、まちがいもあります）。作品さがしの「🏷 タグを全部見る」からも行けます。</li><li>図鑑の上の段には「物の値段」「時代でくらべる」「文豪、文豪を語る」もあります。「文豪、文豪を語る」は、時代で分けたり、ひとりの年表で見たりできます。</li></ul></details>
 <details><summary>🎞️ ショートあらすじ</summary><ul><li>文庫本の裏表紙のように、あらすじだけを次々に読めます。15秒たつと、自動でつぎの本に変わります。</li><li>スマホは、上にすべらせるとつぎの本、下でまえの本。パソコンは、マウスのホイール、↑↓キー、右の矢印でめくれます。</li><li>1回押すと止まり、もう1回でつづきます。2回つづけて押すと、本棚に入ります。</li><li>「どんな話？」と「ひと場面」で、のせる文を変えられます。</li><li>作者の名前を押すと、その人の裏表紙がならびます。1冊押すと、そこからはその人の作品だけが流れます。</li><li>「皮肉」「静か」などのタグを押すと、つぎの本から、そのタグの作品だけが流れます。🏷のタグは、めずらしタグの作品だけになります。もう一度押すか、上の「ほかの本も」で、もとにもどります。</li><li>裏表紙の下の赤い線は、どこまで見たかのしるしです。最後まで見た本は、灰色になって「見た」と出ます。</li><li><button id="tkMi">見た印をぜんぶ消す</button></li></ul></details>
@@ -47515,7 +47516,7 @@ Vailima 島	Vailima|しま
 <details><summary>📚 本棚と、ふせんメモ</summary><ul><li>背表紙を押すと、裏表紙を見るか、縦書きで読むかを選べます。</li><li>「自分の順」のときは、本をつかんで動かせます。スマホは長く押してから動かします。長い作品ほど、背が太くなります。</li><li>「ふせんメモ」には、貼った文章がまとまります。「テキストで保存」「ぜんぶコピー」で取り出せます。</li><li>「出典つきコピー」を押すと、“文章”のあとに作家名『題名』よりが付きます。「出典とURL」なら、その箇所を縦書きの画面でひらくURLも付きます。縦書きの画面でも、文章を選ぶと出ます。</li></ul></details>
 <details><summary>⚙ 見た目を変える</summary><ul><li>右上の「見た目」で、配色・書体・地図の下地を選べます。縦書きの画面の設定とは別です。</li></ul></details>
 <h4>知っておいてほしいこと</h4>
-<ul><li>本棚とふせんは、<b>いま使っているブラウザの中だけ</b>に残ります。ブラウザのデータを消すと、なくなります。ときどき、本棚の下の「<b>控えを保存</b>」を押しておくと安心です。別の機械へは「控えを読みこむ」で移せます。</li><li>あらすじ・人物・地名・値段などは、AIが全文を読んでつけたものです。まちがいもあります。</li><li>本文は青空文庫のものです。昔の作品なので、今とはちがう言葉づかいも、そのままのせています。</li></ul>
+<ul><li>本棚とふせんは、<b>いま使っているブラウザの中だけ</b>に残ります。ブラウザのデータを消すと、なくなります。ときどき、本棚の下の「<b>控えを保存</b>」を押しておくと安心です。別の機械へは「控えを読みこむ」で移せます。</li><li>あらすじ・人物・地名・値段などは、AIが全文を読んでつけたものです。詩や句集には「どんな詩か」、研究の文には「何について書いた文か」が書いてあります。まちがいもあります。</li><li>本文は青空文庫のものです。昔の作品なので、今とはちがう言葉づかいも、そのままのせています。</li></ul>
 </div></div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 
@@ -48057,8 +48058,10 @@ const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n)
 let D = null, WBYID = new Map(), FW = [];
 let GJP = null, GPREF = null, GWORLD = null;
 const CODE = {}, PREFNAME = {}, PREFCODE = {}, ISONAME = {};
-const F = { authors: new Set(), season: '', len: '', form: '', q: '', risk: false, min: 1, talk: false, land: '', spot: '', era: new Set(), dia: '', wro: '', kib: new Set(), syu: '', tm: '', tag: '' };
-const ROLES = ['舞台', '出来事', '回想', '名前が出ただけ', '作中の話の中', 'たとえ', '言い回し'];
+const F = { authors: new Set(), season: '', len: '', form: '', q: '', risk: false, min: 1, talk: false, land: '', spot: '', era: new Set(), dia: '', wro: '', kib: new Set(), syu: '', tm: '', tag: '', kot: false };
+const ROLES = ['舞台', '出来事', '回想', '名前が出ただけ', '作中の話の中', 'たとえ', '言い回し']; ROLES[2.5] = '題材';
+/* w.a2：訳した本の、もとの作者など。その人の名前からも、作品に行ける */
+const wAs = w => w.a2 ? [w.a, ...w.a2] : [w.a];
 const roleOf = (w, k) => w.pr ? w.pr[k] : undefined;
 const roTag = r => r === undefined ? '' : `<span class="ro ${r < 3 ? 'm' : ''}">${ROLES[r]}</span>`;
 let AGG = null;
@@ -48125,7 +48128,7 @@ function setData(d) {
   d.works.forEach(w => { if (w.t.includes('※［＃小書き片仮名ヲ］')) w.t = w.t.replace('※［＃小書き片仮名ヲ］', 'ヲ'); }); d.works.forEach(w => { if (w.ai && w.ai.mo) w.ai.mo = w.ai.mo.filter(x => x !== '不' && x !== 'không' && x !== '講演'); }); /* こわれたタグと、ジャンルへ移したもの */ D = d; WBYID = new Map(d.works.map(w => [w.id, w]));
   F.authors = new Set(Object.keys(d.authors));
   const yo = id => kanaKey(((d.ainfo || {})[id] || {}).yomi || d.authors[id]);
-  const nOf = {}; d.works.forEach(w => { nOf[w.a] = (nOf[w.a] || 0) + 1; });
+  const nOf = {}; d.works.forEach(w => wAs(w).forEach(a => { nOf[a] = (nOf[a] || 0) + 1; }));
   $('fAuthors').innerHTML = '<button class="lk" id="auAll">ぜんぶ</button>・<button class="lk" id="auNone">ぜんぶ外す</button><div class="aus">' + Object.entries(d.authors).sort((x, y) => KCOL.compare(yo(x[0]), yo(y[0]))).map(([id, n]) => `<div class="cr"><label><input type="checkbox" checked data-a="${esc(id)}">${kaoI(n, "m")}<span>${esc(n)}</span><small>${nOf[id] || 0}</small></label><button class="lk" data-only="${esc(id)}" aria-label="${esc(n)}だけにする">だけ</button></div>`).join('') + '</div>';
   $('fAuthors').querySelectorAll('input').forEach(el => el.onchange = () => { el.checked ? F.authors.add(el.dataset.a) : F.authors.delete(el.dataset.a); changed(); });
   $('fAuthors').querySelectorAll('[data-only]').forEach(b => b.onclick = () => { F.authors = new Set([b.dataset.only]); changed(); });
@@ -48221,8 +48224,8 @@ const ERAG = [['日本', ['神話・大昔（日本）', '飛鳥・奈良', '平
   ['中国・アジア', ['中国・三国まで', '中国・六朝から唐', '中国・宋と元', '中国・明と清', '中国・清のあと', '朝鮮の昔', 'インド・中東の昔']],
   ['ヨーロッパ', ['古代ギリシャ・ローマ', 'ヨーロッパ・中世', 'ヨーロッパ・16〜18世紀', 'ヨーロッパ・19世紀', 'ヨーロッパ・20世紀']],
   ['アメリカ・そのほか', ['アメリカ・19世紀まで', 'アメリカ・20世紀', 'そのほかの国の昔', 'そのほかの国の近現代']]];
-const WRO = ['江戸', '明治', '大正', '昭和（戦前）', '昭和（戦後）', 'わからない'];
-const wroOf = w => !w.y || w._late ? 'わからない' : w.y < 1868 ? '江戸' : w.y < 1912 ? '明治' : w.y < 1926 ? '大正' : w.y < 1946 ? '昭和（戦前）' : '昭和（戦後）';
+const WRO = ['江戸より前', '江戸', '明治', '大正', '昭和（戦前）', '昭和（戦後）', 'わからない'];
+const wroOf = w => !w.y || w._late ? 'わからない' : w.y < 1603 ? '江戸より前' : w.y < 1868 ? '江戸' : w.y < 1912 ? '明治' : w.y < 1926 ? '大正' : w.y < 1946 ? '昭和（戦前）' : '昭和（戦後）';
 // いま効いている条件：[見せる名前, 外すとき]
 function conds() {
   const c = [], sel = (id, k, pre = '') => { if (F[k]) c.push([pre + $(id).selectedOptions[0].textContent.replace(/（[\d,]+）$/, ''), () => { F[k] = ''; }]); }, na = Object.keys(D.authors).length;
@@ -48230,6 +48233,7 @@ function conds() {
   if (F.authors.size < na) c.push([F.authors.size && F.authors.size < 4 ? [...F.authors].map(a => D.authors[a]).join('・') : '作家 ' + F.authors.size + ' 人', () => { F.authors = new Set(Object.keys(D.authors)); }]);
   F.era.forEach(e => c.push([e, () => F.era.delete(e)]));
   F.kib.forEach(k => c.push([k, () => { F.kib.delete(k); if (!F.kib.size && lSort[0] === 'kb') lSort = ['t', 1]; }])); if (F.syu) c.push([F.syu, () => { F.syu = ''; }]); if (F.tm) c.push([F.tm, () => { F.tm = ''; }]); if (F.tag) c.push(['🏷 ' + F.tag.slice(F.tag.indexOf(':') + 1), () => { F.tag = ''; }]);
+  if (F.kot) c.push(['📜 古典だけ', () => { F.kot = false; }]);
   sel('fSeason', 'season', '季節：'); sel('fSpot', 'spot'); sel('fLand', 'land'); sel('fDia', 'dia', '方言：'); sel('fWro', 'wro', '書かれたのは'); sel('fLen', 'len'); sel('fForm', 'form');
   return c;
 }
@@ -48238,6 +48242,7 @@ function syncF() {
   const na = Object.keys(D.authors).length; if (document.activeElement !== $('fQ')) $('fQ').value = F.q;
   $('fAuthors').querySelectorAll('input').forEach(e => { e.checked = F.authors.has(e.dataset.a); }); $('fEra').querySelectorAll('input').forEach(e => { e.checked = F.era.has(e.dataset.e); });
   Object.entries({ fSeason: 'season', fSpot: 'spot', fLand: 'land', fDia: 'dia', fWro: 'wro', fLen: 'len', fForm: 'form' }).forEach(([id, k]) => { $(id).value = F[k]; });
+  $('fKot').checked = F.kot;
   $('nAu').textContent = F.authors.size < na ? F.authors.size + ' 人' : 'ぜんぶ'; $('nEra').textContent = F.era.size ? F.era.size + ' つ' : '';
   const c = conds(), on = document.body.classList.contains('drw'); $('fReset').style.visibility = c.length ? '' : 'hidden';
   $('dBtn').classList.toggle('act', !on && !!c.length); $('dBtn').firstElementChild.textContent = on ? 'とじる' : c.length ? c.map(x => x[0]).join('・') : innerWidth <= 820 ? 'さがす' : 'さがす・しぼる';
@@ -48362,8 +48367,8 @@ function qOne(q) {
 function qAll() { if (QK.q === F.q && QK.D === D && QK.n === D.works.length) return QK; const ts = F.q.split(/[\s　]+/).filter(Boolean).map(qOne); QK = { q: F.q, D, n: D.works.length, ts, s: new Set(ts.flatMap(x => [...x.s])), ex: new Set(ts.flatMap(x => [...x.ex])) }; return QK; }
 const tHit = (w, o) => o.t(w.t + ' ' + w.st) || (o.kq && w._k && (w._k.startsWith(o.kq) || (o.kq.length > 3 && (w._k + ' ' + w._s).includes(o.kq))));
 /* さがした言葉が、どれくらい中心にある作品か */
-function qScore(w) { let n = 0; qAll().ts.forEach(o => { if (w.t === o.q) n += 1e7; else if (tHit(w, o) || o.au.has(w.a)) n += 1e6; for (const k in w.p) if (o.t(D.places[k].label || '') || (w.ps[k] || []).some(x => o.t(x) || o.pl.has(x))) n += w.p[k] * 2; for (const k in w.z) if (o.s.has(k)) n += w.z[k] * (o.ex.has(k) ? 3 : 1); }); return n; }
-function passWork(w) { return F.authors.has(w.a) && passRest(w); }
+function qScore(w) { let n = 0; qAll().ts.forEach(o => { if (w.t === o.q) n += 1e7; else if (tHit(w, o) || wAs(w).some(a => o.au.has(a))) n += 1e6; for (const k in w.p) if (o.t(D.places[k].label || '') || (w.ps[k] || []).some(x => o.t(x) || o.pl.has(x))) n += w.p[k] * 2; for (const k in w.z) if (o.s.has(k)) n += w.z[k] * (o.ex.has(k) ? 3 : 1); }); return n; }
+function passWork(w) { return (F.authors.has(w.a) || !!w.a2 && w.a2.some(a => F.authors.has(a))) && passRest(w); }
 function passRest(w) {
   if (F.season === '-' ? w.se : (F.season && !(w.se || '').includes(F.season))) return false;
   if (F.kib.size) { const k = kibOf(w); for (const x of F.kib) if (x === MZ ? !mzOf(w).length : !k[x]) return false; }
@@ -48372,13 +48377,14 @@ function passRest(w) {
   if (F.tm && !tmHit(w)) return false;
   if (F.era.size && !(w.ai && (w.ai.ek || []).some(e => F.era.has(e)))) return false;
   if (F.wro && wroOf(w) !== F.wro) return false;
+  if (F.kot && !w.kt) return false;
   if (F.dia && !(w.ai && (w.ai.dl || []).some(x => x[0] === F.dia))) return false;
   if (F.land && !(w.ai && w.ai.l.includes(F.land))) return false;
   if (F.spot && !(w.ai && w.ai.sp.includes(F.spot))) return false;
   if (F.len) { const [lo, hi] = F.len.split('-'); if (w.ch < +lo || (hi && w.ch > +hi)) return false; }
   if (F.form && w.form !== F.form) return false;
   if (F.q) {
-    const hit = qAll().ts.every(o => { const has = o.t; return tHit(w, o) || o.au.has(w.a) || Object.keys(w.p).some(k => has(D.places[k].label || '') || (w.ps[k] || []).some(s => has(s) || o.pl.has(s)) || o.pl.has(D.places[k].label))
+    const hit = qAll().ts.every(o => { const has = o.t; return tHit(w, o) || wAs(w).some(a => o.au.has(a)) || Object.keys(w.p).some(k => has(D.places[k].label || '') || (w.ps[k] || []).some(s => has(s) || o.pl.has(s)) || o.pl.has(D.places[k].label))
       || Object.keys(w.z).some(k => o.s.has(k) && zukanOk(k, w)) || (w.ai && has(w.ai.s + w.ai.mo.join() + w.ai.g.join() + w.ai.pe.join() + (w.ai.ch || []).map(c => c[6] ? '' : c[0] + ' ' + c[1] + ' ' + c[2].join()).join())); });
     if (!hit) return false;
   }
@@ -48462,6 +48468,7 @@ function refresh() {
 }
 ['fSeason', 'fLen', 'fForm', 'fMin'].forEach(id => $(id).onchange = () => { F[{ fSeason: 'season', fLen: 'len', fForm: 'form', fMin: 'min' }[id]] = id === 'fMin' ? +$(id).value : $(id).value; changed(); });
 $('fRisk').onchange = () => { F.risk = $('fRisk').checked; changed(); };
+$('fKot').onchange = () => { F.kot = $('fKot').checked; changed(); };
 $('fTalk').onchange = () => { F.talk = $('fTalk').checked; changed(); };
 ['fDia', 'fLand', 'fSpot', 'fWro'].forEach(id => $(id).onchange = () => { F[{ fDia: 'dia', fLand: 'land', fSpot: 'spot', fWro: 'wro' }[id]] = $(id).value; changed(); });
 let qT; $('fQ').oninput = () => { clearTimeout(qT); qT = setTimeout(() => { const q = $('fQ').value.trim(); if (q !== F.q) { F.q = q; changed(); } }, 300); };
@@ -49077,7 +49084,7 @@ let KAO = null;
 const kaoFiles = n => { const a = n === '芥川龍之介' ? [n, '芥川竜之介'] : [n]; return a.flatMap(x => ['jpg', 'png', 'jpeg', 'webp'].map(e => 'kao/' + encodeURIComponent(x) + '.' + e)); };
 const KAOOK = new Map(), KAOU = new Map();
 /* 名前のとなりに出す、丸い顔。写真のない人は、名前の1文字め。画面に見えたときに読みこむ */
-const kaoI = (n, c) => { const a = canonA(n), u = KAOU.get(a); return `<i class="kaoI${c ? ' ' + c : ''}" aria-hidden="true" style="background:${col(n)}"${u ? '' : ` data-kn="${esc(a)}"`}>${u ? `<img src="${u}" alt="">` : esc(a[0])}</i>`; };
+const kaoI = (n, c) => { const a = canonA(n), u = KAOU.get(a); return `<i class="kaoI${c ? ' ' + c : ''}" aria-hidden="true" style="background:${col(n)}"${u ? '' : ` data-kn="${esc(a)}"`}>${u ? `<img src="${u}" alt="">` : a === '作者不詳' ? '？' : esc(a[0])}</i>`; };
 if (/^(https?|file):/.test(location.protocol)) {
   const io = new IntersectionObserver(l => l.forEach(x => { if (!x.isIntersecting) return; const e = x.target, n = e.dataset.kn; io.unobserve(e); kaoTry(n).then(u => { if (u) { KAOU.set(n, u); e.innerHTML = `<img src="${u}" alt="">`; } }); }), { rootMargin: '150px' });
   let t = 0; const go = () => { t = 0; document.querySelectorAll('.kaoI[data-kn]:not([data-ks])').forEach(e => { e.dataset.ks = 1; io.observe(e); }); };
@@ -49263,7 +49270,7 @@ function fdCen(c) {
 const FDN = 3; // 舞台の作品がこれより少ない土地は、ゆるくする
 function fdAuto() {
   if (FD.au && FD.au.D === D) return FD.au; const T = new Map(), by = new Map(), one = [], stage = new Map();
-  D.works.forEach(w => { if (!w.pr) return; const c = {}, all = {}; for (const k in w.p) { const e = D.places[k], r = w.pr[k]; if (!e || e.kind !== 'jp' || r > 3) continue; const n = w.p[k], t = Math.min(r, 1) + (r > 2); all[t] = (all[t] || 0) + n; if (e.codes.length !== 1) continue; const q = e.codes[0], x = (c[q] = c[q] || {})[t] = c[q][t] || { n: 0, m: 0, l: '', r }; x.n += n; x.r = Math.min(x.r, r); if (n > x.m) { x.m = n; x.l = e.label; } }
+  D.works.forEach(w => { if (!w.pr) return; const c = {}, all = {}; for (const k in w.p) { const e = D.places[k], r = w.pr[k]; if (!e || e.kind !== 'jp' || r > 3) continue; const n = w.p[k], t = Math.min(r, 1) + (r > 2.5); all[t] = (all[t] || 0) + n; if (e.codes.length !== 1) continue; const q = e.codes[0], x = (c[q] = c[q] || {})[t] = c[q][t] || { n: 0, m: 0, l: '', r }; x.n += n; x.r = Math.min(x.r, r); if (n > x.m) { x.m = n; x.l = e.label; } }
     let b = null; for (const q in c) { const t = Math.min(...Object.keys(c[q])), x = c[q][t], s = x.n / all[t] * (1 - Math.exp(-x.n / 6)), r = [w.id, q, x.l, 0, s, x.r]; const o = T.get(q) || T.set(q, [[], [], []]).get(q); o[t].push(r); if (!b || t < b[6] || t === b[6] && s > b[4]) b = [...r, t]; } if (b && b[6] < 2 && b[4] > .2) one.push(b); });
   T.forEach((o, q) => { o.forEach(l => l.sort((a, b) => b[4] - a[4])); const l = o[0].filter(r => r[4] > .04 || o[0].length < FDN); if (l.length < FDN) l.push(...o[1].slice(0, FDN)); if (!l.length) l.push(...(o[0].length ? o[0] : o[2]).slice(0, FDN)); by.set(q, l); const p = q.slice(0, 2); stage.set(p, (stage.get(p) || 0) + o[0].length); });
   one.sort((a, b) => a[6] - b[6] || b[4] - a[4]);
@@ -49371,7 +49378,7 @@ function goBasho(k, id) {
 /* 図鑑のデータから：ほかの作家より、とびぬけて多いもの */
 const PSTAT = new Map();
 function profStat(id) { const key = D.updated + id; if (PSTAT.has(key)) return PSTAT.get(key); const W = BYA.get(id), other = {}, me = {}, pl = {}; let N = 0;
-  D.works.forEach(w => { if (w.a !== id) N++; for (const k in w.z) { if (k[0] === 'h' || k[0] === 'j' || !zukanOk(k, w) || inZ(w.zn, k)) continue; const o = w.a === id ? me : other; o[k] = (o[k] || 0) + 1; } });
+  D.works.forEach(w => { const mine = w.a === id || !!w.a2 && w.a2.includes(id); if (!mine) N++; for (const k in w.z) { if (k[0] === 'h' || k[0] === 'j' || !zukanOk(k, w) || inZ(w.zn, k)) continue; const o = mine ? me : other; o[k] = (o[k] || 0) + 1; } });
   W.forEach(w => Object.entries(w.p).forEach(([k, c]) => { if (placeOk(k, c, w)) pl[k] = (pl[k] || 0) + 1; }));
   const min = Math.max(3, Math.min(10, W.length * .05)), seen = new Set(), odd = Object.entries(me).filter(([k, n]) => n >= min && D.zukan[k]).map(([k, n]) => [k, n, n / W.length / (((other[k] || 0) + 1) / N)]).filter(x => x[2] >= 2).sort((a, b) => b[2] - a[2]).filter(([k]) => { const n = D.zukan[k].name; if (seen.has(n)) return false; seen.add(n); return true; }).slice(0, 12);
   const r = { odd, pl: Object.entries(pl).filter(([k, n]) => n >= 2 && !/^(日本|中国|支那|朝鮮|イギリス|フランス|ドイツ|ロシア|アメリカ|西洋)$/.test(D.places[k].label)).sort((a, b) => b[1] - a[1]).slice(0, 10), ch: W.reduce((s, w) => s + w.ch, 0) }; PSTAT.set(key, r); return r; }
@@ -49382,7 +49389,7 @@ function profHTML(A, P, G) {
   const h = P.h, id = A.id, n = h.名前 || canonA(A.name), b = h.生 || '', d = h.没 || '', age = ageAt(b, d), st = profStat(id);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '', S = (k, t, f) => P[k].length ? `<section><h4>${t}</h4>${f(P[k])}</section>` : '';
   const by = +b.slice(0, 4) || 0, ps = [...G.pairs.values()].filter(p => p.a === canonA(A.name) || p.b === canonA(A.name)), rel = new Map(); ps.forEach(p => { const o = p.a === canonA(A.name), x = o ? p.b : p.a, r = rel.get(x) || { o: 0, i: 0 }; r[o ? 'o' : 'i'] += p.ws.size; rel.set(x, r); });
-  return `<div class="pf"><div class="ptop"><span class="pface" id="pfFace" style="background:${col(A.name)}">${esc(n[0])}</span><div><div class="lab">${esc(h.よみ || A.yomi || '')}</div><div class="pname">${esc(n)}</div><div class="pdate">${dateJ(b, h.旧暦)}${b && d ? '〜' : ''}${dateJ(d)}${age !== null ? `（${age}歳没）` : ''}</div><div class="lab">${BYA.get(id).length} 作品・${chJ(st.ch)}</div></div></div>
+  return `<div class="pf"><div class="ptop"><span class="pface" id="pfFace" style="background:${col(A.name)}">${n === '作者不詳' ? '？' : esc(n[0])}</span><div><div class="lab">${esc(h.よみ || A.yomi || '')}</div><div class="pname">${esc(n)}</div><div class="pdate">${dateJ(b, h.旧暦)}${b && d ? '〜' : ''}${dateJ(d)}${age !== null ? `（${age}歳没）` : ''}</div><div class="lab">${BYA.get(id).length} 作品・${chJ(st.ch)}</div></div></div>
     ${h.ひとこと ? `<p class="plead">${esc(h.ひとこと)}</p>` : ''}
     <dl class="pdl">${row('本名', esc(h.本名 || ''))}${row('生年', esc(h.生年 || ''))}${row('生まれ', h.生まれ ? esc(h.生まれ) + ' ' + (/諸説/.test(h.生まれ) ? '' : mapA([(/今の(.+?)）/.exec(h.生まれ) || [, h.生まれ])[1]])) : '')}${Object.keys(h).filter(k => !['名前', 'よみ', '生', '没', '旧暦', '本名', '生年', '生まれ', 'ひとこと', 'しらべた日'].includes(k)).map(k => row(esc(k), esc(h[k]))).join('')}</dl>
     <div class="p2">${S('年譜', '年譜', l => `<table class="pnen">${l.map(({ c }) => `<tr><td>${esc(c[0])}</td><td>${by && +c[0] >= by && (!d || +c[0] <= +d.slice(0, 4)) ? (d && +c[0] === +d.slice(0, 4) ? age : +c[0] - by) + '歳' : ''}</td><td>${profT(id, c.slice(1).join('｜'))}</td></tr>`).join('')}</table><div class="lab">年齢は、その年の誕生日を迎えたあとの満年齢。亡くなった年は、亡くなったときの年齢。</div>`)}
@@ -49397,12 +49404,11 @@ function profHTML(A, P, G) {
 }
 async function renderProf(A) {
   const el = $('aBody'), n = canonA(A.name), t0 = await profText(n); if (SK.a !== A.id || SK.view !== 'prof') return; const t = PDRAFT[n] !== undefined ? PDRAFT[n] : t0;
-  if (!t && !NAOSU) { el.innerHTML = '<div class="hint" style="padding:30px 4px">この作家のプロフィールは、まだありません。</div>'; return; }
   const G = bungoData(), show = (box, tx) => { box.innerHTML = profHTML(A, parseProf(tx), G);
     kaoTry(n).then(u => { const f = box.querySelector('#pfFace'); if (u && f) f.innerHTML = `<img src="${u}" alt="${esc(n)}">`; }); box.querySelectorAll('[data-face]').forEach(f => kaoTry(f.dataset.face).then(u => { if (u) f.innerHTML = `<img src="${u}" alt="">`; }));
     box.querySelectorAll('[data-pw]').forEach(a => a.onclick = e => { e.preventDefault(); openWork(a.dataset.pw); }); box.querySelectorAll('[data-pz]').forEach(b => b.onclick = () => profList(A.id, b.dataset.pz)); box.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => goBasho(b.dataset.tm, b.closest('.tkr').dataset.tw)); box.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => profList(A.id, b.dataset.pp, true));
     const go = w => { $('aBg').click(); if (w) bgWho(w); }; box.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { const a = bgAid(b.dataset.pr); a ? openSakka(a) : go(b.dataset.pr); }); if (box.querySelector('#pfBg')) box.querySelector('#pfBg').onclick = () => go(); };
-  if (!NAOSU) { show(el, t); return; }
+  if (!NAOSU) { const o = (D.ainfo || {})[A.id] || {}; show(el, t || `生：${o.born || ''}\n没：${o.died || ''}\nひとこと：${A.name === '作者不詳' ? 'だれが書いたか、わかっていない古典です。' : ''}`); if (!t) { const f = el.querySelector('.pfoot'); if (f) f.insertAdjacentHTML('beforebegin', '<div class="lab">年譜とこぼれ話は、まだありません。</div>'); } return; }
   el.innerHTML = `<div class="pedit"><b>🔧 ${esc(n)} のプロフィールを直す</b> <span class="lab" id="pfSt"></span><textarea id="pfTx" spellcheck="false" aria-label="プロフィールの文字"></textarea><div class="prow"><button id="pfDl">${esc(n)}.txt を保存</button><button id="pfUn">元にもどす</button><span class="lab">保存したファイルを、GitHubの prof フォルダに上書きすると、公開されます。</span></div></div><div id="pfV"></div>`;
   const tx = $('pfTx'), st = () => { $('pfSt').textContent = PDRAFT[n] !== undefined ? '直しかけ（このブラウザの中だけ）' : ''; }; tx.value = t || `名前：${n}\nよみ：\n生：\n没：\n生まれ：\nひとこと：\n\n[年譜]\n\n[まず読むなら]\n\n[こぼれ話]\n\n[ゆかりの場所]\n`; st(); show($('pfV'), tx.value); let tm;
   tx.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { if (tx.value === t0) delete PDRAFT[n]; else PDRAFT[n] = tx.value; saveDraft(); st(); show($('pfV'), tx.value); }, 300); };
@@ -49470,35 +49476,50 @@ function titleKey(w) { const m = /[　（〔]([一二三四五六七八九]|[Ⅰ
 function prepSakka() {
   BYA = new Map();
   D.works.forEach(w => {
-    w._k = titleKey(w); w._s = /^[0-9０-９]/.test(w.st || '') ? w.st.normalize('NFKC') : kanaKey(w.sty || w.st); w._h = headOf(w._k);
+    w._k = titleKey(w); w._s = w.jn !== undefined ? String(Math.round(w.jn * 10)).padStart(9, '0') : /^[0-9０-９]/.test(w.st || '') ? w.st.normalize('NFKC') : kanaKey(w.sty || w.st); w._h = headOf(w._k);
     const d = yearIn(w.died); w._late = !!(w.y && d && w.y > d + 1);   // 亡くなって2年目より後＝全集などで初めて出た年
-    if (!BYA.has(w.a)) BYA.set(w.a, []); BYA.get(w.a).push(w);
+    wAs(w).forEach(a => { if (!D.authors[a]) return; if (!BYA.has(a)) BYA.set(a, []); BYA.get(a).push(w); });
   });
   BYA.forEach(ws => { const g = {}; ws.forEach(w => { w._yy = w.y; w._yl = w._late; if (/^[0-9０-９]/.test(w.st || '')) (g[w.t] = g[w.t] || []).push(w); }); Object.values(g).forEach(a => { if (a.length < 2) return; const f = a.filter(w => w.y && !w._late).sort((x, y) => x.y - y.y)[0] || a.find(w => w.y); a.forEach(w => { w._yy = f ? f.y : null; w._yl = f ? f._late : false; }); }); });
   const I = D.ainfo || {};
-  AL = [...BYA.keys()].map(id => ({ id, name: D.authors[id], yomi: (I[id] && I[id].yomi) || '', b: yearIn(BYA.get(id)[0].born), d: yearIn(BYA.get(id)[0].died) }))
+  AL = [...BYA.keys()].map(id => ({ id, name: D.authors[id], yomi: (I[id] && I[id].yomi) || '', b: yearIn((I[id] || BYA.get(id)[0]).born), d: yearIn((I[id] || BYA.get(id)[0]).died) }))
     .sort((x, y) => KCOL.compare(kanaKey(x.yomi || x.name), kanaKey(y.yomi || y.name)));
-  if (!BYA.has(SK.a)) { SK.a = null; $('v-sakka').classList.remove('pick'); }
+  if (SK.a !== 'KOTEN' && !BYA.has(SK.a)) { SK.a = null; $('v-sakka').classList.remove('pick'); }
 }
 const byYomi = (x, y) => (x._h === 'その他') - (y._h === 'その他') || KCOL.compare(x._k, y._k) || KCOL.compare(x.t, y.t) || KCOL.compare(x._s, y._s);
 const yrank = w => !w._yy ? 2 : w._yl ? 1 : 0;
 const byYear = (x, y) => yrank(x) - yrank(y) || (x._yy && y._yy ? x._yy - y._yy : 0) || byYomi(x, y);
-const ERAJ = w => !w._yy ? '年がわからない作品' : w._yl ? '亡くなったあとに全集などで出た作品（書いた年は、もっと前）' : w._yy < 1868 ? '江戸' : w._yy < 1912 ? '明治' : w._yy < 1926 ? '大正' : w._yy < 1946 ? '昭和（戦前）' : '昭和（戦後）';
+const ERAJ = w => !w._yy ? '年がわからない作品' : w._yl ? '亡くなったあとに全集などで出た作品（書いた年は、もっと前）' : w._yy < 1603 ? '江戸より前' : w._yy < 1868 ? '江戸' : w._yy < 1912 ? '明治' : w._yy < 1926 ? '大正' : w._yy < 1946 ? '昭和（戦前）' : '昭和（戦後）';
 const LENJ = m => m <= 5 ? '5分まで' : m <= 15 ? '15分まで' : m <= 30 ? '30分まで' : m <= 60 ? '1時間まで' : m <= 180 ? '3時間まで' : '3時間より長い';
 const chJ = n => n < 1e4 ? (Math.round(n / 100) * 100 || n).toLocaleString() + '字' : (n / 1e4).toFixed(1) + '万字';
 function openSakka(a) { SK.a = a; SK.q = ''; SK.open.clear(); showView('sakka'); renderSakka(); $('aMain').scrollTop = 0; }
 function awRow(w, sub, au) {
-  return `<div class="aw${sub ? ' sub' : ''}" data-id="${esc(w.id)}"><div>${sub ? '' : `<b>${esc(w.t)}</b>`}${w.st ? `<span class="st">${stH(w)}</span>` : sub ? '<span class="st">（副題なし）</span>' : ''}${w.role === '翻訳者' ? '<span class="st">（翻訳）</span>' : ''}${au ? `<span class="st">${kaoI(w.an)}${esc(w.an)}</span>` : ''}${stags(w.se)}${au && FS[fid(w)] && FS[fid(w)].m ? `<div class="memo c-${FS[fid(w)].c}">${esc(FS[fid(w)].m)}</div>` : ''}</div><span class="num">${w.y ? w.y + (w._late ? '<small>（全集）</small>' : '') : ''}</span><span class="num ch">${chJ(w.ch)}<br>${minJ(w.min)}</span>${tools(w)}<a class="yomu" href="${esc(yomuURL(w))}" target="yomu" title="${yomuL(w).slice(3)}" aria-label="${esc(w.t)}：${yomuL(w).slice(3)}">📖</a>${w.ai ? `<div class="syn clamp">${esc(w.ai.s)}</div>` : ''}</div>`;
+  return `<div class="aw${sub ? ' sub' : ''}" data-id="${esc(w.id)}"><div>${sub ? '' : `<b>${esc(w.t)}</b>`}${w.st ? `<span class="st">${stH(w)}</span>` : sub ? '<span class="st">（副題なし）</span>' : ''}${SK.a === 'KOTEN' ? '' : SK.a !== w.a && !au && w.a2 ? `<span class="st">（${esc(w.an)}${w.role === '翻訳者' ? '訳' : ''}）</span>` : w.role === '翻訳者' ? '<span class="st">（翻訳）</span>' : ''}${w.gb && SK.a !== 'KOTEN' ? '<span class="st">（原文）</span>' : ''}${au ? `<span class="st">${kaoI(w.an)}${esc(w.an)}</span>` : ''}${stags(w.se)}${au && FS[fid(w)] && FS[fid(w)].m ? `<div class="memo c-${FS[fid(w)].c}">${esc(FS[fid(w)].m)}</div>` : ''}</div><span class="num">${w.y ? w.y + (w._late ? '<small>（全集）</small>' : '') : ''}</span><span class="num ch">${chJ(w.ch)}<br>${minJ(w.min)}</span>${tools(w)}<a class="yomu" href="${esc(yomuURL(w))}" target="yomu" title="${yomuL(w).slice(3)}" aria-label="${esc(w.t)}：${yomuL(w).slice(3)}">📖</a>${w.ai ? `<div class="syn clamp">${esc(w.ai.s)}</div>` : ''}</div>`;
+}
+/* ---------- 古典の棚：もとの作品ができた古い順。w.kt＝できた年（おおよそ）、w.gb＝原文のまま ---------- */
+const KTS = new Set([900, 1008, 1120, 1240]), KTE = y => y < 794 ? '奈良時代' : y < 1185 ? '平安時代' : y < 1336 ? '鎌倉時代' : y < 1603 ? '室町・戦国' : '江戸時代';
+const kotW = () => D.works.filter(w => w.kt);
+function renderKoten(box) {
+  $('v-sakka').classList.remove('prof'); const all = kotW(), ws = all.filter(passRest).sort((a, b) => a.kt - b.kt || KCOL.compare(a._k, b._k) || KCOL.compare(a._s, b._s)), g = new Map(); ws.forEach(w => { if (!g.has(w.t)) g.set(w.t, []); g.get(w.t).push(w); });
+  let cur = '', h = ''; const by = w => { const o = (w.ry || []).find(r => r[0] === '原作'), u = (w.a2 || []).map(a => D.authors[a]).find(n => n === '作者不詳'); return w.role === '翻訳者' ? `${o ? o[1] : ''}（${w.an}訳）` : w.gb ? `${w.an}（原文）` : w.a2 && w.an !== '作者不詳' ? `${u || (w.t === '古事記物語' ? 'もとは古事記' : '')}（${w.an}の現代語）` : w.an + (w.ry ? `（${w.ry[0][1]}の書き直し）` : ''); };
+  g.forEach((l, t) => { const w = l[0], e = KTE(w.kt); if (e !== cur) { cur = e; h += `<div class="era" data-h="${e}">${e}</div>`; }
+    const s = `<span class="st">${esc(by(w))}・${w.kt}年ごろ${KTS.has(w.kt) ? '（推定）' : ''}</span>`;
+    if (l.length > 1) { const op = SK.open.has(t); h += `<div class="aw" data-ser="${esc(t)}" role="button" aria-expanded="${op}"><div><b>${op ? '▾' : '▸'} ${esc(t)}</b><span class="st">${l.length} 作</span>${s}</div></div>` + (op ? l.map(x => awRow(x, true)).join('') : ''); }
+    else h += awRow(w).replace('</b>', '</b>' + s); });
+  box.innerHTML = `<div class="ahead"><button class="lk abk" id="aBack">← 作家</button><h3>📜 古典の棚</h3> <span class="lab">${ws.length} 作品${ws.length < all.length ? `（全部で ${all.length}）` : ''}・もとの作品ができた古い順</span></div><div id="aBody">${h || '<div class="hint" style="padding:30px 4px">今の条件では見つかりませんでした。</div>'}</div>`;
+  $('aBack').onclick = () => { SK.a = null; renderSakka(); };
+  $('aBody').onclick = e => { if (e.target.closest('a,.tl')) return; const r = e.target.closest('[data-ser]'); if (r) { const t = r.dataset.ser; SK.open.has(t) ? SK.open.delete(t) : SK.open.add(t); const y = box.scrollTop; renderKoten(box); box.scrollTop = y; return; } const w = e.target.closest('[data-id]'); if (w) openWork(w.dataset.id); };
 }
 function renderSakka() {
   if (!D) return;
-  const cntA = new Map(); D.works.forEach(w => { if (passRest(w)) cntA.set(w.a, (cntA.get(w.a) || 0) + 1); });
+  const cntA = new Map(); D.works.forEach(w => { if (passRest(w)) wAs(w).forEach(a => cntA.set(a, (cntA.get(a) || 0) + 1)); });
   const AS = { n: (a, b) => (cntA.get(b.id) || 0) - (cntA.get(a.id) || 0), b: (a, b) => (a.b || 9999) - (b.b || 9999), c: (a, b) => sumA(b.id) - sumA(a.id) }, sumA = id => BYA.get(id).reduce((n, w) => n + w.ch, 0), al = AS[SK.as] ? AL.slice().sort(AS[SK.as]) : AL;
-  $('aList').innerHTML = `<label class="lab als">ならべ方 <select id="aAs">${[['', '50音順'], ['b', '生まれた順'], ['n', '作品の多い順'], ['c', '字数の多い順']].map(([v, n]) => `<option value="${v}"${(SK.as || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label>` + al.map(a => `<button data-a="${esc(a.id)}" class="${SK.a === a.id ? 'on' : ''}"><b>${esc(a.name)}</b><small>${SK.as === 'b' && a.b ? a.b + '年' : SK.as === 'c' ? chJ(sumA(a.id)) : (cntA.get(a.id) || 0) + ' 作品'}</small></button>`).join('');
+  $('aList').innerHTML = `<label class="lab als">ならべ方 <select id="aAs">${[['', '50音順'], ['b', '生まれた順'], ['n', '作品の多い順'], ['c', '字数の多い順']].map(([v, n]) => `<option value="${v}"${(SK.as || '') === v ? ' selected' : ''}>${n}</option>`).join('')}</select></label><button data-a="KOTEN" class="${SK.a === 'KOTEN' ? 'on' : ''}"><b>📜 古典の棚</b><small>${kotW().filter(passRest).length} 作品</small></button>` + al.map(a => `<button data-a="${esc(a.id)}" class="${SK.a === a.id ? 'on' : ''}"><b>${esc(a.name)}</b><small>${SK.as === 'b' && a.b ? a.b + '年' : SK.as === 'c' ? chJ(sumA(a.id)) : (cntA.get(a.id) || 0) + ' 作品'}</small></button>`).join('');
   $('aAs').onchange = () => { SK.as = $('aAs').value; renderSakka(); };
   $('aList').querySelectorAll('button').forEach(b => b.onclick = () => openSakka(b.dataset.a));
   $('v-sakka').classList.toggle('pick', !!SK.a);
   const A = AL.find(a => a.id === SK.a), box = $('aMain');
+  if (SK.a === 'KOTEN') { renderKoten(box); return; }
   if (!A) { box.innerHTML = '<div class="panel" style="border:none;background:none"><div class="hint">左から作家をえらぶと、作品がずらっと並びます。</div></div>'; return; }
   box.innerHTML = `<div class="ahead"><button class="lk abk" id="aBack">← 作家</button><span id="aKao"></span><h3>${esc(A.name)}</h3> <button class="lk" id="aBg">🔗 相関図で見る</button> <span class="lab">${A.b ? `${A.b}〜${A.d || ''}　` : ''}<span id="aN"></span></span>
     <div class="row"><span class="seg" id="aView"><button data-v="prof">プロフィール</button><button data-v="list">作品リスト</button><button data-v="back">裏表紙</button></span><span class="seg" id="aBl" role="group" aria-label="裏表紙にのせる文">${BLS}</span><span class="seg" id="aSort"><button data-v="kana">50音順</button><button data-v="year">年代順</button><button data-v="short">短い順</button><button data-v="long">長い順</button></span><input type="search" id="aQ" placeholder="題名・よみでさがす" value="${esc(SK.q)}"></div>
@@ -49762,7 +49783,7 @@ function openWork(id, keys) {
   const sbar = `<div class="sbar">${w.ss.map((v, i) => `<i class="s-${SEASONS[i]}" style="width:${v / tot * 100}%"></i>`).join('')}</div><div class="lab">${SEASONS.map((s, i) => `${SEASON_NAME[s]} ${w.ss[i] ?? 0}`).join('　')}</div>`;
   $('mbox').innerHTML = `<div class="xw"><button class="x" id="mx" aria-label="閉じる">✕</button></div>
     <h2>${esc(w.t)}</h2>${w.st ? `<div class="lab">${stH(w)}</div>` : ''}
-    <div class="facts"><span><button class="lk" id="mAu" title="この作家の作品をならべる">${kaoI(w.an, "l")}${esc(w.an)}</button>${w.role === '翻訳者' ? '（翻訳）' : ''}</span>${(w.ry || []).map(([a, b]) => `<span>${esc(a)}：${esc(b)}</span>`).join('')}<span>${w.ch.toLocaleString()} 字・約 ${w.min} 分</span><span>${esc(w.form)}${w.kids ? '（児童）' : ''}</span>${w.y ? `<span>初出 ${w.y} 年</span>` : ''}<span>${esc(w.kana)}</span>${w.se ? `<span class="tag s-${w.se}">${SEASON_NAME[w.se] || w.se}の話っぽい</span>` : ''}</div>
+    <div class="facts"><span><button class="lk" id="mAu" title="この作家の作品をならべる">${kaoI(w.an, "l")}${esc(w.an)}</button>${w.role === '翻訳者' ? '（翻訳）' : ''}</span>${(w.ry || []).map(([a, b]) => { const i = (w.a2 || []).find(x => D.authors[x] === b); return `<span>${esc(a)}：${i ? `<button class="lk" data-a2="${esc(i)}" title="この作者のページへ">${esc(b)}</button>` : esc(b)}</span>`; }).join('')}<span>${w.ch.toLocaleString()} 字・約 ${w.min} 分</span><span>${esc(w.form)}${w.kids ? '（児童）' : ''}</span>${w.kt ? `<span>もとの作品は ${w.kt} 年ごろ${KTS.has(w.kt) ? '（推定）' : ''}</span>` : w.y ? `<span>${w.yk ? w.y + ' 年に書かれた' : '初出 ' + w.y + ' 年'}</span>` : ''}${w.gb ? '<span>原文のまま</span>' : ''}<span>${esc(w.kana)}</span>${w.se ? `<span class="tag s-${w.se[0]}">${[...w.se].map(k => SEASON_NAME[k] || k).join('・')}の話っぽい</span>` : ''}</div>
     ${moodH(w)}${A ? `<div class="aitags aup">${line('📕 ジャンル', A.g, 'g')}${line('👤 主人公', A.h, 'h')}${line('💼 職業', tgRaw(w, 'jo'), 'jo')}${line('🕰️ 時代', A.er, 'er', A.eg ? '<small>（推定ふくむ）</small>' : '')}${line('🏘️ 土地柄', A.l, 'sp')}${line('📍 場所', A.sp, 'sp')}</div>` : ''}
     ${D.mada ? `<p class="lab mada" data-id="${esc(w.id)}">登場人物・図鑑などは、読みこみが終わると、ここに出ます。<br><span class="madaT">${esc(ATOST)}</span></p>` : ''}<div class="yb"><a class="yomu ybtn" href="${esc(yomuURL(w))}" target="yomu">${yomuL(w)}</a><div id="fsBox" data-id="${esc(w.id)}"></div></div><div class="links lks">${w.read ? `<a href="${esc(w.read)}" target="_blank" rel="noopener">青空文庫で本文を読む</a>` : ''}${w.card ? `<a href="${esc(w.card)}" target="_blank" rel="noopener">図書カード</a>` : ''}</div>
     ${A ? `<div class="cvrow">${covOK(w) ? `<div class="mcw"><div id="mCov" data-id="${esc(w.id)}" style="--c:${col(w.an)};--bw:${bwW(w)}" tabindex="0" role="button" aria-label="裏表紙を大きく見る">${tenOf(w)}${jacket(w)}</div><small>裏表紙（押すと大きく）</small></div>` : ''}<div><p class="synb">${esc(A.s)}</p>${fold('結末まで読む（ネタバレ）', A.e && `<p>${esc(A.e)}</p>`)}${fuseH(w)}</div></div>
@@ -49786,7 +49807,7 @@ function openWork(id, keys) {
   drawFsBox(w); if ($('mCov')) { $('mCov').onclick = () => openReader(w.id, [w.id]); $('mCov').onkeydown = e => { if (e.key === 'Enter') openReader(w.id, [w.id]); }; }
   $('mbox').querySelectorAll('.mo[data-m]').forEach(b => b.onclick = () => { closeModal(); F.kib = new Set([b.dataset.m]); lSort = ['kb', 1]; lShown = 200; showView('list'); changed(); });
   $('mbox').querySelectorAll('[data-tf]').forEach(b => b.onclick = () => tgList(b.dataset.tf, b.dataset.t));
-  $('mAu').onclick = () => { closeModal(); openSakka(w.a); };
+  $('mAu').onclick = () => { closeModal(); openSakka(w.a); }; $('mbox').querySelectorAll('[data-a2]').forEach(b => b.onclick = () => { closeModal(); openSakka(b.dataset.a2); });
   $('mbox').querySelectorAll('.k').forEach(el => el.onclick = () => toggleKwic(w, el));
 }
 /* 一覧や地図から来たとき：押した言葉の所まで送って、色をつける */
