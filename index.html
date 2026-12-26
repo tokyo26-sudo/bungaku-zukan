@@ -369,7 +369,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v0.96</small></div>
+  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v0.97</small></div>
   <span id="dataSt"></span><span id="atoSt" role="status" hidden></span>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎞️ ショートあらすじ</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px" aria-label="使いかた">❓<span> 使いかた</span></button>
@@ -54812,7 +54812,7 @@ function bungoPanel(G, scroll) {
 }
 /* 顔写真：kao/名前.jpg（なければ作家の色に一文字）。出どころは kao/shutten.txt */
 let KAO = null;
-const kaoFiles = n => { const a = n === '芥川龍之介' ? [n, '芥川竜之介'] : [n]; return a.flatMap(x => ['jpg', 'png', 'jpeg', 'webp'].map(e => 'kao/' + encodeURIComponent(x) + '.' + e)); };
+const kaoFiles = n => { const a = n === '芥川龍之介' ? [n, '芥川竜之介'] : [n]; return ['jpg', 'png', 'jpeg', 'webp'].flatMap(e => a.flatMap(x => [...new Set([x, x.normalize('NFD')])]).map(x => 'kao/' + encodeURIComponent(x) + '.' + e)); }; /* Macから上げたファイル名は、濁点が分かれている（NFD） */
 const KAOOK = new Map(), KAOU = new Map();
 /* 名前のとなりに出す、丸い顔。写真のない人は、名前の1文字め。画面に見えたときに読みこむ */
 const kaoI = (n, c) => { const a = canonA(n), u = KAOU.get(a); return `<i class="kaoI${c ? ' ' + c : ''}" aria-hidden="true" style="background:${col(n)}"${u ? '' : ` data-kn="${esc(a)}"`}>${u ? `<img src="${u}" alt="">` : FUM(a) ? '？' : esc(a[0])}</i>`; };
