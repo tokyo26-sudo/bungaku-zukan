@@ -1,6 +1,7 @@
 /* 文学ずかん：地名の小さい地図と、作品の地名の地図（index.html と yomu.html の両方から使う）
    Chizu.open({ title, who, rows, sel, all, go })
      rows：[{ k: 地名の鍵, e: 地名のデータ（kind・codes・prefs・iso・city・note・lat・lng）, nm: 本文での名前, ro: 出方の字（舞台など）, est: 推定か }]
+     names：true なら、名前が出ただけの土地も、はじめから出す（all のとき）
      sel ：rows の番号（小さい地図）。all：true なら全部のピン。go(row)：本文の、その場所へ
    場所のデータは data2/pin.json.gz（tsukurikata/mkpin98.py）。海外の点は、だいたいの場所 */
 (() => {
@@ -30,6 +31,7 @@
 .czc{position:absolute;z-index:1000;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-height:44%;overflow:auto;background:var(--k);border-radius:12px;box-shadow:0 3px 18px #0006;padding:10px 12px;overscroll-behavior:contain}.czc h4{margin:0 40px 4px 0;font-size:15px}.czc .czx{position:sticky;float:right;top:0;width:38px;height:38px;background:var(--k)}
 .czc .czr{display:flex;align-items:center;gap:8px;border-top:1px solid var(--l);padding:6px 0}.czc .czr>span{flex:1;min-width:0}.czc .czr button{min-height:40px;padding:2px 10px;font-size:13px;flex:none}.czt{font-style:normal;font-size:11.5px;border-radius:4px;padding:1px 6px;background:var(--m);color:#fff;margin-left:6px;white-space:nowrap}.czt.k{background:var(--n)}.czc small{display:block;color:var(--s);font-size:12px}
 .czo{position:absolute;z-index:900;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 20px)}.czo button,.czo span{background:var(--k);border:1px solid var(--l);border-radius:18px;font-size:12.5px;padding:6px 11px;box-shadow:0 1px 5px #0003}.czo button{min-height:36px}.czo button.on{background:var(--a);color:var(--k);border-color:var(--a)}.czo span i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--m);margin:0 4px 0 0}.czo span i+i,.czo span i.k{background:var(--n);margin-left:8px}
+.czz .czl{opacity:0}.czp.n{background:#8b93a1;border-width:1.5px;font-size:11px}.czp.z.n{background:#8b93a166;border-color:#8b93a1}.czl.p.n{font-size:12.5px;font-weight:600;color:#5d6573}.dk .czl.p.n{color:#b3b9c5}.czt.n{background:#727a88}.czo span i.n{background:#8b93a1;margin-left:8px}
 .cztile{mix-blend-mode:multiply}
 .czw{position:absolute;z-index:1100;inset:0;display:grid;place-content:center;gap:10px;justify-items:center;background:var(--k);font-size:14px;color:var(--s)}.czw::before{content:"";width:30px;height:30px;border-radius:50%;border:3px solid var(--l);border-top-color:var(--a);animation:czs .8s linear infinite}.czw.ng::before{display:none}@keyframes czs{to{rotate:360deg}}
 @media(min-width:760px){.czc{left:auto;width:360px;top:10px;bottom:auto;max-height:calc(100% - 20px)}}
@@ -68,7 +70,18 @@
     }
     return o;
   }
-  const strong = ro => ro === '舞台' || ro === '出来事' || !ro;
+  /* ホイールとトラックパッドと「＋－」：止めずに、なめらかに大きくする（index.html の mapUgoki と同じ考え。こちらは速め） */
+  function hoiru(map) {
+    const box = map.getContainer(), lim = z => Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), z)), hf = () => map.getSize().divideBy(2);
+    const mv = w => map._move(map.unproject(map.project(w.g, w.z).subtract(w.p.subtract(hf())), w.z), w.z, { pinch: true, round: false });
+    let W = null; const end = () => { if (W) { W = null; box.classList.remove('czz'); map._moveEnd(true); } };
+    const step = () => { if (!W || !map._loaded || !box.isConnected) return; W.z += (W.to - W.z) * .34; const e = Math.abs(W.to - W.z) < .004; if (e) W.z = W.to; mv(W); if (e && Date.now() - W.t > 90) return end(); requestAnimationFrame(step); };
+    const zoom = (d, p) => { if (W && W.p.distanceTo(p) > 6) { W.p = p; W.g = map.containerPointToLatLng(p); } if (!W) { if (map._animatingZoom) return; const z = map.getZoom(); if (lim(z + d) === z) return; map._stop(); map._moveStart(true, false); box.classList.add('czz'); W = { z, to: z, p, g: map.containerPointToLatLng(p), t: 0 }; requestAnimationFrame(step); } W.to = lim(W.to + d); W.t = Date.now(); };
+    box.addEventListener('wheel', e => { if (e.target.closest('.leaflet-control')) return; e.preventDefault(); const d = -(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 300 : e.deltaY) * (e.ctrlKey ? .03 : .011); if (d) zoom(Math.max(-1.4, Math.min(1.4, d)), map.mouseEventToContainerPoint(e)); }, { passive: false });
+    box.addEventListener('mousedown', e => { if (!e.target.closest('.leaflet-control')) end(); }, true); box.addEventListener('touchstart', e => { if (!e.target.closest('.leaflet-control')) end(); }, { capture: true, passive: true });
+    [['in', 1.5], ['out', -1.5]].forEach(([k, d]) => box.querySelector('.leaflet-control-zoom-' + k).addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); zoom(d, hf()); }, true));
+  }
+  const strong = ro => ro === '舞台' || ro === '出来事' || !ro, nameO = ro => !strong(ro) && ro !== '回想' && ro !== '題材';
   let cur = null;
   function close() { if (!cur) return; const c = cur; cur = null; document.removeEventListener('keydown', c.key, true); if (c.map) c.map.remove(); c.el.remove(); if (c.back && c.back.isConnected) c.back.focus({ preventScroll: true }); }
 
@@ -89,8 +102,8 @@
     try {
       const [P, , W, J] = await Promise.all([pins(), leaf(), worlds(), prefs()]); if (cur !== me) return;
       const at = o.rows.map(r => where(r, P)); el.querySelector('.czw').remove();
-      const map = me.map = L.map(el.querySelector('.czm>div'), { zoomControl: false, attributionControl: true, zoomSnap: 0, minZoom: 1, maxZoom: 13, worldCopyJump: false, renderer: L.canvas({ padding: .4 }), tap: false });
-      L.control.zoom({ position: 'bottomright', zoomInTitle: '大きく', zoomOutTitle: '小さく' }).addTo(map); map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>').addAttribution('国境：Natural Earth｜行政区域：国土数値情報（加工）'); map.setView([36, 138], 4, { animate: false });
+      const map = me.map = L.map(el.querySelector('.czm>div'), { zoomControl: false, attributionControl: true, zoomSnap: 0, zoomDelta: 1.5, scrollWheelZoom: false, minZoom: 1, maxZoom: 13, worldCopyJump: false, renderer: L.canvas({ padding: .4 }), tap: false });
+      L.control.zoom({ position: 'bottomright', zoomInTitle: '大きく', zoomOutTitle: '小さく' }).addTo(map); map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>').addAttribution('国境：Natural Earth｜行政区域：国土数値情報（加工）'); map.setView([36, 138], 4, { animate: false }); hoiru(map);
       const C = dk ? { land: '#2b303a', line: '#566070', hit: '#3d4f74', pl: '#48505e' } : { land: '#f6f5f1', line: '#9aa7bd', hit: '#cbd9f3', pl: '#b9c1cf' }, ll = p => p.map(r => r.map(([x, y]) => [y, x]));
       const hi = new Set(row ? at[o.sel].iso : []), draw = (s, st) => L.polygon(s.polys.map(ll), { interactive: false, ...st }).addTo(map);
       W.forEach(s => draw(s, { color: C.line, weight: .8, fillColor: hi.has(s.id) ? C.hit : C.land, fillOpacity: 1 }));
@@ -105,7 +118,7 @@
       const names = () => { lab.clearLayers(); const S = map.getSize(), R = [], hit = (x, y, w, h) => x < 2 || y < 2 || x + w > S.x - 2 || y + h > S.y - 2 || R.some(q => x < q[0] + q[2] && q[0] < x + w && y < q[1] + q[3] && q[1] < y + h), px = c => map.latLngToContainerPoint(c);
         const put = (c, t, cl, f, x, y, w) => { R.push([x, y, w, f + 4]); L.marker(c, { interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="czl ${cl}">${esc(t)}</div>`, iconSize: [0, 0], iconAnchor: [0, 0] }) }).addTo(lab); };
         G.forEach(g => { const p = px(g.at), d = g.d / 2; R.push([p.x - d, p.y - d, g.d, g.d]); });
-        G.forEach(g => { const p = px(g.at), f = row ? 16 : 13.5, w = len(g.t, f) + 4, y = p.y - f / 2 - 2, r = p.x + g.d / 2 + 5, l = p.x - g.d / 2 - 5 - w, x = !hit(r, y, w, f + 4) ? r : !hit(l, y, w, f + 4) ? l : row ? (r + w < S.x ? r : l) : null; if (x === null) return; put(map.containerPointToLatLng([x, p.y]), g.t, 'p', f, x, y, w); });
+        G.forEach(g => { const p = px(g.at), f = row ? 16 : 13.5, w = len(g.t, f) + 4, y = p.y - f / 2 - 2, r = p.x + g.d / 2 + 5, l = p.x - g.d / 2 - 5 - w, x = !hit(r, y, w, f + 4) ? r : !hit(l, y, w, f + 4) ? l : row ? (r + w < S.x ? r : l) : null; if (x === null) return; put(map.containerPointToLatLng([x, p.y]), g.t, g.s ? 'p n' : 'p', f, x, y, w); });
         const big = (s, t, z) => { const a = px(s.main[0]), b = px(s.main[1]), w = len(t, 12.5), p = px(s.c); if (Math.abs(b.x - a.x) > w * z && !hit(p.x - w / 2, p.y - 8, w, 16)) put(s.c, t, 'c', 12.5, p.x - w / 2, p.y - 8, w); };
         if (map.getZoom() >= 5.6) J.forEach(s => big(s, s.id, 1.1)); W.forEach(s => { if (P.j[s.id] && !(s.id === '392' && map.getZoom() >= 5.6)) big(s, P.j[s.id], 1.15); });
         REF.forEach(([t, a, b]) => { const p = px([a, b]), w = len(t, 11) + 10; if (!hit(p.x - 4, p.y - 7, w, 14) && !G.some(g => Math.hypot(px(g.at).x - p.x, px(g.at).y - p.y) < 16)) put([a, b], t, 'r', 11, p.x - 4, p.y - 7, w); }); };
@@ -122,20 +135,23 @@
         /* 市区町村の形は、あとから */
         if (a.codes.length && a.codes.length <= 30) munis().then(M => { if (cur !== me) return; const k = new Set(a.codes); M.filter(s => k.has(s.id)).forEach(s => draw(s, { color: dk ? '#ef7a66' : '#b8392b', weight: 1.4, fillColor: dk ? '#ef7a66' : '#d9705f', fillOpacity: .38 })); }).catch(() => {});
       } else {
-        const m = new Map(), none = []; o.rows.forEach((r, i) => { const a = at[i]; if (!a.at) { none.push(i); return; } const k = a.at.map(v => v.toFixed(2)).join() + a.z; (m.get(k) || m.set(k, { at: a.at, z: a.z, jp: a.jp, l: [] }).get(k)).l.push(i); });
-        const st = i => strong(o.rows[i].ro), fin = g => { g.l.sort((x, y) => st(y) - st(x) || (o.rows[y].n || 0) - (o.rows[x].n || 0)); const n = g.l.length; g.d = n > 1 ? Math.min(36, 20 + n) : 18; g.w = g.l.reduce((s, i) => s + (st(i) ? 3 : 1), 0); g.k = !g.l.some(st); g.t = o.rows[g.l[0]].nm.split('・')[0] + (n > 1 ? ' ほか' : ''); return g; }, B = [...m.values()].map(fin).sort((a, b) => b.w - a.w);
-        const sm = el.querySelector('.czm'), card = (h, l, g) => { const c0 = sm.querySelector('.czc'); if (c0) c0.remove(); G.forEach(x => x.e && x.e.classList.toggle('on', x === g)); const c = document.createElement('div'); c.className = 'czc'; c.innerHTML = `<button class="czx" data-c aria-label="この枠を閉じる">✕</button><h4>${esc(h)}</h4>${l.map(i => { const r = o.rows[i]; return `<div class="czr"><span><b>${esc(r.nm)}</b>${r.ro ? `<i class="czt${st(i) ? '' : ' k'}">${esc(r.ro)}${r.est ? '・推定' : ''}</i>` : ''}<small>${esc(at[i].now)}</small></span><button data-go="${i}">📖 本文</button></div>`; }).join('')}`; c.querySelector('[data-c]').onclick = () => { c.remove(); G.forEach(x => x.e && x.e.classList.remove('on')); }; sm.append(c); };
+        const st = i => strong(o.rows[i].ro), na = i => nameO(o.rows[i].ro), nT = o.rows.filter(r => nameO(r.ro)).length; let B = [], none = [], names1 = !!o.names || nT === o.rows.length;
+        const rk = i => st(i) ? 2 : na(i) ? 0 : 1, fin = g => { g.l.sort((x, y) => rk(y) - rk(x) || (o.rows[y].n || 0) - (o.rows[x].n || 0)); const n = g.l.length; g.s = !g.l.some(i => !na(i)); g.d = g.s ? n > 1 ? Math.min(28, 17 + n) : 12 : n > 1 ? Math.min(36, 20 + n) : 18; g.w = g.l.reduce((s, i) => s + [.01, 1, 3][rk(i)], 0); g.k = !g.s && !g.l.some(st); g.t = o.rows[g.l[0]].nm.split('・')[0] + (n > 1 ? ' ほか' : ''); return g; };
+        /* 名前が出ただけの土地は、ボタンで出し入れする */
+        const make = () => { const m = new Map(); none = []; o.rows.forEach((r, i) => { if (!names1 && na(i)) return; const a = at[i]; if (!a.at) { none.push(i); return; } const k = a.at.map(v => v.toFixed(2)).join() + a.z; (m.get(k) || m.set(k, { at: a.at, z: a.z, jp: a.jp, l: [] }).get(k)).l.push(i); }); B = [...m.values()].map(fin).sort((a, b) => b.w - a.w); };
+        make();
+        const sm = el.querySelector('.czm'), card = (h, l, g) => { const c0 = sm.querySelector('.czc'); if (c0) c0.remove(); G.forEach(x => x.e && x.e.classList.toggle('on', x === g)); const c = document.createElement('div'); c.className = 'czc'; c.innerHTML = `<button class="czx" data-c aria-label="この枠を閉じる">✕</button><h4>${esc(h)}</h4>${l.map(i => { const r = o.rows[i]; return `<div class="czr"><span><b>${esc(r.nm)}</b>${r.ro ? `<i class="czt${[' n', ' k', ''][rk(i)]}">${esc(r.ro)}${r.est ? '・推定' : ''}</i>` : ''}<small>${esc(at[i].now)}</small></span><button data-go="${i}">📖 本文</button></div>`; }).join('')}`; c.querySelector('[data-c]').onclick = () => { c.remove(); G.forEach(x => x.e && x.e.classList.remove('on')); }; sm.append(c); };
         /* 近すぎて押せない点は、ひとつにまとめる。押すと、分かれるまで大きくする */
         const pl = L.layerGroup().addTo(map), build = () => { pl.clearLayers(); const C2 = []; B.forEach(g => { const p = map.latLngToContainerPoint(g.at), c = C2.find(c => Math.hypot(c.p.x - p.x, c.p.y - p.y) < (c.d + g.d) * .42); if (c) { c.b.push(g); c.l.push(...g.l); } else C2.push({ ...g, l: g.l.slice(), b: [g], p }); });
           G = C2.map(c => c.b.length > 1 ? fin(Object.assign(c, { z: Math.min(...c.b.map(x => x.z)) })) : c);
-          G.slice().reverse().forEach(g => { const n = g.l.length, k = L.marker(g.at, { keyboard: true, title: g.t, alt: g.t, icon: icon(`<div class="czp${g.z === 2 ? ' z' : ''}${g.k ? ' k' : ''}">${n > 1 ? n : ''}</div>`, g.d) }).addTo(pl); g.e = k.getElement().firstChild;
+          G.slice().reverse().forEach(g => { const n = g.l.length, k = L.marker(g.at, { keyboard: true, title: g.t, alt: g.t, icon: icon(`<div class="czp${g.z === 2 ? ' z' : ''}${g.s ? ' n' : g.k ? ' k' : ''}">${n > 1 ? n : ''}</div>`, g.d) }).addTo(pl); g.e = k.getElement().firstChild;
             k.on('click', () => { if (g.b.length > 1 && map.getZoom() < 12.4) { const c = sm.querySelector('.czc'); if (c) c.remove(); const b = L.latLngBounds(g.b.map(x => x.at)), z = Math.min(12.5, Math.max(map.getBoundsZoom(b, false, L.point(110, 110)), map.getZoom() + 1.5)); map.setView(b.getCenter(), z); return; }
               const a = at[g.l[0]]; card(g.b.length > 1 ? 'このあたり' : (a.jp ? '今の' : '') + a.now + (g.z === 2 ? '（このあたり）' : ''), g.l, g); }); }); };
         map.on('zoomend', build);
-        const jp = B.filter(g => g.jp), wd = B.filter(g => !g.jp), top = document.createElement('div'); top.className = 'czo'; const go = w => { const l = w ? wd : jp; fit(L.latLngBounds(l.map(g => g.at)).pad(.06), w ? 6 : 8.5, 54); top.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', b.dataset.w === String(+w))); };
-        top.innerHTML = (jp.length && wd.length ? `<button data-w="0">日本 ${jp.length}</button><button data-w="1">海外 ${wd.length}</button>` : '') + `<span><i></i>舞台・出来事<i class="k"></i>回想・題材</span>` + (none.length ? `<button data-none>点のない土地 ${none.length}</button>` : ''); sm.append(top);
-        el.querySelector('.czh small').textContent = `${o.who ? o.who + '　' : ''}${o.rows.length} の地名・${B.length} か所。点は、市区町村のまん中か、だいたいの場所`;
-        top.onclick = e => { const b = e.target.closest('[data-w]'); if (b) go(b.dataset.w === '1'); if (e.target.closest('[data-none]')) card('国や地方だけで、点を打てない土地', none, null); };
+        let jp, wd; const split = () => { jp = B.filter(g => g.jp); wd = B.filter(g => !g.jp); }; split(); const top = document.createElement('div'); top.className = 'czo'; const go = w => { const l = w ? wd : jp; fit(L.latLngBounds(l.map(g => g.at)).pad(.06), w ? 6 : 8.5, 54); top.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', b.dataset.w === String(+w))); };
+        const bar = () => { const w = top.querySelector('[data-w].on'), on = w && w.dataset.w; top.innerHTML = (jp.length && wd.length ? `<button data-w="0"${on === '0' ? ' class="on"' : ''}>日本 ${jp.length}</button><button data-w="1"${on === '1' ? ' class="on"' : ''}>海外 ${wd.length}</button>` : '') + `<span><i></i>舞台・出来事<i class="k"></i>回想・題材${names1 && nT ? '<i class="n"></i>名前だけ' : ''}</span>` + (nT && nT < o.rows.length ? `<button data-na class="${names1 ? 'on' : ''}" aria-pressed="${names1}">${names1 ? '✓ ' : '＋ '}名前だけの土地も出す ${nT}</button>` : '') + (none.length ? `<button data-none>点のない土地 ${none.length}</button>` : '');
+          el.querySelector('.czh small').textContent = `${o.who ? o.who + '　' : ''}${names1 ? o.rows.length : o.rows.length - nT} の地名・${B.length} か所。点は、市区町村のまん中か、だいたいの場所`; }; bar(); sm.append(top);
+        top.onclick = e => { const b = e.target.closest('[data-w]'); if (b) go(b.dataset.w === '1'); if (e.target.closest('[data-na]')) { names1 = !names1; const c = sm.querySelector('.czc'); if (c) c.remove(); make(); split(); bar(); build(); names(); const n = top.querySelector('[data-na]'); if (n) n.focus({ preventScroll: true }); } if (e.target.closest('[data-none]')) card('国や地方だけで、点を打てない土地', none, null); };
         if (B.length) go(wd.length > jp.length); else { fit([[-50, -150], [70, 170]], 2); if (none.length) card('点を打てる土地がありません', none, null); } build(); names();
       }
     } catch (e) { console.warn(e); if (cur !== me) return; const w = el.querySelector('.czw'); if (w) { w.classList.add('ng'); w.textContent = '地図を読みこめませんでした。電波のよい所で、もう一度ためしてください。'; } }

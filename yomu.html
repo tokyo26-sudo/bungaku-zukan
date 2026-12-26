@@ -113,7 +113,7 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 .chips button{border:1px solid var(--rule);background:transparent;border-radius:14px;padding:3px 10px;font-size:14px;cursor:pointer;min-height:34px;color:var(--ink)}
 .chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chips button:disabled{opacity:.35}
-.pl{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);padding:9px 2px;cursor:pointer;font:inherit}
+#plBar{position:sticky;top:-6px;z-index:3;background:var(--paper);padding:8px 0;border-bottom:1px solid var(--rule)}#plBar[hidden]{display:none}#plBar .chips button{flex:1 1 auto}#plBar>div{display:flex;gap:6px;margin-top:6px}#plBar input,#plBar select{flex:1 1 0;min-width:0;min-height:40px;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:8px;padding:4px 8px}#plBar option{color:#222;background:#fff}#plList h4{margin:14px 0 2px;padding:4px 8px;font-size:15px;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:6px}#plList h4 small{font-weight:400;margin-left:6px}.pl{display:block;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);padding:9px 2px;cursor:pointer;font:inherit}
 .pl:hover,.pl.cur{background:color-mix(in srgb,var(--shu) 12%,transparent)}
 .pl b{font-size:16px;font-family:var(--bf)}.pl small{display:block;color:var(--sub);font-size:12.5px}
 .pl i{font-style:normal;font-size:11px;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px;border:1px solid currentColor}
@@ -229,6 +229,7 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
     <div id="abAi"></div>
     <h3 class="abh">地名</h3>
     <div class="chips" id="plMode"><button data-m="map" class="on">地図に出すものだけ</button><button data-m="all">ぜんぶ</button></div>
+    <div id="plBar" hidden><span class="chips" id="plSort"><button data-v="n">よく出る順</button><button data-v="ken">県ごと</button><button data-v="kana">50音順</button></span><div><input id="plQ" type="search" placeholder="地名・県名でしぼる" aria-label="この作品の地名をしぼる"><select id="plG" aria-label="見出しへ飛ぶ" hidden></select></div></div>
     <div id="plList"></div>
     <p class="note">押すと、その地名が出てくる箇所に飛ぶ。印は出方（舞台・出来事・回想・題材が地図に出るもの）。🗾を押すと、どのへんかが地図で出る。</p>
     <div id="abPr"></div>
@@ -761,15 +762,38 @@ function renderPlaces(){
   if(!t){box.innerHTML='<p class="note">この作品の地名データはまだありません。</p>';return}
   $('#plMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===plMode));
   const rows=t.pl.filter(p=>plMode==='all'||!A||MAPOK.has(p[1]));
-  box.innerHTML=(t.pl.some(p=>p[6]&&(!A||MAPOK.has(p[1])))?'<button class="cza" data-cz="all">🗾 この作品の地名を、地図で見る</button>':'')+rows.map(p=>`<div class="czd"><button class="pl${!A||MAPOK.has(p[1])?'':' dim'}" data-k="${t.pl.indexOf(p)}"><b>${esc(p[0])}</b>${p[1]?`<i class="${MAPOK.has(p[1])?'m':''}">${esc(p[1])}${p[4]?'・推定':''}</i>`:''}<small>${esc(p[2])}</small></button>${p[6]?`<button class="czk" data-cz="${t.pl.indexOf(p)}" title="どのへんか、地図で見る" aria-label="${esc(p[0])}を地図で見る">🗾</button>`:''}</div>`).join('')||'<p class="note">地図に出す地名はありません。「ぜんぶ」で見てください。</p>';
+  if(plId!==W.id){plId=W.id;$('#plQ').value='';plSort='n'}
+  const many=t.pl.length>=20&&rows.length>=(plMode==='all'?1:20);$('#plBar').hidden=!many;
+  if(many&&!YOMI&&plSort==='kana'){yomiJ().then(renderPlaces);}
+  const q=many?$('#plQ').value.trim():'',kq=/^[ぁ-ゖァ-ヶー]+$/.test(q)?plKana(q):'',G=new Map();$('#plSort').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===plSort);b.setAttribute('aria-pressed',b.dataset.v===plSort)});
+  const L=rows.filter(p=>!q||p[0].includes(q)||String(p[2]).includes(q)||plKen(p[7]).includes(q)||kq&&p[3].concat(p[7]?p[7].label:[]).some(n=>plYomi(n).some(y=>y.includes(kq)))),srt=many?plSort:'n';
+  if(srt==='n')G.set('',['',L]);else{const co=new Intl.Collator('ja'),X=L.map((p,i)=>({p,i,s:srt==='kana'?kseiri(plYomi(p[3][0]||p[0])[0]):'',c:p[7]&&p[7].kind!=='world'?(p[7].codes||[])[0]||'':String(p[2])}));
+    X.sort(srt==='kana'?(a,b)=>a.s<b.s?-1:a.s>b.s?1:a.i-b.i:(a,b)=>co.compare(a.c,b.c)||a.i-b.i);X.forEach(o=>{const g=srt==='kana'?plGyo(o.s):plKenG(o.p[7]);if(!G.has(g[0]))G.set(g[0],[g[1],[]]);G.get(g[0])[1].push(o.p)})}
+  const GL=[...G].sort((a,b)=>a[0]<b[0]?-1:1),row=PLROW(t,A);
+  $('#plG').hidden=srt==='n';$('#plG').innerHTML='<option value="">見出しへ飛ぶ</option>'+(srt==='n'?'':GL.map(([k,[n,l]])=>`<option value="${k}">${n}　${l.length}</option>`).join(''));
+  box.innerHTML=(t.pl.some(p=>p[6])?'<button class="cza" data-cz="all">🗾 この作品の地名を、地図で見る</button>':'')+(GL.map(([k,[n,l]])=>(n?`<h4 data-g="${k}">${n}<small>${l.length}</small></h4>`:'')+l.map(row).join('')).join('')||(q?'<p class="note">見つかりませんでした。</p>':'<p class="note">地図に出す地名はありません。「ぜんぶ」で見てください。</p>'));
 }
+const PLROW=(t,A)=>p=>`<div class="czd"><button class="pl${!A||MAPOK.has(p[1])?'':' dim'}" data-k="${t.pl.indexOf(p)}"><b>${esc(p[0])}</b>${p[1]?`<i class="${MAPOK.has(p[1])?'m':''}">${esc(p[1])}${p[4]?'・推定':''}</i>`:''}<small>${esc(p[2])}</small></button>${p[6]?`<button class="czk" data-cz="${t.pl.indexOf(p)}" title="どのへんか、地図で見る" aria-label="${esc(p[0])}を地図で見る">🗾</button>`:''}</div>`;
+/* 地名のならべかえ（よく出る順・県ごと・50音順）と、しぼる箱。読みは data2/yomi.json.gz（yomi99.py） */
+let plSort='n',plId=null,YOMI=null,yoP=null;
+const yomiJ=()=>yoP||(yoP=getD('data2/yomi.json.gz').then(d=>{YOMI=d}).catch(()=>{YOMI={};yoP=null}));
+const KSEI = Object.fromEntries('がかぎきぐくげけごこざさじしずすぜせぞそだたぢちづつでてどとばはぱはびひぴひぶふぷふべへぺへぼほぽほゔうぁあぃいぅうぇえぉおっつゃやゅゆょよゎわゐいゑえをお'.match(/../g).map(x => [x[0], x[1]]));
+const kseiri = t => [...t].map(c => KSEI[c] || c).join('');
+const PLGYO = [['あ', /^[あいうえお]/], ['か', /^[かきくけこ]/], ['さ', /^[さしすせそ]/], ['た', /^[たちつてと]/], ['な', /^[なにぬねの]/], ['は', /^[はひふへほ]/], ['ま', /^[まみむめも]/], ['や', /^[やゆよ]/], ['ら', /^[らりるれろ]/], ['わ', /^[わん]/]];
+const KEN='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
+const plKana=t=>t.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[・ー\s　]/g,''),plYomi=n=>YOMI&&YOMI[n]?YOMI[n].split('/').map(plKana):[plKana(n)];
+const plKen=e=>e&&e.prefs?e.prefs.map(p=>KEN[+p-1]).join(' '):'',plKenG=e=>!e?['zz','どこか決まらない土地']:e.kind==='world'?(e.iso&&e.iso.length?['x','外国']:['y','海・大陸など']):!(e.prefs||[]).length?['zz','どこか決まらない土地']:e.prefs.length>1?['w','いくつかの県にまたがる土地']:[e.prefs[0],KEN[+e.prefs[0]-1]],plGyo=s=>{const i=PLGYO.findIndex(g=>g[1].test(s));return i<0?['z','そのほか']:[''+i,PLGYO[i][0]+'行']};
+const plTop=()=>{const s=$('#pPlaces .scrl'),b=$('#plBar'),l=$('#plList');const y=l.offsetTop-b.offsetHeight-(l.offsetParent===s?0:s.offsetTop);if(s.scrollTop>y)s.scrollTop=y};
+$('#plSort').onclick=async e=>{const b=e.target.closest('button');if(!b)return;plSort=b.dataset.v;if(plSort==='kana'&&!YOMI)await yomiJ();renderPlaces();plTop()};
+$('#plQ').onfocus=()=>{if(!YOMI)yomiJ().then(()=>{if($('#plQ').value)renderPlaces()})};$('#plQ').oninput=()=>{renderPlaces();plTop()};
+$('#plG').onchange=e=>{const v=e.target.value,h=v&&$('#plList').querySelector(`h4[data-g="${v}"]`);if(h){const s=$('#pPlaces .scrl');for(let i=0;i<2;i++)s.scrollTop+=h.getBoundingClientRect().top-$('#plBar').getBoundingClientRect().bottom-4}e.target.value=''};
 $('#abAi').onclick=e=>{if(e.target.closest('#abUra'))uOpen()};
 $('#abPr').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const q=TRIAL[W.id].ai.pr[+b.dataset.p][1];$('#q').value=q;search(q,1);if(innerWidth<700)closeP()};
 $('#plMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;plMode=b.dataset.m;renderPlaces()};
 /* 地名の地図（chizu.js）。小さい地図と、作品の地名ぜんぶの地図 */
 let czP=null;const chizuJs=()=>czP||(czP=new Promise((ok,ng)=>{const s=document.createElement('script');s.src='chizu.js';s.onload=ok;s.onerror=()=>{czP=null;s.remove();ng()};document.head.append(s)}));
-function chizuOpen(k){const t=TRIAL[W.id],A=t.ai,pl=k==='all'?t.pl.filter(p=>p[6]&&(!A||MAPOK.has(p[1]))):[t.pl[+k]];
-  chizuJs().then(()=>Chizu.open({title:W.title+(W.sub?' '+stT(W.sub):''),who:W.author,rows:pl.map(p=>({k:p[6],e:p[7],nm:p[0],ro:p[1],est:p[4],n:p[5],p})),sel:0,all:k==='all',left:innerWidth>=900,go:r=>plGo(t.pl.indexOf(r.p),k==='all')})).catch(()=>{$('#abNote').textContent='地図を読みこめませんでした。電波のよい所で、もう一度ためしてください。'})}
+function chizuOpen(k){const t=TRIAL[W.id],A=t.ai,pl=k==='all'?t.pl.filter(p=>p[6]):[t.pl[+k]];
+  chizuJs().then(()=>Chizu.open({title:W.title+(W.sub?' '+stT(W.sub):''),who:W.author,rows:pl.map(p=>({k:p[6],e:p[7],nm:p[0],ro:p[1],est:p[4],n:p[5],p})),sel:0,all:k==='all',names:!!A&&plMode==='all',left:innerWidth>=900,go:r=>plGo(t.pl.indexOf(r.p),k==='all')})).catch(()=>{$('#abNote').textContent='地図を読みこめませんでした。電波のよい所で、もう一度ためしてください。'})}
 function plGo(i,c){const p=TRIAL[W.id].pl[i],q=p[3].join('|');$('#q').value=q;search(q,1);$('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',+x.dataset.k===i));if(c||innerWidth<700)closeP()}
 $('#plList').onclick=e=>{const z=e.target.closest('[data-cz]');if(z){chizuOpen(z.dataset.cz);return}const b=e.target.closest('.pl');if(!b)return;const p=TRIAL[W.id].pl[+b.dataset.k];const q=p[3].join('|');$('#q').value=q;search(q,1);
   $('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',x===b));if(innerWidth<700)closeP()};
