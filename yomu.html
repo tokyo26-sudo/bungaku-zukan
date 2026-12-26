@@ -41,7 +41,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 /* ページ */
 #book.ph{overflow-x:auto;overflow-y:hidden;display:flex;direction:rtl;scroll-snap-type:x mandatory}
 #book.pv{overflow-y:auto;overflow-x:hidden}
-.page{direction:ltr;flex:none;position:relative;scroll-snap-align:center;display:flex;flex-direction:column;padding:0}
+.page{contain:layout style;direction:ltr;flex:none;position:relative;scroll-snap-align:center;display:flex;flex-direction:column;padding:0}
 #book.ph .page{width:var(--pw);height:100%;padding:14px 10px}
 #book.pv .page{width:100%;height:var(--ph);padding:10px 14px}
 .sheet{flex:1;min-height:0;background:var(--paper);box-shadow:0 1px 0 var(--rule),0 6px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;padding:10px 18px 4px}
@@ -142,7 +142,7 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 .aub{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;border-bottom:1px dotted var(--rule);background:none;color:var(--ink);padding:10px 2px;cursor:pointer;font:inherit}
 .aub:hover{background:color-mix(in srgb,var(--shu) 12%,transparent)}.aub b{font-family:var(--bf);font-size:16px}.aub small{color:var(--sub);font-size:12.5px}
 #wq{width:100%;font-size:16px;min-height:40px;padding:6px 8px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:4px;margin:8px 0}
-#busy{position:absolute;inset:auto 0 0 0;text-align:center;font-size:12px;color:var(--sub);padding:4px;pointer-events:none}
+#busy{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;direction:ltr;writing-mode:horizontal-tb}#busy[hidden]{display:none}.bzb{min-width:230px;max-width:84vw;text-align:center;font-size:15px;line-height:1.7;color:var(--sub);padding:22px 26px;opacity:0;animation:bzi .2s .25s forwards}.bzb b{display:block;font-size:17px;font-weight:600}.kuru{display:block;width:38px;height:38px;box-sizing:border-box;margin:0 auto 14px;border:4px solid color-mix(in srgb,currentColor 25%,transparent);border-top-color:currentColor;border-radius:50%;color:var(--sub);animation:kuru .9s linear infinite}.bzg{height:7px;border-radius:7px;background:color-mix(in srgb,currentColor 20%,transparent);overflow:hidden;margin:10px 0 6px}.bzg i{display:block;height:100%;width:0;background:currentColor;border-radius:7px}@keyframes kuru{to{transform:rotate(1turn)}}@keyframes bzi{to{opacity:1}}@media (prefers-reduced-motion:reduce){.kuru{animation-duration:4s}}#book.machi>*{visibility:hidden}.zen::after{content:var(--zen,'')}
 
 .jk{display:grid;grid-template-columns:9fr 105fr;color:#161616;box-shadow:0 1px 2px rgba(0,0,0,.25),0 10px 26px rgba(0,0,0,.2);border-radius:2px;overflow:hidden}
 .cv{container-type:inline-size;aspect-ratio:105/148;background:#fff;position:relative;overflow:hidden}
@@ -209,7 +209,7 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 </header>
 <div id="bmk"></div>
 <div id="prog"><i></i></div>
-<div id="wrap"><main id="book" class="scroll" tabindex="0" aria-label="本文"><div class="msg">読みこみ中…</div></main><div id="busy" hidden></div></div>
+<div id="wrap"><main id="book" class="scroll" tabindex="0" aria-label="本文"><div class="msg"><span class="kuru"></span>読みこみ中…</div></main><div id="busy" role="status" hidden></div></div>
 <div id="meas"></div>
 <div id="ntB" role="toolbar" aria-label="選んだ文章にふせんを貼る" hidden></div>
 <div id="ntE" role="dialog" aria-label="ふせん" hidden></div>
@@ -494,55 +494,83 @@ function anchorNow(){
   if(book.querySelector('.page')){const g=book.querySelectorAll('.page')[pageIndex()],q=g&&g.querySelector('[data-i]');if(q)return {i:+q.dataset.i,a:+q.dataset.a}}
   return null;
 }
+/* ページは、できたものから先に出す。KUMI は組んでいる途中の印（組みおわると null）。
+   まだできていない場所へ行くときは KUMI.w に行き先を入れ、できるまで、まん中に「ページを組んでいます」を出す */
+let KUMI=null,PEND=null,TOT=0,MEKU=0; addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')MEKU=performance.now()+4000},true);['pointerup','pointercancel','touchend'].forEach(k=>addEventListener(k,()=>{MEKU=performance.now()},true)); /* PEND：はじめの行き先。字の形が届いて組みなおしになっても、忘れない */
+function machiOff(){$('#busy').hidden=true;book.classList.remove('machi');$('#stat').style.visibility=''}
+function machi(t,f,g){if(!KUMI)return f();KUMI.w={t,f,g};const b=$('#busy');b.innerHTML=`<div class="bzb"><span class="kuru"></span><b>ページを組んでいます</b><div class="bzg"><i></i></div><span class="bzp">0%</span>${PARAS.length>1500?'<br><small>長い作品なので、少し時間がかかります</small>':''}</div>`;b.hidden=false;book.classList.add('machi');$('#stat').style.visibility='hidden';susumu()}
+function susumu(){if(!KUMI)return;const v=KUMI.i/PARAS.length;if(KUMI.w){const p=Math.round(Math.min(.99,v/(KUMI.w.g||1))*100)+'%',b=$('#busy');if(b.querySelector('.bzg')){b.querySelector('.bzg i').style.width=p;b.querySelector('.bzp').textContent=p}}else statK()}
+const statK=()=>{const g=book.querySelectorAll('.page');if(g.length)$('#stat').textContent=g[Math.min(g.length-1,pageIndex())].dataset.n+(KUMI?`／組み中${Math.floor(KUMI.i/PARAS.length*100)}%`:`／${TOT}ページ`)};
+const reHits=()=>{const sn=new Set();hits=[...book.querySelectorAll('mark')].filter(m=>!sn.has(m.dataset.h)&&sn.add(m.dataset.h))};
+const aru=(i,a)=>[...book.querySelectorAll(`[data-i="${i}"]`)].some(e=>+e.dataset.a<=a&&(a<+e.dataset.b||+e.dataset.b>=PARAS[i].len));
+/* 戻り値は、行き先が見えたとき（組みおわる前）に終わる */
 async function layout(anchor){
-  const gen=++layoutGen;lastM=mKey();document.documentElement.classList.toggle('hon',HON()&&isSp());
+  if(anchor)PEND=anchor;else anchor=PEND;
+  const gen=++layoutGen;KUMI=null;lastM=mKey();document.documentElement.classList.toggle('hon',HON()&&isSp());
   book.className=md();
   hits=[];hi=-1;
   if(md()==='scroll'){
-    $('#stat').style.minWidth='';
+    machiOff();$('#stat').style.minWidth='';
     book.innerHTML=`<article id="text" class="tx">${PARAS.map(p=>paraHTML(p)).join('')}</article>`;
-    afterLayout(anchor);return;
+    reHits();afterLayout(anchor);return;
   }
   // ページの大きさ
   const stE=$('#stat');stE.style.minWidth='';stE.textContent=isSp()?'888・888／888ページ':'888／888ページ';stE.style.minWidth=Math.ceil(stE.getBoundingClientRect().width)+'px';
   const bw=book.clientWidth,bh=book.clientHeight;
-  const pw=md()==='ph'?bw:bw, ph=md()==='ph'?bh:Math.max(320,bh);
+  const pw=bw, ph=md()==='ph'?bh:Math.max(320,bh);
   document.documentElement.style.setProperty('--pw',pw+'px');document.documentElement.style.setProperty('--ph',ph+'px');
-  book.innerHTML='';
+  book.innerHTML='';book.style.removeProperty('--zen');
   const meas=$('#meas'),sp=isSp(),cols=colN(),mini=sp&&HON()?' mini':'';applyC();
   meas.innerHTML=`<div class="page" style="width:${pw}px;height:${ph}px;padding:${md()==='ph'?'14px 10px':'10px 14px'}">${sp?`<div class="sheet spread${mini}"><div class="leaf">`:'<div class="sheet">'}<div class="hashira"><span>x</span></div><div class="pbody tx" style="columns:${cols}"></div><div class="nombre">1</div></div>${sp?'<div class="leaf"></div></div>':''}</div>`;
   const body=meas.querySelector('.pbody');
   const fits=()=>body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1;
-  const pages=[];let cur=[];
-  const busy=$('#busy');busy.hidden=false;
-  let t0=performance.now();
-  for(let i=0;i<PARAS.length;i++){
-    const p=PARAS[i];let a=0;
-    while(true){
-      const html=paraHTML(p,a,p.len);
-      body.insertAdjacentHTML('beforeend',html);
-      if(fits()){cur.push(html);break}
-      body.lastElementChild.remove();
-      // 入るところまで（文字単位で二分探索）
-      let lo=a,hi2=p.len;
-      while(lo<hi2){const mid=Math.ceil((lo+hi2)/2);body.insertAdjacentHTML('beforeend',paraHTML(p,a,mid));const ok=fits();body.lastElementChild.remove();if(ok)lo=mid;else hi2=mid-1}
-      let k=lo>a?snap(p,lo):lo;if(k<=a&&lo>a)k=snap0(p,lo);
-      if(k>a){cur.push(paraHTML(p,a,k));a=k}
-      else if(!cur.length){cur.push(paraHTML(p,a,Math.min(p.len,a+1)));a=a+1} // どうしても入らないとき
-      pages.push(cur);cur=[];body.innerHTML='';
-      if(a>=p.len)break;
-    }
-    if(performance.now()-t0>40){busy.textContent=`ページを組んでいます… ${Math.round(i/PARAS.length*100)}%`;await new Promise(r=>setTimeout(r,0));t0=performance.now();if(gen!==layoutGen)return}
-  }
-  if(cur.length)pages.push(cur);
-  meas.innerHTML='';busy.hidden=true;
+  const pages=[];let cur=[],out=0;
   const hd=esc((W.title||'')+(W.sub?'　'+stT(W.sub):'')),au=esc(W.author||'');
-  if(sp){
-    const leaf=x=>pages[x]?`<div class="leaf"><div class="hashira"><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pages[x].join('')}</div><div class="nombre">${x+1}</div></div>`:'<div class="leaf" aria-hidden="true"></div>';
-    let h='';for(let x=0;x<pages.length;x+=2)h+=`<section class="page" data-n="${pages[x+1]?`${x+1}・${x+2}`:x+1}／${pages.length}ページ"><div class="sheet spread${mini}">${leaf(x)}${leaf(x+1)}</div></section>`;
-    book.innerHTML=h;
-  }else book.innerHTML=pages.map((pg,x)=>`<section class="page" data-n="${x+1}／${pages.length}ページ"><div class="sheet"><div class="hashira"><span>${x%2?hd:au}</span><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pg.join('')}</div><div class="nombre">${x+1}／${pages.length}</div></div></section>`).join('');
-  afterLayout(anchor);
+  const leaf=x=>pages[x]?`<div class="leaf"><div class="hashira"><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pages[x].join('')}</div><div class="nombre">${x+1}</div></div>`:'<div class="leaf" aria-hidden="true"></div>';
+  const page=x=>sp?`<section class="page" data-n="${pages[x+1]?`${x+1}・${x+2}`:x+1}"><div class="sheet spread${mini}">${leaf(x)}${leaf(x+1)}</div></section>`:`<section class="page" data-n="${x+1}"><div class="sheet"><div class="hashira"><span>${x%2?hd:au}</span><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pages[x].join('')}</div><div class="nombre">${x+1}<span class="zen"></span></div></div></section>`;
+  /* できたページを画面に足す。めくっている最中に足すと場所がずれるので、止まるまで待つ */
+  const ugoki=()=>!K.w&&(!!drag||performance.now()-MEKU<450);
+  const dasu=all=>{const e=all?pages.length:sp?pages.length&~1:pages.length;if(e<=out)return;let h='';for(let x=out;x<e;x+=sp?2:1)h+=page(x);out=e;const x0=book.scrollLeft,y0=book.scrollTop;book.insertAdjacentHTML('beforeend',h);if(book.scrollLeft!==x0)book.scrollLeft=x0;if(book.scrollTop!==y0)book.scrollTop=y0;if(RX){reHits();updHits()}};
+  const K=KUMI={i:0,w:null};let hiraku;const mieta=new Promise(r=>hiraku=r);
+  const saki=()=>{const w=K.w;K.w=null;machiOff();w.f()};
+  // はじめの行き先
+  { let t=null,g=1,A=anchor;
+    if(A&&A.hit!==undefined){let n=A.hit,q=null;const all=PARAS.reduce((a,p)=>a+(p.rg||[]).length,0);if(all){n=((n%all)+all)%all;for(const p of PARAS){const l=(p.rg||[]).length;if(n<l){q=[p.i,p.rg[n][0]];break}n-=l}}if(q){t=()=>aru(...q);g=(q[0]+1)/PARAS.length}else A=null}
+    else if(A&&A.i!==undefined&&PARAS[A.i]){const a=Math.min(A.a||0,Math.max(0,PARAS[A.i].len-1));t=()=>aru(A.i,a);g=(A.i+1)/PARAS.length}
+    else if(A&&A.frac>.0005)t=()=>false; /* わりあいしかわからないときは、全部組んでから */
+    machi(t||(()=>out>0),()=>{if(RX)reHits();afterLayout(A);statK();hiraku()},g); }
+  (async()=>{
+    let t0=performance.now();
+    await new Promise(r=>setTimeout(r,0));if(gen!==layoutGen)return hiraku();
+    for(let i=0;i<PARAS.length;i++){
+      const p=PARAS[i];let a=0;
+      while(true){
+        const html=paraHTML(p,a,p.len);
+        body.insertAdjacentHTML('beforeend',html);
+        if(fits()){cur.push(html);break}
+        body.lastElementChild.remove();
+        // 入るところまで（文字単位で二分探索）
+        let lo=a,hi2=p.len;
+        while(lo<hi2){const mid=Math.ceil((lo+hi2)/2);body.insertAdjacentHTML('beforeend',paraHTML(p,a,mid));const ok=fits();body.lastElementChild.remove();if(ok)lo=mid;else hi2=mid-1}
+        let k=lo>a?snap(p,lo):lo;if(k<=a&&lo>a)k=snap0(p,lo);
+        if(k>a){cur.push(paraHTML(p,a,k));a=k}
+        else if(!cur.length){cur.push(paraHTML(p,a,Math.min(p.len,a+1)));a=a+1} // どうしても入らないとき
+        pages.push(cur);cur=[];body.innerHTML='';
+        if(a>=p.len)break;
+      }
+      K.i=i;
+      if(performance.now()-t0>(K.w?40:14)){
+        if(!ugoki()&&pages.length-out>=(K.w?out?60:2:Math.max(8,out*.25))){dasu();if(K.w&&K.w.t())saki()}
+        susumu();await new Promise(r=>setTimeout(r,K.w?0:5));t0=performance.now();if(gen!==layoutGen)return hiraku();
+      }
+    }
+    if(cur.length)pages.push(cur);
+    while(ugoki()){await new Promise(r=>setTimeout(r,120));if(gen!==layoutGen)return hiraku()}
+    meas.innerHTML='';dasu(true);TOT=pages.length;book.style.setProperty('--zen',`"／${TOT}"`);
+    const ko=hi;reHits();if(ko>=0&&hits[ko])hi=ko;KUMI=null;
+    if(K.w)saki();updHits();statK();onScroll();
+  })();
+  return mieta;
 }
 /* とんだ直後に、上の行や字の形が変わって本文が組みなおされたら、もう一度その場所へ。さわったら、やめる */
 let KEEP=null;const kRO=new ResizeObserver(()=>{if(KEEP&&performance.now()<KEEP.t)KEEP.f()});kRO.observe(book);
@@ -550,8 +578,7 @@ function keepAt(f){if(md()!=='scroll')return;KEEP={f,t:performance.now()+4000};c
 ['pointerdown','wheel','touchstart','keydown'].forEach(k=>addEventListener(k,()=>{KEEP=null},{capture:true,passive:true}));
 function afterLayout(anchor){
   szK=sz();
-  {const sn=new Set();hits=[...book.querySelectorAll('mark')].filter(m=>!sn.has(m.dataset.h)&&sn.add(m.dataset.h))}
-  updHits();
+  PEND=null;updHits();
   if(anchor&&anchor.hit!==undefined&&hits.length){go(anchor.hit);return}
   if(anchor&&anchor.i!==undefined){const el=findAt(anchor.i,anchor.a);if(el){showEl(el);onScroll();return}}
   if(anchor&&anchor.frac!==undefined){toFrac(anchor.frac);onScroll();return}
@@ -564,6 +591,8 @@ function showEl(el){
 }
 
 /* ---------- 読みこみ ---------- */
+/* いまのページの、はじめの段落と文字の番号（つづきから読むときに使う） */
+function anchorPg(){const g=book.querySelectorAll('.page')[pageIndex()],q=g&&g.querySelector('[data-i]');return q?{i:+q.dataset.i,a:+q.dataset.a}:null}
 async function load(id,q,n,info){
   info=info||{};
   let it=IDX[id];
@@ -575,7 +604,7 @@ async function load(id,q,n,info){
   const pid=path.split('/')[0];
   const ac=$('#aCard'),mt=MOTO[id];ac.hidden=false;ac.href=mt?mt[1]:`https://www.aozora.gr.jp/cards/${pid}/card${id}.html`;ac.title=mt?'本文の出どころ：'+mt[0]+'（'+mt[2]+'）':'青空文庫の図書カード';$('#aCard .cx').textContent=mt?' 本文の出どころ':' 図書カード';
   $('#bPlaces').disabled=$('#bUra').disabled=true;fPaint();getInfo(String(id),path);
-  book.className='scroll';book.innerHTML='<div class="msg">本文を読みこみ中…</div>';
+  book.className='scroll';book.innerHTML='<div class="msg"><span class="kuru"></span>本文を読みこみ中…</div>';$('#stat').textContent='';PEND=KUMI=null;layoutGen++;machiOff();
   try{
     let ht=null;if(HONF.has(String(+id)))ht=(await getD('hon/'+String(id%40).padStart(2,'0')+'.json.gz').catch(e=>{throw/HTTP/.test(e.message)?new Error('HTTP 404'):e}))[String(+id)];
     const r=ht?null:await fetch(RAW+path);if(r&&!r.ok)throw new Error('HTTP '+r.status);
@@ -598,15 +627,16 @@ async function search(q,n,first){
   if(CTX){n=ctxHit();CTX=null}
   let anchor=null;const kn=first&&!q&&P.get('k')&&!NTK?ntAll().find(x=>x.k===P.get('k')&&String(x.id)===String(W.id)):null;
   if(kn){NTK=kn.k;const s=ntSpan(kn);if(s)anchor={i:s[0],a:s[1]}}else if(first&&ATS)anchor={i:ATS[0],a:ATS[1]};else if(q)anchor={hit:Math.max((+n||1)-1,0)};
-  else if(first){let f=0;try{f=+(localStorage.getItem('yomu.pos.'+W.id)||0)}catch(e){}anchor={frac:f}}
+  else if(first){let f=0;let at=null;try{f=+(localStorage.getItem('yomu.pos.'+W.id)||0);at=(localStorage.getItem('yomu.at.'+W.id)||'').match(/^(\d+):(\d+)$/)}catch(e){}anchor=at&&md()!=='scroll'&&PARAS[+at[1]]?{i:+at[1],a:+at[2]}:{frac:f}}
   else anchor=anchorNow();
   await layout(anchor);
   if(kn)ntFlash(kn.k);else if(first&&ATS)ntGo('at');
   if(q&&!hits.length)$('#hitN').textContent='0件';
   setURL(q,hits.length?hi+1:0);
 }
-function updHits(){$('#bPrev').disabled=$('#bNext').disabled=hits.length<2;$('#hitN').textContent=hits.length?`${hi+1}／${hits.length}`:''}
+function updHits(){$('#bPrev').disabled=$('#bNext').disabled=hits.length<2;$('#hitN').textContent=hits.length?`${hi+1}／${KUMI?'…':hits.length}`:''}
 function go(k){
+  if(KUMI&&(k<0||k>=hits.length)){machi(()=>k>=0&&hits.length>k,()=>go(k));return}
   if(!hits.length)return;hi=((k%hits.length)+hits.length)%hits.length;
   const h=hits[hi];book.querySelectorAll('mark').forEach(m=>m.classList.toggle('cur',m.dataset.h===h.dataset.h));
   updHits();const mv=()=>{if(md()==='scroll')h.scrollIntoView({block:'center',inline:'center'});else showEl(h)};mv();keepAt(mv);
@@ -655,7 +685,8 @@ function pageIndex(){const n=book.querySelectorAll('.page').length;if(!n)return 
 function turnPage(dir){
   const pgs=book.querySelectorAll('.page');if(!pgs.length)return;
   const k=Math.max(0,Math.min(pgs.length-1,pageIndex()+dir));
-  pgs[k].scrollIntoView({block:'start',inline:'center',behavior:'smooth'});
+  if(KUMI&&dir>0&&k===pageIndex()){const n=pgs.length;machi(()=>book.querySelectorAll('.page').length>n,()=>{book.querySelectorAll('.page')[n].scrollIntoView({block:'start',inline:'center'});onScroll()});return}
+  MEKU=performance.now();pgs[k].scrollIntoView({block:'start',inline:'center',behavior:'smooth'});
 }
 /* つかんで動かす（マウス） */
 let drag=null;
@@ -696,12 +727,11 @@ book.addEventListener('keydown',e=>{
 });
 let st=0,ka=0;
 function onScroll(){
-  const f=fracNow();$('#prog i').style.width=(f*100).toFixed(1)+'%';
+  MEKU=Math.max(MEKU,performance.now());const f=fracNow();$('#prog i').style.width=KUMI?0:(f*100).toFixed(1)+'%';
   let s=W&&W.doc?Math.round(f*100)+'%':'';
-  if(md()!=='scroll'){const g=book.querySelectorAll('.page');if(g.length)s=g[Math.min(g.length-1,Math.round(f*(g.length-1)))].dataset.n}
-  $('#stat').textContent=s;
+  if(md()!=='scroll'&&book.querySelector('.page')){statK()}else $('#stat').textContent=s;
   clearTimeout(ka);ka=setTimeout(keepA,120);
-  clearTimeout(st);st=setTimeout(()=>{if(W&&W.doc&&!$('#q').value){try{localStorage.setItem('yomu.pos.'+W.id,f.toFixed(4))}catch(e){}}},400);
+  clearTimeout(st);st=setTimeout(()=>{if(W&&W.doc&&!$('#q').value&&!(KUMI&&KUMI.w)){try{if(!KUMI)localStorage.setItem('yomu.pos.'+W.id,f.toFixed(4));const a=md()==='scroll'?null:anchorPg();if(a)localStorage.setItem('yomu.at.'+W.id,a.i+':'+a.a);else localStorage.removeItem('yomu.at.'+W.id)}catch(e){}}},400);
 }
 book.addEventListener('scroll',onScroll,{passive:true});
 let rzT=0,lastM='',lastA=null,szK='';const sz=()=>innerWidth+'x'+innerHeight,keepA=()=>{if(sz()===szK&&W&&W.doc)lastA={f:fracNow(),a:anchorNow()}};const mKey=()=>md()+isSp()+HON();
@@ -798,7 +828,7 @@ function ntRefresh(){const had=new Set([...book.querySelectorAll('.nt')].map(e=>
   had.forEach(i=>{const p=PARAS[+i];if(p)book.querySelectorAll(`[data-i="${i}"]`).forEach(e=>{const cur=e.querySelector('mark.cur');e.outerHTML=paraHTML(p,+e.dataset.a,+e.dataset.b);if(cur)book.querySelectorAll(`mark[data-h="${cur.dataset.h}"]`).forEach(m=>m.classList.add('cur'))})});
   const sn=new Set();hits=[...book.querySelectorAll('mark')].filter(m=>!sn.has(m.dataset.h)&&sn.add(m.dataset.h))}
 function ntFlash(k){book.querySelectorAll(`.nt[data-nk="${k}"]`).forEach(e=>{e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')})}
-function ntGo(k){const e=book.querySelector(`.nt[data-nk="${k}"]`);if(!e)return;const mv=()=>{if(md()==='scroll')e.scrollIntoView({block:'center',inline:'center'});else showEl(e)};mv();ntFlash(k)}
+function ntGo(k){const e=book.querySelector(`.nt[data-nk="${k}"]`);if(!e&&KUMI){machi(()=>!!book.querySelector(`.nt[data-nk="${k}"]`),()=>ntGo(k));return}if(!e)return;const mv=()=>{if(md()==='scroll')e.scrollIntoView({block:'center',inline:'center'});else showEl(e)};mv();ntFlash(k)}
 function ntList(){const m=ntMine().map(n=>[n,ntSpan(n)]).sort((a,b)=>(a[1]?a[1][0]*1e5+a[1][1]:1e12)-(b[1]?b[1][0]*1e5+b[1][1]:1e12));
   $('#ntL').innerHTML=m.length?m.map(([n,s])=>`<div class="ni c-${n.c}" data-k="${esc(n.k)}" tabindex="0" role="button">${esc(n.q.length>90?n.q.slice(0,88)+'…':n.q)}${n.m?`<small>※${esc(n.m)}</small>`:''}${s?'':'<small>（本文の中に見つかりません）</small>'}</div>`).join('')+'<p class="note">押すと、その場所へ飛びます。テキストでの保存は、文学ずかんの「📚 本棚」→「ふせんメモ」から。</p>':'<p class="note">まだありません。<br>本文をなぞって選ぶと（スマホは長押し）、ふせんを貼るボタンが出ます。</p>'}
 $('#bNt').onclick=()=>{ntClose();openP('pNt');ntList()};
