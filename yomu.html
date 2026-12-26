@@ -83,7 +83,7 @@ ruby rt{font-size:.5em;font-family:var(--bf);color:var(--sub)}
 ruby rt{pointer-events:none}.gj{position:relative;z-index:1}
 .gj.no{color:var(--shu)}.gj .ko{font-size:.72em}
 #abAi p.cast{font-size:14px;line-height:1.7;margin:0 0 10px}#abAi .cast rt{font-size:.6em}#abAi .cast i{font-style:normal;font-size:12px;color:var(--sub);margin-left:8px}#abAi .cast small{display:block;color:var(--sub)}#abAi p{line-height:1.85;margin:4px 0 10px}#abAi dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 6px;font-size:14px}#abAi dt{color:var(--sub);white-space:nowrap}#abAi dd{margin:0}
-.abh{font-size:15px;margin:16px 0 6px}#abPr .pl b+i{font-style:normal;margin-left:auto;font-weight:700}
+.czd{display:flex;gap:6px;align-items:stretch}.czd .pl{flex:1;min-width:0}.czk{flex:none;width:46px;font-size:18px;border:1px solid var(--rule);border-radius:8px;background:transparent;margin:3px 0;cursor:pointer}.cza{width:100%;font:inherit;font-weight:700;min-height:46px;border:1.5px solid var(--ink);border-radius:9px;background:transparent;color:var(--ink);margin:4px 0 10px;cursor:pointer}.abh{font-size:15px;margin:16px 0 6px}#abPr .pl b+i{font-style:normal;margin-left:auto;font-weight:700}
 #gjp{position:fixed;z-index:60;max-width:min(300px,calc(100vw - 16px));padding:10px 14px;border-radius:8px;background:#222;color:#fff;font:14px/1.6 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;box-shadow:0 4px 16px #0006;pointer-events:none;display:flex;gap:12px;align-items:center}
 #gjp[hidden]{display:none}#gjp b{font:400 44px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}#gjp small{display:block;opacity:.75;font-size:12px}
 mark{background:color-mix(in srgb,var(--hit) 55%,transparent);color:inherit;border-radius:2px}
@@ -230,7 +230,7 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
     <h3 class="abh">地名</h3>
     <div class="chips" id="plMode"><button data-m="map" class="on">地図に出すものだけ</button><button data-m="all">ぜんぶ</button></div>
     <div id="plList"></div>
-    <p class="note">押すと、その地名が出てくる箇所に飛ぶ。印は出方（舞台・出来事・回想・題材が地図に出るもの）。</p>
+    <p class="note">押すと、その地名が出てくる箇所に飛ぶ。印は出方（舞台・出来事・回想・題材が地図に出るもの）。🗾を押すと、どのへんかが地図で出る。</p>
     <div id="abPr"></div>
     <p class="note" id="abNote"></p>
   </div>
@@ -740,7 +740,7 @@ addEventListener('resize',reflow);try{matchMedia('(horizontal-viewport-segments:
 
 /* ---------- この作品について ---------- */
 const RN=['舞台','出来事','回想','名前が出ただけ','作中の話の中','たとえ','言い回し'];RN[2.5]='題材';
-function putInfo(id,f){if(!f||!(f.pl.length||f.ai))return;TRIAL[id]={ai:f.ai,pl:f.pl.map(p=>[p[0],p[1]<0?'':RN[p[1]],p[2],p[3],p[4]])};if(W&&String(W.id)===id){$('#bPlaces').disabled=false;$('#bUra').disabled=!uJacket();if($('#pPlaces').classList.contains('open'))renderPlaces()}}
+function putInfo(id,f){if(!f||!(f.pl.length||f.ai))return;TRIAL[id]={ai:f.ai,pl:f.pl.map(p=>[p[0],p[1]<0?'':RN[p[1]],p[2],p[3],p[4],p[5],p[6],p[7]])};if(W&&String(W.id)===id){$('#bPlaces').disabled=false;$('#bUra').disabled=!uJacket();if($('#pPlaces').classList.contains('open'))renderPlaces()}}
 addEventListener('message',e=>{const d=e.data;if(d&&d.bungaku==='data'&&e.source===window.opener)putInfo(String(d.id),d.info)});
 function getInfo(id,path){
   if(TRIAL[id]){$('#bPlaces').disabled=false;$('#bUra').disabled=!uJacket();return}
@@ -749,7 +749,7 @@ function getInfo(id,path){
   if(/^https?:$/.test(location.protocol))setTimeout(async()=>{if(TRIAL[id])return;try{
     const it=IDX[id],mk=await getMokuji();if(mk.local)return;const a=mk.authors.find(x=>it&&x.name===it[1]);if(!a)return;
     const d=await getD(mk.base+a.file),w=d.works.find(x=>String(parseInt(x.id,10))===id);if(!w)return;
-    putInfo(id,{ai:w.ai,pl:Object.entries(w.p).filter(([k])=>w.pr||!d.places[k].risk).sort((x,y)=>y[1]-x[1]).map(([k,n])=>{const e=d.places[k];return[(w.ps[k]||[]).join('・'),w.pr?w.pr[k]:-1,e.note||e.label,w.ps[k]||[],(w.pg||[]).includes(k)?1:0,n]})})}catch(e){}},700);
+    putInfo(id,{ai:w.ai,pl:Object.entries(w.p).filter(([k])=>w.pr||!d.places[k].risk).sort((x,y)=>y[1]-x[1]).map(([k,n])=>{const e=d.places[k],nm=w.ps[k]&&w.ps[k].length?w.ps[k]:[e.label];return[nm.join('・'),w.pr?w.pr[k]:-1,e.note||e.label,nm,(w.pg||[]).includes(k)?1:0,n,k,e]})})}catch(e){}},700);
 }
 const MAPOK=new Set(['舞台','出来事','回想','題材']);
 function renderPlaces(){
@@ -761,12 +761,17 @@ function renderPlaces(){
   if(!t){box.innerHTML='<p class="note">この作品の地名データはまだありません。</p>';return}
   $('#plMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===plMode));
   const rows=t.pl.filter(p=>plMode==='all'||!A||MAPOK.has(p[1]));
-  box.innerHTML=rows.map(p=>`<button class="pl${!A||MAPOK.has(p[1])?'':' dim'}" data-k="${t.pl.indexOf(p)}"><b>${esc(p[0])}</b>${p[1]?`<i class="${MAPOK.has(p[1])?'m':''}">${esc(p[1])}${p[4]?'・推定':''}</i>`:''}<small>${esc(p[2])}</small></button>`).join('')||'<p class="note">地図に出す地名はありません。「ぜんぶ」で見てください。</p>';
+  box.innerHTML=(t.pl.some(p=>p[6]&&(!A||MAPOK.has(p[1])))?'<button class="cza" data-cz="all">🗾 この作品の地名を、地図で見る</button>':'')+rows.map(p=>`<div class="czd"><button class="pl${!A||MAPOK.has(p[1])?'':' dim'}" data-k="${t.pl.indexOf(p)}"><b>${esc(p[0])}</b>${p[1]?`<i class="${MAPOK.has(p[1])?'m':''}">${esc(p[1])}${p[4]?'・推定':''}</i>`:''}<small>${esc(p[2])}</small></button>${p[6]?`<button class="czk" data-cz="${t.pl.indexOf(p)}" title="どのへんか、地図で見る" aria-label="${esc(p[0])}を地図で見る">🗾</button>`:''}</div>`).join('')||'<p class="note">地図に出す地名はありません。「ぜんぶ」で見てください。</p>';
 }
 $('#abAi').onclick=e=>{if(e.target.closest('#abUra'))uOpen()};
 $('#abPr').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const q=TRIAL[W.id].ai.pr[+b.dataset.p][1];$('#q').value=q;search(q,1);if(innerWidth<700)closeP()};
 $('#plMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;plMode=b.dataset.m;renderPlaces()};
-$('#plList').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const p=TRIAL[W.id].pl[+b.dataset.k];const q=p[3].join('|');$('#q').value=q;search(q,1);
+/* 地名の地図（chizu.js）。小さい地図と、作品の地名ぜんぶの地図 */
+let czP=null;const chizuJs=()=>czP||(czP=new Promise((ok,ng)=>{const s=document.createElement('script');s.src='chizu.js';s.onload=ok;s.onerror=()=>{czP=null;s.remove();ng()};document.head.append(s)}));
+function chizuOpen(k){const t=TRIAL[W.id],A=t.ai,pl=k==='all'?t.pl.filter(p=>p[6]&&(!A||MAPOK.has(p[1]))):[t.pl[+k]];
+  chizuJs().then(()=>Chizu.open({title:W.title+(W.sub?' '+stT(W.sub):''),who:W.author,rows:pl.map(p=>({k:p[6],e:p[7],nm:p[0],ro:p[1],est:p[4],n:p[5],p})),sel:0,all:k==='all',left:innerWidth>=900,go:r=>plGo(t.pl.indexOf(r.p),k==='all')})).catch(()=>{$('#abNote').textContent='地図を読みこめませんでした。電波のよい所で、もう一度ためしてください。'})}
+function plGo(i,c){const p=TRIAL[W.id].pl[i],q=p[3].join('|');$('#q').value=q;search(q,1);$('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',+x.dataset.k===i));if(c||innerWidth<700)closeP()}
+$('#plList').onclick=e=>{const z=e.target.closest('[data-cz]');if(z){chizuOpen(z.dataset.cz);return}const b=e.target.closest('.pl');if(!b)return;const p=TRIAL[W.id].pl[+b.dataset.k];const q=p[3].join('|');$('#q').value=q;search(q,1);
   $('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',x===b));if(innerWidth<700)closeP()};
 
 const UCOL={'中島敦':'#1f6f63','太宰治':'#7a3b52','宮沢賢治':'#2c5c8f','岡本綺堂':'#5a4a86','森鴎外':'#4a5a2c','夏目漱石':'#a5562a','正岡子規':'#8a7420','芥川竜之介':'#34495a'},CS=Object.values(UCOL);
