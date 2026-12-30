@@ -425,7 +425,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v1.16</small></div>
+  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v1.17</small></div>
   <span id="dataSt"></span><span id="atoSt" role="status" hidden></span>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎞️ ショートあらすじ</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px" aria-label="使いかた">❓<span> 使いかた</span></button>
@@ -1406,11 +1406,11 @@ function nearRiku(map, world, p, r) {
   if (l.some(([a, b, c, d, g]) => a <= B.lng && c >= A.lng && b <= B.lat && d >= A.lat && (c - a < B.lng - A.lng && d - b < B.lat - A.lat || pts.some(q => inR(g, q))))) return true;
   return world && [...AGG.wcity].some(([c, m]) => { const e = D.places[c]; return e.city && map.latLngToContainerPoint([e.city.lat, e.city.lng]).distanceTo(p) < cityR(m.size) + r; });
 }
-function mapUgoki(map, world) {
+function mapUgoki(map, world, only) { /* only：動きだけ（海を押しても、えらんだ土地は外さない） */
   map.zoomControl.setPosition('bottomright');
   const box = map.getContainer(), sz = () => map.getSize().divideBy(2), lim = z => Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), z)), cen = (g, p, z) => map.unproject(map.project(g, z).subtract(p.subtract(sz())), z), mv = (g, p, z) => map._move(cen(g, p, z), z, { pinch: true, round: false });
   /* 海を押すと、えらぶのをやめる。陸のすぐそばでは、何もしない（ねらいが外れただけかもしれないので） */
-  map.on('click', e => { const o = e.originalEvent; if (TAP.ev === o) return; const p = e.containerPoint, r = o && (o.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) ? 15 : 5; tapMap(e, () => { if ((world ? selW : selJp) && !nearRiku(map, world, p, r)) unpick(world); }); });
+  if (!only) map.on('click', e => { const o = e.originalEvent; if (TAP.ev === o) return; const p = e.containerPoint, r = o && (o.pointerType === 'touch' || matchMedia('(pointer:coarse)').matches) ? 15 : 5; tapMap(e, () => { if ((world ? selW : selJp) && !nearRiku(map, world, p, r)) unpick(world); }); });
   map.on('dblclick', tapOff);
   /* ホイール：なめらかに */
   let W = null; const step = () => { if (!W) return; W.z += (W.to - W.z) * .28; const end = Math.abs(W.to - W.z) < .004; if (end) W.z = W.to; mv(W.g, W.p, W.z); if (end && Date.now() - W.t > 120) { W = null; map._moveEnd(true); return; } requestAnimationFrame(step); };
@@ -4025,7 +4025,7 @@ function tbCnt() { document.querySelectorAll('.tbsw [data-w=tabi] i').forEach(i 
 function tbTabs() { const V = $('v-fusen'); if (V.querySelector('.tbsw')) return; const d = document.createElement('div'); d.className = 'tbsw'; d.innerHTML = `<button data-w="" class="${FV.sh ? '' : 'on'}" aria-pressed="${!FV.sh}">📚 わたしの本棚</button><button data-w="tabi" class="${FV.sh ? 'on' : ''}" aria-pressed="${!!FV.sh}">🎒 旅先で手に入れた本 <i style="font-style:normal">${TB.b.length || ''}</i></button>`; V.prepend(d); d.querySelectorAll('button').forEach(b => b.onclick = () => { FV.sh = b.dataset.w; TBV.c = ''; renderFusen(); }); }
 { const f = renderFusen, m = renderMemo, g = goShelf; renderFusen = function () { if (!D) return; if (FV.sh === 'tabi') return renderTabi(); f(); tbTabs(); }; renderMemo = function () { m(); tbTabs(); }; goShelf = function () { FV.sh = ''; g(); }; }
 function tbMap() {
-  if (!GJP) return; const box = $('tbMapB'); if (!TBV.map) { const el = document.createElement('div'); el.id = 'tbMap'; box.append(el); TBV.el = el; const m = TBV.map = L.map(el, { preferCanvas: true, zoomSnap: 0, scrollWheelZoom: true, doubleClickZoom: true, minZoom: 0, maxZoom: 11, attributionControl: true }); m.attributionControl.setPrefix(false).addAttribution('行政区域：国土数値情報（加工）'); m.zoomControl.setPosition('bottomright'); m.setView([36.2, 137.2], 4.4); ['pointerdown', 'wheel'].forEach(t => el.addEventListener(t, () => TBV.fit = 1, { passive: true })); new ResizeObserver(tbFit).observe(el);
+  if (!GJP) return; const box = $('tbMapB'); if (!TBV.map) { const el = document.createElement('div'); el.id = 'tbMap'; box.append(el); TBV.el = el; const m = TBV.map = L.map(el, { preferCanvas: true, zoomSnap: 0, scrollWheelZoom: false, doubleClickZoom: true, minZoom: 0, maxZoom: 11, attributionControl: true }); m.attributionControl.setPrefix(false).addAttribution('行政区域：国土数値情報（加工）'); mapUgoki(m, false, true); m.setView([36.2, 137.2], 4.4); ['pointerdown', 'wheel'].forEach(t => el.addEventListener(t, () => TBV.fit = 1, { passive: true })); new ResizeObserver(tbFit).observe(el);
     TBV.lay = L.geoJSON(GJP, { style: () => ({}), onEachFeature: (f, l) => l.on('click', () => { const c = f.properties.N03_007; if (!TB.b.some(b => b.c === c && b.g === undefined)) { $('tbSay').textContent = CODE[c] ? `${CODE[c].name}の本は、${TB.c[c] ? 'いま手もとにありません。' : 'まだもらっていません。'}` : ''; return; } TBV.c = TBV.c === c ? '' : c; tbShelf(); }) }).addTo(m); TBV.wl = L.geoJSON({ type: 'FeatureCollection', features: GWORLD.features.filter(f => f.id !== '392') }, { style: () => ({}), onEachFeature: (f, l) => l.on('click', () => { const c = 'w' + f.id; if (!tbOK(c)) return; if (!TB.b.some(b => b.c === c && b.g === undefined)) { $('tbSay').textContent = `${tbN(c)}の本は、${TB.c[c] ? 'いま手もとにありません。' : 'まだもらっていません。'}`; return; } TBV.c = TBV.c === c ? '' : c; tbShelf(); }) }).addTo(m); TBV.wl.bringToBack(); L.geoJSON(GPREF, { interactive: false, style: () => ({ fill: false, color: cssv('--sub'), weight: .8, opacity: .7 }) }).addTo(m); }
   else box.append(TBV.el);
   const n = TB.c; TBV.lay.eachLayer(l => { const k = n[l.feature.properties.N03_007] || 0; l.setStyle({ color: cssv('--sub'), weight: k ? .8 : .3, opacity: k ? .9 : .35, fillColor: k ? cssv(k > 5 ? '--c6' : k > 2 ? '--c5' : '--c4') : cssv('--card'), fillOpacity: 1 }); });
