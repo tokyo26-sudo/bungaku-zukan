@@ -39,8 +39,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #book.scroll{overflow-x:auto;overflow-y:hidden;padding:18px 0;display:flex;align-items:center;direction:rtl}
 #book.scroll #text{direction:ltr;inline-size:calc(var(--fs) * var(--cpl) + 2.4em);max-inline-size:100%;block-size:auto;padding:1.2em 1.4em;flex:none}
 /* ページ */
-#book.ph{overflow-x:auto;overflow-y:hidden;display:flex;direction:rtl;scroll-snap-type:x mandatory}
-#book.pv{overflow-y:auto;overflow-x:hidden}
+#book.ph{overflow-x:scroll;overflow-y:hidden;display:flex;direction:rtl;scroll-snap-type:x mandatory}
+#book.pv{overflow-y:scroll;overflow-x:hidden}
 .page{contain:layout style;direction:ltr;flex:none;position:relative;scroll-snap-align:center;display:flex;flex-direction:column;padding:0}
 #book.ph .page{width:var(--pw);height:100%;padding:14px 10px}
 #book.pv .page{width:100%;height:var(--ph);padding:10px 14px}
@@ -162,6 +162,9 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
 .ub{background:var(--paper);color:var(--ink);border-radius:10px;padding:12px 16px 16px;width:min(460px,96vw,calc((100vh - 190px)*.77));min-width:min(290px,96vw);max-height:98vh;overflow:auto}
 .ut{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px;font-size:14px}#uT{flex:1 1 90px}.ub button{font:inherit;font-size:14px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;min-height:36px;padding:2px 12px;cursor:pointer}#uBl{white-space:nowrap}#uBl button,#uX{padding:2px 8px!important}#uBl button.on{background:var(--ink);color:var(--paper)}#uAb{width:100%;margin-top:14px}
 #abUra{display:block;width:170px;margin:6px auto 12px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--sub);text-align:center}#abUra small{display:block;margin-top:6px;font-size:12px}
+/* 上の帯が段をふやさないように：せまいときと、検索の数が出ているときは、裏表紙のボタンをしまう（「この作品について」の中にもある） */@media (min-width:821px) and (max-width:1180px){#bUra{display:none}}@media (min-width:821px) and (max-width:1700px){.bar:has(#hitN:not(:empty)) #bUra{display:none}}
+#bCn.c-on{background:var(--barink);color:var(--bar)}
+.cn{cursor:pointer;text-decoration:underline solid 2px var(--cn);text-underline-position:left;text-underline-offset:.1em;-webkit-tap-highlight-color:color-mix(in srgb,var(--cn) 30%,transparent)}.cn.e{text-decoration-style:dotted}.cn.x{cursor:inherit;text-decoration:none}@media(hover:hover){.cn:not(.x):hover{background:color-mix(in srgb,var(--cn) 16%,transparent)}}:root{--cn:#2a8f96}:root[data-theme=dark]{--cn:#5fc4c8}
 #bFs.c-on{background:var(--barink);color:var(--bar)}
 @media (min-width:821px) and (max-width:1500px){#q{width:150px!important;flex:0 1 150px}#q::placeholder{font-size:13px}.bar{gap:6px 7px}.bar button,.bar a.b{padding-left:7px!important;padding-right:7px!important;font-size:14px}.bar h1{font-size:17px;margin-right:0}}@media (max-width:1330px){.bar .stat{min-width:0;margin-right:0;padding-right:0;font-size:12px}#q{width:136px!important;flex-basis:136px!important}#aCard .cx,#hT small.au{display:none}}@media (max-width:820px){#q{width:min(190px,48vw)!important;flex:0 1 auto!important}.bar{gap:6px;padding:6px 8px}.bar button,.bar a.b{padding:3px 7px;font-size:13px}.bar h1{font-size:16px;max-width:calc(100vw - 210px)}.bar .grp{gap:4px}#q::placeholder{font-size:14px}}
 .nt{border-radius:2px;color:#222;cursor:pointer}.nt.c-ki{background:#ffe27a}.nt.c-momo{background:#ffb3c7}.nt.c-ao{background:#a9d6f5}.nt rt{color:#555}.nt.fl{animation:ntf 1.6s ease-out}@keyframes ntf{0%,40%{outline:4px solid #e4572e}100%{outline:4px solid transparent}}
@@ -198,6 +201,7 @@ mark.cur{background:var(--hit);outline:2px solid var(--shu);outline-offset:1px}
   </div>
   <div class="grp">
     <button id="bPlaces" title="あらすじ・地名・物の値段" disabled>👀 この作品について</button>
+    <button id="bCn" title="本文の地名に線を引く。線の地名を押すと、どのへんか地図で見られる" aria-pressed="false" disabled>🗾 地名<span class="wl">に線</span></button>
     <button id="bUra" title="裏表紙を見る" disabled>📕 裏表紙</button>
     <button id="bFs" title="この本を本棚に入れる" disabled>📚 本棚へ</button>
     <button id="bNt" title="この本に貼ったふせん" disabled>🔖 ふせん</button>
@@ -462,17 +466,45 @@ function ctxHit(){const[cb,ca,n]=CTX;let k=0,best=-1,bk=0;const same=(x,y)=>x===
   PARAS.forEach(p=>(p.rg||[]).forEach(([a,b])=>{let s=0;for(let i=1;i<=cb.length&&a-i>=0&&same(cb[cb.length-i],p.plain[a-i]);i++)s++;for(let i=0;i<ca.length&&b+i<p.len&&same(ca[i],p.plain[b+i]);i++)s++;
     if(s>best||(s===best&&Math.abs(k+1-n)<Math.abs(bk+1-n))){best=s;bk=k}k++}));return k?bk+1:n}
 function setRanges(rx){PARAS.forEach(p=>{p.rg=[];if(!rx||!p.len||/ttl|au|oku/.test(p.cls||''))return;rx.lastIndex=0;let m;while((m=rx.exec(p.plain))){if(!m[0].length){rx.lastIndex++;continue}if(okHit(p.plain,m.index,m.index+m[0].length))p.rg.push([m.index,m.index+m[0].length])}})}
+/* ---------- 地名に線 ----------
+   p.gl に [はじめ, おわり, 地名の番号, 推定か]。同じ地名は、1ページ（巻物では600字）に最初の1回だけ線を引く（あとは .x） */
+let CNON=false,CNW=null;try{CNON=localStorage.getItem('yomu.chimei')==='1'}catch(e){}
+const KJ=/[一-龥々〆ヶ]/,KT2=/[ァ-ヺー]/;
+function cnMap(){
+  const t=W&&TRIAL[W.id];PARAS.forEach(p=>{p.gl=[]});CNW=null;if(!t||!PARAS.length)return;CNW=W.id;
+  const M=new Map();t.pl.forEach((p,k)=>{if(!p[6]||!p[7]||p[1]==='言い回し')return;p[3].forEach(n=>{if(!n||/^[ぁ-ん]{1,2}$/.test(n)||M.has(n))return;M.set(n,k)})});if(!M.size)return;
+  const rx=new RegExp([...M.keys()].sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+  PARAS.forEach(p=>{if(!p.len||/ttl|au|oku/.test(p.cls||''))return;rx.lastIndex=0;let m;while((m=rx.exec(p.plain))){
+    const w=m[0],s=m.index,e=s+w.length,b=p.plain[s-1]||'',a=p.plain.slice(e,e+3);
+    if(/^(さん|さま|君|くん|氏|様|夫人|先生|殿|嬢|屋|っ子|っ児|ッ子|ッ児)/.test(a))continue;                                   /* 人の名・店の名 */
+    if(w.length===1&&KJ.test(w)&&(KJ.test(b)||KJ.test(a[0]||'')))continue;                                  /* 1字の地名は、熟語の中では拾わない */
+    if(KT2.test(w[0])&&KT2.test(b)||KT2.test(w[w.length-1])&&KT2.test(a[0]||''))continue;                   /* カタカナの語の途中 */
+    p.gl.push([s,e,M.get(w),t.pl[M.get(w)][4]?1:0])}});
+}
+/* 1ページに1回だけにする。root は新しく足したページか、本文ぜんぶ */
+function cnDed(root){if(!CNON)return;const go=(L,scr)=>{const at=new Map();let pos=0,pi=-1,base=0;L.forEach(e=>{const k=e.dataset.cn,d=e.closest('[data-i]'),i=+d.dataset.i;
+    if(scr){while(pi<i){if(pi>=0)base+=PARAS[pi].len;pi++}pos=base+ +e.dataset.o;const o=at.get(k);const same=o===pos;if(o!==undefined&&!same&&pos-o<600)e.classList.add('x');else{e.classList.remove('x');at.set(k,pos)}}
+    else{const id=i+'.'+e.dataset.o,o=at.get(k);if(o!==undefined&&o!==id)e.classList.add('x');else{e.classList.remove('x');at.set(k,id)}}})};
+  if(md()==='scroll')go(root.querySelectorAll('.cn'),1);else(root===book?book.querySelectorAll('.page'):[root]).forEach(g=>go(g.querySelectorAll('.cn'),0))}
+/* 組みなおさずに、線だけ引く・消す（字の場所は変わらない） */
+function cnPaint(force){
+  const b=$('#bCn'),t=W&&TRIAL[W.id],ok=!!(t&&t.pl.some(p=>p[6]&&p[7]));b.disabled=!ok;b.className=CNON?'c-on':'';b.setAttribute('aria-pressed',CNON);b.innerHTML=`🗾 地名<span class="wl">に線${CNON?'　✓':''}</span>`;
+  if(!W||!W.doc||!PARAS.length)return;if(CNON&&CNW!==W.id&&ok)cnMap();
+  if(KUMI)return; /* 組みおわったときに、もう一度よばれる */
+  let ch=0;book.querySelectorAll('[data-i]').forEach(e=>{const p=PARAS[+e.dataset.i];if(!p)return;const a=+e.dataset.a,z=+e.dataset.b,want=CNON&&(p.gl||[]).some(([s,f])=>s<z&&f>a),has=!!e.querySelector('.cn');if(want===has&&!(force&&has))return;const cur=e.querySelector('mark.cur');e.outerHTML=paraHTML(p,a,z);ch=1;if(cur)book.querySelectorAll(`mark[data-h="${cur.dataset.h}"]`).forEach(m=>m.classList.add('cur'))});
+  if(ch)reHits();cnDed(book);
+}
 /* 段落の a〜b 文字目を HTML に */
 function paraHTML(p,a,b){
   if(a===undefined){a=0;b=p.len}
-  const nt=p.nt||[],rg=p.rg||[],inR=(x,y)=>rg.findIndex(([s,e])=>x<e&&y>s),mk=(x,y,h)=>{const r=inR(x,y);const g=r<0?h:`<mark data-h="${p.i}.${r}">${h}</mark>`,t=nt.findLast?nt.findLast(([s,e])=>x<e&&y>s):[...nt].reverse().find(([s,e])=>x<e&&y>s);return t?`<span class="nt c-${t[2]}" data-nk="${t[3]}" style="--o:${-((x+t[3].charCodeAt(t[3].length-1)*7)%20)}em">${g}</span>`:g};
+  const nt=p.nt||[],rg=p.rg||[],gl=CNON&&p.gl||[],inR=(x,y)=>rg.findIndex(([s,e])=>x<e&&y>s),mk=(x,y,h)=>{const c=gl.find(([s,e])=>x<e&&y>s);if(c)h=`<span class="cn${c[3]?' e':''}" data-cn="${c[2]}" data-o="${c[0]}">${h}</span>`;const r=inR(x,y);const g=r<0?h:`<mark data-h="${p.i}.${r}">${h}</mark>`,t=nt.findLast?nt.findLast(([s,e])=>x<e&&y>s):[...nt].reverse().find(([s,e])=>x<e&&y>s);return t?`<span class="nt c-${t[2]}" data-nk="${t[3]}" style="--o:${-((x+t[3].charCodeAt(t[3].length-1)*7)%20)}em">${g}</span>`:g};
   let pos=0,h='';
   for(const u of p.us){
     const ua=pos,ub=pos+u.b.length;pos=ub;
     if(ub<=a||ua>=b)continue;
     if(u.h){h+=mk(ua,ub,u.h);continue}
     const s0=Math.max(a,ua),e0=Math.min(b,ub);
-    let cut=[s0,e0];for(const[s,e]of nt.length?[...rg,...nt]:rg){if(s>s0&&s<e0)cut.push(s);if(e>s0&&e<e0)cut.push(e)}
+    let cut=[s0,e0];for(const[s,e]of nt.length||gl.length?[...rg,...nt,...gl]:rg){if(s>s0&&s<e0)cut.push(s);if(e>s0&&e<e0)cut.push(e)}
     cut=[...new Set(cut)].sort((x,y)=>x-y);
     for(let k=0;k<cut.length-1;k++){const s=u.b.slice(cut[k]-ua,cut[k+1]-ua);h+=mk(cut[k],cut[k+1],tcy(s))}
   }
@@ -505,6 +537,11 @@ function susumu(){if(!KUMI)return;const v=KUMI.i/PARAS.length;if(KUMI.w){const p
 const statK=()=>{const g=book.querySelectorAll('.page');if(g.length)$('#stat').textContent=g[Math.min(g.length-1,pageIndex())].dataset.n+(KUMI?`／組み中${Math.floor(KUMI.i/PARAS.length*100)}%`:`／${TOT}ページ`)};
 const reHits=()=>{const sn=new Set();hits=[...book.querySelectorAll('mark')].filter(m=>!sn.has(m.dataset.h)&&sn.add(m.dataset.h))};
 const aru=(i,a)=>[...book.querySelectorAll(`[data-i="${i}"]`)].some(e=>+e.dataset.a<=a&&(a<+e.dataset.b||+e.dataset.b>=PARAS[i].len));
+/* 見はり：はみ出して消えた行があれば、組みなおす。SLK は見こむ余白（px）、SLN は組みなおした回数 */
+let SLK=0,SLN=0,mhT=0,KHI=-1;const hami=()=>[...book.querySelectorAll('.pbody')].some(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1);
+function mihari(ms){clearTimeout(mhT);mhT=setTimeout(()=>{if(!W||!W.doc||md()==='scroll')return;if(KUMI||drag){mihari(400);return}if(!hami()){return}if(SLN>=4)return;SLN++;SLK=[0,0,4,12,24][SLN];const a=anchorNow();KHI=hi;layout(a&&a.i!==undefined?a:lastA&&lastA.a||a)},ms)}
+try{document.fonts.addEventListener('loadingdone',()=>mihari(500))}catch(e){}
+addEventListener('resize',()=>{SLK=SLN=0});
 /* 戻り値は、行き先が見えたとき（組みおわる前）に終わる */
 async function layout(anchor){
   if(anchor)PEND=anchor;else anchor=PEND;
@@ -514,7 +551,7 @@ async function layout(anchor){
   if(md()==='scroll'){
     machiOff();$('#stat').style.minWidth='';
     book.innerHTML=`<article id="text" class="tx">${PARAS.map(p=>paraHTML(p)).join('')}</article>`;
-    reHits();afterLayout(anchor);return;
+    reHits();afterLayout(anchor);cnPaint();return;
   }
   // ページの大きさ
   const stE=$('#stat');stE.style.minWidth='';stE.textContent=isSp()?'888・888／888ページ':'888／888ページ';stE.style.minWidth=Math.ceil(stE.getBoundingClientRect().width)+'px';
@@ -525,6 +562,7 @@ async function layout(anchor){
   const meas=$('#meas'),sp=isSp(),cols=colN(),mini=sp&&HON()?' mini':'';applyC();
   meas.innerHTML=`<div class="page" style="width:${pw}px;height:${ph}px;padding:${md()==='ph'?'14px 10px':'10px 14px'}">${sp?`<div class="sheet spread${mini}"><div class="leaf">`:'<div class="sheet">'}<div class="hashira"><span>x</span></div><div class="pbody tx" style="columns:${cols}"></div><div class="nombre">1</div></div>${sp?'<div class="leaf"></div></div>':''}</div>`;
   const body=meas.querySelector('.pbody');
+  if(SLK)body.parentElement.style.padding=(p=>`${p.paddingTop} ${parseFloat(p.paddingRight)+SLK}px ${parseFloat(p.paddingBottom)+SLK}px ${p.paddingLeft}`)(getComputedStyle(body.parentElement));
   const fits=()=>body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1;
   const pages=[];let cur=[],out=0;
   const hd=esc((W.title||'')+(W.sub?'　'+stT(W.sub):'')),au=esc(W.author||'');
@@ -532,7 +570,7 @@ async function layout(anchor){
   const page=x=>sp?`<section class="page" data-n="${pages[x+1]?`${x+1}・${x+2}`:x+1}"><div class="sheet spread${mini}">${leaf(x)}${leaf(x+1)}</div></section>`:`<section class="page" data-n="${x+1}"><div class="sheet"><div class="hashira"><span>${x%2?hd:au}</span><span>${x%2?au:hd}</span></div><div class="pbody tx" style="columns:${cols}">${pages[x].join('')}</div><div class="nombre">${x+1}<span class="zen"></span></div></div></section>`;
   /* できたページを画面に足す。めくっている最中に足すと場所がずれるので、止まるまで待つ */
   const ugoki=()=>!K.w&&(!!drag||performance.now()-MEKU<450);
-  const dasu=all=>{const e=all?pages.length:sp?pages.length&~1:pages.length;if(e<=out)return;let h='';for(let x=out;x<e;x+=sp?2:1)h+=page(x);out=e;const x0=book.scrollLeft,y0=book.scrollTop;book.insertAdjacentHTML('beforeend',h);if(book.scrollLeft!==x0)book.scrollLeft=x0;if(book.scrollTop!==y0)book.scrollTop=y0;if(RX){reHits();updHits()}};
+  const dasu=all=>{const e=all?pages.length:sp?pages.length&~1:pages.length;if(e<=out)return;let h='';for(let x=out;x<e;x+=sp?2:1)h+=page(x);out=e;const x0=book.scrollLeft,y0=book.scrollTop;book.insertAdjacentHTML('beforeend',h);if(book.scrollLeft!==x0)book.scrollLeft=x0;if(book.scrollTop!==y0)book.scrollTop=y0;if(RX){reHits();updHits()}if(CNON)book.querySelectorAll('.page:not([data-cd])').forEach(g=>{g.dataset.cd=1;cnDed(g)})};
   const K=KUMI={i:0,w:null};let hiraku;const mieta=new Promise(r=>hiraku=r);
   const saki=()=>{const w=K.w;K.w=null;machiOff();w.f()};
   // はじめの行き先
@@ -569,8 +607,8 @@ async function layout(anchor){
     if(cur.length)pages.push(cur);
     while(ugoki()){await new Promise(r=>setTimeout(r,120));if(gen!==layoutGen)return hiraku()}
     meas.innerHTML='';dasu(true);TOT=pages.length;book.style.setProperty('--zen',`"／${TOT}"`);
-    const ko=hi;reHits();if(ko>=0&&hits[ko])hi=ko;KUMI=null;
-    if(K.w)saki();updHits();statK();onScroll();
+    const ko=hi>=0?hi:KHI;KHI=-1;reHits();if(ko>=0&&hits[ko]){hi=ko;const h=hits[ko].dataset.h;book.querySelectorAll(`mark[data-h="${h}"]`).forEach(m=>m.classList.add('cur'))}KUMI=null;cnPaint();
+    if(K.w)saki();updHits();statK();onScroll();mihari(250);
   })();
   return mieta;
 }
@@ -605,7 +643,7 @@ async function load(id,q,n,info){
   document.title=`${W.title}${W.sub?' '+stT(W.sub):''}（${W.author}）― よむ`;
   const pid=path.split('/')[0];
   const ac=$('#aCard'),mt=MOTO[id];ac.hidden=false;ac.href=mt?mt[1]:`https://www.aozora.gr.jp/cards/${pid}/card${id}.html`;ac.title=mt?'本文の出どころ：'+mt[0]+'（'+mt[2]+'）':'青空文庫の図書カード';$('#aCard .cx').textContent=mt?' 本文の出どころ':' 図書カード';
-  $('#bPlaces').disabled=$('#bUra').disabled=true;fPaint();getInfo(String(id),path);
+  $('#bPlaces').disabled=$('#bUra').disabled=$('#bCn').disabled=true;fPaint();getInfo(String(id),path);
   book.className='scroll';book.innerHTML='<div class="msg"><span class="kuru"></span>本文を読みこみ中…</div>';$('#stat').textContent='';PEND=KUMI=null;layoutGen++;machiOff();
   try{
     let ht=null;if(HONF.has(String(+id)))ht=(await getD('hon/'+String(id%40).padStart(2,'0')+'.json.gz').catch(e=>{throw/HTTP/.test(e.message)?new Error('HTTP 404'):e}))[String(+id)];
@@ -613,7 +651,7 @@ async function load(id,q,n,info){
     W.doc=parseAozora(ht||new TextDecoder('shift_jis').decode(await r.arrayBuffer()));
   }catch(e){if(/HTTP 404/.test(e.message)){book.innerHTML=`<div class="msg"><b>この作品は、縦書きに出せる本文がまだありません。</b><br>青空文庫のページでは読めます。<br><br><a href="https://www.aozora.gr.jp/cards/${pid}/card${id}.html" target="_blank" rel="noopener">青空文庫でひらく</a></div>`;$('#stat').textContent='';return}
     book.innerHTML=`<div class="msg"><b>本文を読みこめませんでした。</b><br>${esc(String(e.message||e))}<br>ネットにつながっているか確かめて、もう一度ひらいてください。</div>`;return}
-  PARAS=toParas(W.doc);PARAS.forEach((p,i)=>p.i=i);ATS=q?null:atSpan();ntMap();
+  PARAS=toParas(W.doc);PARAS.forEach((p,i)=>p.i=i);CNW=null;cnMap();cnPaint();ATS=q?null:atSpan();ntMap();
   $('#q').value=q||'';
   search(q,n,true);
 }
@@ -624,7 +662,7 @@ function mkRx(q){
 }
 let SQ='';
 async function search(q,n,first){
-  if(first)fromMap(String(W.id),q);else if(q!==SQ){BAD=null;CTX=null}SQ=q;
+  KHI=-1;  if(first)fromMap(String(W.id),q);else if(q!==SQ){BAD=null;CTX=null}SQ=q;
   RX=mkRx(q);setRanges(RX);if(BAD&&!PARAS.some(p=>p.rg.length)){BAD=null;setRanges(RX)}
   if(CTX){n=ctxHit();CTX=null}
   let anchor=null;const kn=first&&!q&&P.get('k')&&!NTK?ntAll().find(x=>x.k===P.get('k')&&String(x.id)===String(W.id)):null;
@@ -742,7 +780,7 @@ addEventListener('resize',reflow);try{matchMedia('(horizontal-viewport-segments:
 
 /* ---------- この作品について ---------- */
 const RN=['舞台','出来事','回想','名前が出ただけ','作中の話の中','たとえ','言い回し'];RN[2.5]='題材';
-function putInfo(id,f){if(!f||!(f.pl.length||f.ai))return;TRIAL[id]={ai:f.ai,pl:f.pl.map(p=>[p[0],p[1]<0?'':RN[p[1]],p[2],p[3],p[4],p[5],p[6],p[7]])};if(W&&String(W.id)===id){$('#bPlaces').disabled=false;$('#bUra').disabled=!uJacket();if($('#pPlaces').classList.contains('open'))renderPlaces()}}
+function putInfo(id,f){if(!f||!(f.pl.length||f.ai))return;TRIAL[id]={ai:f.ai,pl:f.pl.map(p=>[p[0],p[1]<0?'':RN[p[1]],p[2],p[3],p[4],p[5],p[6],p[7]])};if(W&&String(W.id)===id){CNW=null;cnPaint(1);$('#bPlaces').disabled=false;$('#bUra').disabled=!uJacket();if($('#pPlaces').classList.contains('open'))renderPlaces()}}
 addEventListener('message',e=>{const d=e.data;if(d&&d.bungaku==='data'&&e.source===window.opener)putInfo(String(d.id),d.info)});
 function getInfo(id,path){
   if(TRIAL[id]){$('#bPlaces').disabled=false;$('#bUra').disabled=!uJacket();return}
@@ -796,8 +834,8 @@ $('#abPr').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const q=TRIA
 $('#plMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;plMode=b.dataset.m;renderPlaces()};
 /* 地名の地図（chizu.js）。小さい地図と、作品の地名ぜんぶの地図 */
 let czP=null;const chizuJs=()=>czP||(czP=new Promise((ok,ng)=>{const s=document.createElement('script');s.src='chizu.js';s.onload=ok;s.onerror=()=>{czP=null;s.remove();ng()};document.head.append(s)}));
-function chizuOpen(k){const t=TRIAL[W.id],A=t.ai,su=(k==='sui'||k==='all')&&SUI[W.id],sr=su?[{k:'c:'+su[1],e:{kind:'jp',codes:[su[1]],prefs:[su[1].slice(0,2)],iso:[],label:su[0]},nm:su[0],ro:su[4]===2?'AIによる推定':'推定',est:0,n:0,no:1}]:[],pl=k==='sui'?[]:k==='all'?t.pl.filter(p=>p[6]):[t.pl[+k]];
-  chizuJs().then(()=>Chizu.open({title:W.title+(W.sub?' '+stT(W.sub):''),who:W.author,rows:pl.map(p=>({k:p[6],e:p[7],nm:p[0],ro:p[1],est:p[4],n:p[5],p})).concat(sr),sel:0,all:k==='all',names:!!A&&plMode==='all',left:innerWidth>=900,go:r=>plGo(t.pl.indexOf(r.p),k==='all')})).catch(()=>{$('#abNote').textContent='地図を読みこめませんでした。電波のよい所で、もう一度ためしてください。'})}
+function chizuOpen(k,yo){const t=TRIAL[W.id],A=t.ai,su=(k==='sui'||k==='all')&&SUI[W.id],sr=su?[{k:'c:'+su[1],e:{kind:'jp',codes:[su[1]],prefs:[su[1].slice(0,2)],iso:[],label:su[0]},nm:su[0],ro:su[4]===2?'AIによる推定':'推定',est:0,n:0,no:1}]:[],pl=k==='sui'?[]:k==='all'?t.pl.filter(p=>p[6]):[t.pl[+k]];
+  chizuJs().then(()=>Chizu.open({title:W.title+(W.sub?' '+stT(W.sub):''),who:W.author,rows:pl.map(p=>({k:p[6],e:p[7],nm:p[0],ro:p[1],est:p[4],n:p[5],p})).concat(sr),sel:0,all:k==='all',names:!!A&&plMode==='all',left:innerWidth>=900&&!yo,goL:yo?'📖 つづきを読む':'',go:yo?()=>{}:r=>plGo(t.pl.indexOf(r.p),k==='all')})).catch(()=>{$('#abNote').textContent='地図を読みこめませんでした。電波のよい所で、もう一度ためしてください。'})}
 function plGo(i,c){const p=TRIAL[W.id].pl[i],q=p[3].join('|');$('#q').value=q;search(q,1);$('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',+x.dataset.k===i));if(c||innerWidth<700)closeP()}
 $('#plList').onclick=e=>{const z=e.target.closest('[data-cz]');if(z){chizuOpen(z.dataset.cz);return}const b=e.target.closest('.pl');if(!b)return;const p=TRIAL[W.id].pl[+b.dataset.k];const q=p[3].join('|');$('#q').value=q;search(q,1);
   $('#plList').querySelectorAll('.pl').forEach(x=>x.classList.toggle('cur',x===b));if(innerWidth<700)closeP()};
@@ -859,7 +897,7 @@ const ntText=(i0,a0,i1,a1)=>{const o=[];for(let i=i0;i<=i1;i++){const p=PARAS[i]
 function ntSpan(n){if(n.b){const i=PARAS.findIndex(p=>p.len&&/ttl/.test(p.cls||''));return i<0?null:[i,0,i,PARAS[i].len]}if(ntText(n.i0,n.a0,n.i1,n.a1)===n.q)return[n.i0,n.a0,n.i1,n.a1];const l=n.q.split('\n');let best=null;PARAS.forEach((p,i)=>{let k=-1;while((k=p.plain.indexOf(l[0],k+1))>=0){const j=i+l.length-1;if(l.length===1||(PARAS[j]&&PARAS[j].plain.includes(l[l.length-1]))){const e=l.length===1?k+l[0].length:PARAS[j].plain.indexOf(l[l.length-1])+l[l.length-1].length,d=Math.abs(i-n.i0)*1e4+Math.abs(k-n.a0);if(!best||d<best[0])best=[d,i,k,j,e]}if(!l[0])break}});return best&&best.slice(1)}
 function ntMap(){PARAS.forEach(p=>{p.nt=[]});if(ATS)for(let i=ATS[0];i<=ATS[2];i++){const p=PARAS[i];if(p&&p.len)p.nt.push([i===ATS[0]?ATS[1]:0,i===ATS[2]?ATS[3]:p.len,'at','at'])}const m=ntMine();m.forEach(n=>{const s=ntSpan(n);if(!s)return;for(let i=s[0];i<=s[2];i++){const p=PARAS[i];if(p&&p.len)p.nt.push([i===s[0]?s[1]:0,i===s[2]?s[3]:p.len,n.c,n.k])}});const b=$('#bNt');b.disabled=!W||!W.doc;b.textContent='🔖 ふせん'+(m.length?` ${m.length}`:'');fPaint();ntList()}
 function ntRefresh(){const had=new Set([...book.querySelectorAll('.nt')].map(e=>e.closest('[data-i]').dataset.i));ntMap();PARAS.forEach(p=>{if(p.nt.length)had.add(String(p.i))});
-  had.forEach(i=>{const p=PARAS[+i];if(p)book.querySelectorAll(`[data-i="${i}"]`).forEach(e=>{const cur=e.querySelector('mark.cur');e.outerHTML=paraHTML(p,+e.dataset.a,+e.dataset.b);if(cur)book.querySelectorAll(`mark[data-h="${cur.dataset.h}"]`).forEach(m=>m.classList.add('cur'))})});
+  setTimeout(()=>cnDed(book));had.forEach(i=>{const p=PARAS[+i];if(p)book.querySelectorAll(`[data-i="${i}"]`).forEach(e=>{const cur=e.querySelector('mark.cur');e.outerHTML=paraHTML(p,+e.dataset.a,+e.dataset.b);if(cur)book.querySelectorAll(`mark[data-h="${cur.dataset.h}"]`).forEach(m=>m.classList.add('cur'))})});
   const sn=new Set();hits=[...book.querySelectorAll('mark')].filter(m=>!sn.has(m.dataset.h)&&sn.add(m.dataset.h))}
 function ntFlash(k){book.querySelectorAll(`.nt[data-nk="${k}"]`).forEach(e=>{e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')})}
 function ntGo(k){const e=book.querySelector(`.nt[data-nk="${k}"]`);if(!e&&KUMI){machi(()=>!!book.querySelector(`.nt[data-nk="${k}"]`),()=>ntGo(k));return}if(!e)return;const mv=()=>{if(md()==='scroll')e.scrollIntoView({block:'center',inline:'center'});else showEl(e)};mv();ntFlash(k)}
@@ -910,6 +948,8 @@ function ntClose(){$('#ntE').hidden=true;NED=null}
 $('#ntE').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=NED;if(b.dataset.c){ntUp(k,{c:b.dataset.c});$('#ntE').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))}else if('cite'in b.dataset){const n=ntAll().find(x=>x.k===k);if(n)ntCopy(b,ntCite(n))}else if('citeu'in b.dataset){const n=ntAll().find(x=>x.k===k);if(n)ntCopy(b,ntCiteU(n))}else if('ok'in b.dataset)ntClose();else if('del'in b.dataset){const n=ntAll().find(x=>x.k===k);if(n&&n.m&&!b.dataset.sure){b.dataset.sure=1;b.textContent='メモごと消す？';return}ntSave(ntAll().filter(x=>x.k!==k));ntClose();ntRefresh()}
   else if('nmo'in b.dataset){$('#ntN').hidden=false;b.hidden=true;$('#ntN input').focus()}};
 $('#ntE').addEventListener('input',e=>{if(!('nm'in e.target.dataset))return;try{localStorage.setItem(NMK,JSON.stringify([...$('#ntE').querySelectorAll('[data-nm]')].map(x=>x.value.trim())))}catch(x){}loadNM();fPaint();$('#ntE').querySelectorAll('.r [data-c]').forEach((x,i)=>x.textContent=FC[i][1])});
+$('#bCn').onclick=()=>{CNON=!CNON;try{localStorage.setItem('yomu.chimei',CNON?'1':'0')}catch(e){}cnPaint();mOpen(false)};
+book.addEventListener('click',e=>{const t=e.target.closest('.cn:not(.x)');if(!t||!getSelection().isCollapsed||e.target.closest('.gj'))return;const n=t.closest('.nt:not(.c-at)'),f=n&&ntAll().find(x=>x.k===n.dataset.nk);if(f&&f.q.length<=t.textContent.length+1)return;e.stopImmediatePropagation();chizuOpen(+t.dataset.cn,1)});
 book.addEventListener('click',e=>{const t=e.target.closest('.nt');if(!t||!getSelection().isCollapsed||e.target.closest('.gj'))return;e.stopPropagation();ntOpen(t.dataset.nk,t.getBoundingClientRect())});
 document.addEventListener('pointerdown',e=>{if(!$('#ntE').hidden&&!e.target.closest('#ntE,.nt'))ntClose()});
 ['keydown'].forEach(k=>$('#ntE').addEventListener(k,e=>{e.stopPropagation();if(e.key==='Escape')ntClose()}));
