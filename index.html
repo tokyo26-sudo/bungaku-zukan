@@ -311,6 +311,7 @@ body:has(#rd.short:not([hidden])) #toast{bottom:auto;top:calc(58px + env(safe-ar
   #v-sakka.pick #aList{display:none}#v-sakka:not(.pick) #aMain{display:none}.abk{display:inline-block;margin-right:10px}
   .ahead{position:static}.aw{grid-template-columns:minmax(0,1fr) auto 72px 30px;gap:0 6px}.aw>.num:not(.ch){display:none}
   .split,#v-zukan.on{grid-template-columns:1fr;height:auto}.spl{display:none}
+  .split.kara .mapbox{height:calc(100vh - var(--hd,96px))!important;height:calc(100dvh - var(--hd,96px))!important}.split.kara>.panel{display:none}
   .mapbox{height:calc(58vh + 44px)} /* 上のところをせまくした分、地図を広く */
   .panel{border-left:none;border-top:1px solid var(--line);max-height:none}
   th{top:0}
@@ -386,6 +387,7 @@ body:not(.naosu) .ed{display:none}
 .kmr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px 6px;margin:0 0 16px;content-visibility:auto;contain-intrinsic-size:auto 640px}.kmr .kmo>*,.kmr .kmm{background:var(--bg)}.kmr .kmo .on{background:#ffe27a}.kmu{display:flex;gap:18px;align-items:flex-start;margin-bottom:12px}.kmj{flex:0 0 168px;cursor:pointer}.kmj .jk{width:100%}.kmi{flex:1;min-width:0}.kmv b{color:var(--acc);font-size:20px;margin-right:9px}.kmv span{font-size:13.5px;color:var(--sub)}.kmq{display:block;background:none;border:0;padding:0;font-size:20px!important;font-weight:700!important;line-height:1.4;text-align:left}.kma{font-size:13.5px;color:var(--sub);margin:2px 0 6px}.kmp{margin:0;font-size:14.5px;line-height:1.8}.kml2{display:none;background:none;border:0;padding:4px 0;color:var(--acc)!important;font-size:13.5px!important}.kmt{display:block;background:none;border:0;padding:0 0 2px;font-weight:700!important;text-align:left}.kmt:hover{text-decoration:underline}.kmt small{font-weight:400;color:var(--sub);margin-left:4px}.kmsk{max-width:820px}.kmsk>.kmt{margin-top:18px}
 @media (max-width:820px){.kmr{padding:13px 12px 4px}.kmu{gap:12px}.kmj{flex-basis:112px}.kmq{font-size:18px!important}.kmp:not(.op){display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.kml2{display:block}.kmf .kaoI.l{width:42px;height:42px}.kmc{gap:10px}.kmf + .kmb .kmo{margin-left:-52px}}
 /* 旅先で手に入れた本 */
+.osu{position:absolute;left:12px;right:72px;bottom:34px;z-index:600;width:fit-content;padding:10px 16px;border-radius:20px;background:var(--ink);color:var(--card);font-size:14px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .5s}.osu.on{opacity:.94}
 #tbBtn{position:absolute;right:10px;bottom:98px;z-index:500;width:auto;height:46px;border-radius:23px;border:2px solid var(--card);background:var(--acc);color:var(--card);font:inherit;font-size:14px;font-weight:700;padding:0 15px 0 11px;cursor:pointer;box-shadow:0 3px 12px #0005}
 #tb[hidden]{display:none!important}#tb{position:fixed;inset:0;z-index:2990;background:#0b1220d9;overflow:auto;overscroll-behavior:contain;padding:calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box}
 .tbb{position:relative;width:min(460px,100%);margin:0 auto;background:var(--bg);color:var(--ink);border-radius:16px;padding:16px 18px 20px;box-sizing:border-box;line-height:1.7;font-size:15px}
@@ -425,7 +427,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v1.17</small></div>
+  <div class="hd1"><h1>文学ずかん</h1><small class="lab">v1.18</small></div>
   <span id="dataSt"></span><span id="atoSt" role="status" hidden></span>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎞️ ショートあらすじ</button>
   <button class="filebtn" id="tkBtn" style="background:none;font:inherit;font-size:13px" aria-label="使いかた">❓<span> 使いかた</span></button>
@@ -494,7 +496,7 @@ body:not(.naosu) .ed{display:none}
   <p style="font-size:12px">（データ作成ぺーじで作ったファイルです。data フォルダを index.html と同じ場所に置くと自動で読み込みます）</p>
 </div>
 
-<div class="view split on" id="v-jp">
+<div class="view split kara on" id="v-jp">
   <div class="mapbox"><div class="map" id="mapJp"></div>
     <div class="mn"><button class="mnB" type="button" aria-expanded="false" aria-controls="mnJ" aria-label="地図の見せかたを変える" title="地図の見せかたを変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="M2.5 12 12 17l9.5-5"/><path d="M2.5 16 12 21l9.500-5"/></svg></button><div class="mnP" id="mnJ" hidden>
       <h6>地図の種類</h6><div class="ctrl mksy" id="mkM" role="group" aria-label="地図の種類"></div>
@@ -504,7 +506,7 @@ body:not(.naosu) .ed{display:none}
   <div class="spl tg" role="separator" aria-orientation="vertical" tabindex="0" aria-label="作品の柱の幅を変える" title="つかんで左右に動かすと、幅が変わります（2回つづけて押すと、もとの幅）"><button class="sptg" type="button"></button></div>
   <aside class="panel" id="panelJp"><div class="hint">地図の市区町村をクリックすると、その土地が出てくる作品が並びます。</div></aside>
 </div>
-<div class="view split" id="v-world">
+<div class="view split kara" id="v-world">
   <div class="mapbox"><div class="map" id="mapWorld"></div><div class="mn"><button class="mnB" type="button" aria-expanded="false" aria-controls="mnW" aria-label="地図の見せかたを変える" title="地図の見せかたを変える"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="M2.5 12 12 17l9.5-5"/><path d="M2.5 16 12 21l9.500-5"/></svg></button><div class="mnP" id="mnW" hidden>
       <h6>地図の種類</h6><div class="ctrl mksy" id="mkMw" role="group" aria-label="地図の種類"></div>
       <h6>作品カード</h6><div class="ctrl" id="fdMw" role="group" aria-label="地図に出す作品カード"></div>
@@ -1396,7 +1398,7 @@ const noTip = m => m.on('tooltipopen', e => { if (PTY === 'touch') m.closeToolti
    1回押すと、えらぶ。2回つづけて押すと、大きくするだけ。区別するため、えらぶのを少し待つ */
 const TAP = { t: 0, ev: null, wait: 260 };
 function tapOff() { clearTimeout(TAP.t); TAP.t = 0; }
-function tapMap(e, fn) { const o = e.originalEvent; TAP.ev = o; if (TAP.t || o && o.detail > 1) { tapOff(); return; } TAP.ll = e.latlng; TAP.t = setTimeout(() => { TAP.t = 0; fn(); TAP.ll = null; }, TAP.wait); }
+function tapMap(e, fn) { const o = e.originalEvent; TAP.ev = o; TAP.ll = e.latlng; TAP.at = Date.now(); if (TAP.t || o && o.detail > 1) { tapOff(); return; } TAP.ll = e.latlng; TAP.t = setTimeout(() => { TAP.t = 0; fn(); TAP.ll = null; }, TAP.wait); }
 /* 陸（世界地図では都市の丸も）のすぐそばか。r：画面での近さ */
 const RIKU = {};
 function nearRiku(map, world, p, r) {
@@ -1442,7 +1444,7 @@ function glow(id) {
 }
 // 色のついた土地が見えるところまで、地図を動かす
 function fitJp() {
-  if (!mapJp || !AGG) return; if (curView !== 'jp') { needFit = true; return; } needFit = false;
+  if (!mapJp || !AGG) return; kara(false); if (curView !== 'jp') { needFit = true; return; } needFit = false;
   if (!conds().length) { mapJp.setView(...JP0()); return; }
   const b = L.latLngBounds([]); AGG.city.forEach((m, c) => (cityLayers().get(c) || []).forEach(l => b.extend(l.getBounds()))); if (!b.isValid()) AGG.pref.forEach((m, p) => layPref.eachLayer(l => { if (PREFCODE[l.feature.properties.N03_001] === p) b.extend(l.getBounds()); }));
   if (b.isValid()) mapJp.fitBounds(b, { padding: [24, 24], maxZoom: 9 });
@@ -3585,6 +3587,20 @@ $('rkM').onclick = e => { const T = e.target, g = s => T.closest(s), keep = f =>
     s.onkeydown = e => { const d = { ArrowLeft: 30, ArrowRight: -30 }[e.key]; if (!d || e.target !== s || shut(s)) return; e.preventDefault(); pw = fit(P.offsetWidth + d); set(pw); done(); };
   });
   set(pw); addEventListener('resize', () => set(pw)); new ResizeObserver(() => { if (!dr) set(pw); }).observe($('mainv')); }
+/* すまほ：何もえらんでいない（結果もない）ときは、下のらんを消して、地図を下のはしまで。出たら、地図をちぢめる。左上は動かさない。押した所がかくれるときだけ、見える所へ */
+function kara(world) {
+  const p = $(world ? 'panelWorld' : 'panelJp'), s = p.closest('.split'), m = world ? mapW : mapJp, e = p.children.length === 1 && p.firstElementChild.classList.contains('hint'); if (s.classList.contains('kara') === e) return;
+  s.classList.toggle('kara', e); if (!e) osuOff(); if (!m || innerWidth > 820 || !m.getContainer().offsetWidth) return; m.invalidateSize({ pan: false });
+  if (!e && TAP.ll && Date.now() - TAP.at < 1500) { const y = m.latLngToContainerPoint(TAP.ll).y, h = m.getSize().y; if (y > h - 60) m.panBy([0, y - h * .6], { animate: false }); }
+}
+{ const a = showResult, b = selectJp, c = selectWorld; showResult = function (id, w) { a(id, w); kara(!!w); }; selectJp = function (...x) { const q = b.apply(this, x); kara(false); return q; }; selectWorld = function (...x) { const q = c.apply(this, x); kara(true); return q; };
+  [false, true].forEach(w => new MutationObserver(() => kara(w)).observe($(w ? 'panelWorld' : 'panelJp'), { childList: true })); }
+/* はじめて来た人に1回だけ：町を押せることを、地図の下に小さく出して、消す */
+const OSK = 'bungaku.osu'; let osuT = 0, osuE = null;
+function osuOff() { clearInterval(osuT); osuT = 0; if (osuE) { const e = osuE; osuE = null; e.classList.remove('on'); setTimeout(() => e.remove(), 600); } try { localStorage.setItem(OSK, '1'); } catch (e) { } }
+{ let done = true; try { done = !!localStorage.getItem(OSK); } catch (e) { }
+  if (!done) osuT = setInterval(() => { if (innerWidth > 820 || !D || !AGG || curView !== 'jp' && curView !== 'world' || document.body.classList.contains('drw') || $('modal').classList.contains('on') || $('tb') && !$('tb').hidden) return; const w = curView === 'world', b = $(w ? 'v-world' : 'v-jp').querySelector('.mapbox'); if (!b.offsetWidth || !b.parentElement.classList.contains('kara')) return;
+    clearInterval(osuT); osuE = document.createElement('div'); osuE.className = 'osu'; osuE.setAttribute('role', 'status'); osuE.textContent = w ? '国や丸い点を押すと、作品がならびます' : '町を押すと、作品がならびます'; b.append(osuE); setTimeout(() => osuE && osuE.classList.add('on'), 50); setTimeout(osuOff, 6000); }, 500); }
 function fitH() { const h = document.querySelector('header').offsetHeight + $('tabs').offsetHeight; if (h) document.documentElement.style.setProperty('--hd', h + 'px'); if (mapJp && curView === 'jp') mapJp.invalidateSize(); if (mapW && curView === 'world') mapW.invalidateSize(); }
 addEventListener('resize', fitH); { let t, w0 = innerWidth; addEventListener('resize', () => { if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(t); t = setTimeout(() => { if (D && curView === 'zukan' && zBig === '文豪') renderBungo(); }, 300); }); }
 function showView(v) {
