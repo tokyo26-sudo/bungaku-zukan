@@ -132,7 +132,7 @@
       if (row) {
         const a = at[o.sel], q = encodeURIComponent((a.jp ? '' : a.now + ' ') + (a.jp ? a.now + ' ' : '') + nm);
         el.querySelector('.czh small').textContent = (a.jp && a.now ? '今の' : '') + (a.now || '場所がわかりません') + (row.est ? '（推定）' : '') + (!a.at ? '。くわしい場所はわかりません' : a.z === 2 ? '（だいたい、このあたり）' : '');
-        el.querySelector('.czf').innerHTML = `<button data-go="${o.sel}">${esc(o.goL||'📖 出てくる所へ')}</button><a class="czg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Googleマップ</a>`;
+        el.querySelector('.czf').innerHTML = `${row.no && !o.goL ? '' : `<button data-go="${o.sel}">${esc(o.goL||'📖 出てくる所へ')}</button>`}<a class="czg" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${q}">Googleマップ</a>`;
         let b = null; const add = x => { b = b ? b.extend(x) : L.latLngBounds(x); };
         if (a.jp) J.filter(s => hp.has(s.id)).forEach(s => add(s.main)); else W.filter(s => hi.has(s.id)).forEach(s => add(s.main));
         if (a.at) { const dot = a.z === 1 && (!a.jp || !!(row.e || {}).lat); /* 丸は、本当の場所がわかるときだけ */ G = [{ at: a.at, d: dot ? 20 : 0, t: nm, nd: !dot }]; if (dot) L.marker(a.at, { interactive: false, keyboard: false, icon: icon('<div class="czp"></div>', 20) }).addTo(map); add([a.at, a.at]); }
