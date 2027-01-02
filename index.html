@@ -428,7 +428,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <div class="hd1"><h1><button type="button" id="ttl" title="いちばん最初の画面にもどる">文学ずかん</button></h1><small class="lab">v1.37</small></div>
+  <div class="hd1"><h1><button type="button" id="ttl" title="いちばん最初の画面にもどる">文学ずかん</button></h1><small class="lab">v1.38</small></div>
   <span id="dataSt"></span><span id="atoSt" role="status" hidden></span>
   <div id="sB" hidden><div class="sBx"><i aria-hidden="true">🔍</i><input type="search" id="fQ" placeholder="本・作家・町の名前でさがす" aria-label="本・作家・町の名前でさがす" autocomplete="off" enterkeyhint="search" aria-controls="sR"><button id="sX" type="button" aria-label="検索をとじる">とじる</button></div><div id="sR" hidden></div></div>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎞️ ショートあらすじ</button>
@@ -2781,7 +2781,7 @@ function profHTML(A, P, G) {
   const h = P.h, id = A.id, n = h.名前 || canonA(A.name), b = h.生 || '', d = h.没 || '', age = ageAt(b, d), st = profStat(id);
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '', S = (k, t, f) => P[k].length ? `<section><h4>${t}</h4>${f(P[k])}</section>` : '';
   const by = +b.slice(0, 4) || 0, ps = [...G.pairs.values()].filter(p => p.a === canonA(A.name) || p.b === canonA(A.name)), rel = new Map(); ps.forEach(p => { const o = p.a === canonA(A.name), x = o ? p.b : p.a, r = rel.get(x) || { o: 0, i: 0 }; r[o ? 'o' : 'i'] += p.ws.size; rel.set(x, r); });
-  return `<div class="pf"><div class="ptop"><span class="pface" id="pfFace" style="background:${col(A.name)}">${FUM(n) ? '？' : esc(n[0])}</span><div><div class="lab">${esc(h.よみ || A.yomi || '')}</div><div class="pname">${esc(n)}</div><div class="pdate">${gai(id) ? (b || d ? `${b}〜${d}年` : '') : dateJ(b, h.旧暦) + (b && d ? '〜' : '') + dateJ(d)}${age !== null ? `（${age}歳没）` : ''}</div><div class="lab">${st.y && st.y < BYA.get(id).length ? `書いた作品 ${BYA.get(id).length - st.y}・訳した作品 ${st.y}` : BYA.get(id).length + (st.y ? ' 作品（訳した本）' : ' 作品')}・${chJ(st.ch)}</div>${dzN(n) ? `<button class="lk" data-dzv>📖 題材になった作品 ${dzN(n)}</button>` : ''}</div></div>
+  return `<div class="pf"><div class="ptop"><span class="pface" id="pfFace" style="background:${col(A.name)}">${FUM(n) ? '？' : esc(n[0])}</span><div><div class="lab">${esc(h.よみ || A.yomi || '')}</div><div class="pname">${esc(n)}</div><div class="pdate">${gai(id) ? (b || d ? `${b.replace(/^(\d{4})-.*/, '$1')}〜${d.replace(/^(\d{4})-.*/, '$1')}年` : '') : dateJ(b, h.旧暦) + (b || d ? '〜' : '') + dateJ(d)}${age !== null ? `（${age}歳没）` : ''}</div><div class="lab">${st.y && st.y < BYA.get(id).length ? `書いた作品 ${BYA.get(id).length - st.y}・訳した作品 ${st.y}` : BYA.get(id).length + (st.y ? ' 作品（訳した本）' : ' 作品')}・${chJ(st.ch)}</div>${dzN(n) ? `<button class="lk" data-dzv>📖 題材になった作品 ${dzN(n)}</button>` : ''}</div></div>
     ${h.ひとこと ? `<p class="plead">${esc(h.ひとこと)}</p>` : ''}
     <dl class="pdl">${row('フルネーム', esc(h.フルネーム || ''))}${row('本名', esc(h.本名 || ''))}${row('生年', esc(h.生年 || ''))}${row('生まれ', h.生まれ ? esc(h.生まれ) + ' ' + (/諸説/.test(h.生まれ) ? '' : mapA([(/今の(.+?)）/.exec(h.生まれ) || [, h.生まれ])[1]])) : '')}${Object.keys(h).filter(k => !['名前', 'よみ', '生', '没', '旧暦', '本名', '生年', '生まれ', 'ひとこと', 'しらべた日', 'フルネーム'].includes(k)).map(k => row(esc(k), esc(h[k]))).join('')}</dl>
     ${S('諸説', P.諸説名 || 'いろいろな説', l => `<dl class="pdl">${l.map(({ c }) => row(esc(c[0]), esc(c.slice(1).join('｜')))).join('')}</dl>`)}
