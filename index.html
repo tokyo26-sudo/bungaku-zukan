@@ -428,7 +428,7 @@ body:not(.naosu) .ed{display:none}
 </head>
 <body>
 <header>
-  <div class="hd1"><h1><button type="button" id="ttl" title="いちばん最初の画面にもどる">文学ずかん</button></h1><small class="lab">v1.38</small></div>
+  <div class="hd1"><h1><button type="button" id="ttl" title="いちばん最初の画面にもどる">文学ずかん</button></h1><small class="lab">v1.38.1</small></div>
   <span id="dataSt"></span><span id="atoSt" role="status" hidden></span>
   <div id="sB" hidden><div class="sBx"><i aria-hidden="true">🔍</i><input type="search" id="fQ" placeholder="本・作家・町の名前でさがす" aria-label="本・作家・町の名前でさがす" autocomplete="off" enterkeyhint="search" aria-controls="sR"><button id="sX" type="button" aria-label="検索をとじる">とじる</button></div><div id="sR" hidden></div></div>
   <button class="filebtn" id="rndBtn" hidden title="文庫本の裏表紙のようなあらすじが、次々出てきます">🎞️ ショートあらすじ</button>
@@ -2576,7 +2576,7 @@ const isH1 = a => !!HIT1[a.name] && (BYA.get(a.id) || []).length === 1;
 const nProf = n => { const h = HIT1[n] || YK1[n]; if (!h) return ''; const I = Object.values(D.ainfo || {}).find(a => a.name === n) || {}; return `名前：${n}\nよみ：${I.yomi || ''}\n生：${I.born || ''}\n没：${I.died || ''}\nひとこと：${h}${/。$/.test(h) ? '' : '。'}\n`; };
 const gProf = n => { const i = Object.keys(GSK).find(i => GSK[i][0] === n), g = GSK[i]; return g ? `名前：${g[0]}\nよみ：${g[1]}\n${g[2] ? (/^(本名|筆名|俳号)は/.test(g[2]) ? g[2].replace('は', '：') : 'フルネーム：' + g[2]) + '\n' : ''}国：${g[3]}\n生：${g[4]}\n没：${g[5]}\nひとこと：${g[6]}\n` : nProf(n); };
 const profFile = n => 'prof/' + encodeURIComponent(n) + '.txt';
-async function profText(n) { if (!PROF.has(n)) PROF.set(n, fetch(profFile(n), { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(t => /^\s*</.test(t) ? '' : t.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')).catch(() => '')); const t = await PROF.get(n); if (!t) PROF.delete(n); return t; }
+async function profText(n) { if (!PROF.has(n)) PROF.set(n, fetch(profFile(n), { cache: 'no-cache' }).then(r => r.ok || n.normalize('NFD') === n ? r : fetch(profFile(n.normalize('NFD')), { cache: 'no-cache' })) /* Macから上げたファイル名は、濁点が分かれている（NFD） */.then(r => r.ok ? r.text() : '').then(t => /^\s*</.test(t) ? '' : t.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')).catch(() => '')); const t = await PROF.get(n); if (!t) PROF.delete(n); return t; }
 function parseProf(t) {
   const P = { h: {}, 年譜: [], まず読むなら: [], 最期: [], ここから生まれた作品: [], こぼれ話: [], ゆかりの場所: [], 諸説: [] }; let s = '';
   t.split('\n').forEach(l0 => { const l = l0.trim(); if (!l || l.startsWith('#')) return; const m = /^[\[［](.+?)[\]］]$/.exec(l); if (m) { s = m[1]; if (/いろいろな説/.test(s)) { P.諸説名 = s; s = '諸説'; } if (!P[s]) P[s] = []; return; }
